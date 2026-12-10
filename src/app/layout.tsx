@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="head-nav" aria-label="Primary">
               <Link href="/apps">App costs</Link>
-              <Link href="/report?demo=1">Demo</Link>
+              <Link href="/report?demo=1" className="hide-sm">Demo</Link>
               <Link href="/findings" className="hide-sm">Findings</Link>
               <Link href="/drills" className="hide-sm">Drills</Link>
               <Link href="/judges">For judges</Link>

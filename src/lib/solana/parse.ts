@@ -9,6 +9,7 @@ interface TokenBal {
   uiTokenAmount: { amount: string; decimals: number };
 }
 interface Ix {
+  stackHeight?: number | null;
   programId: string;
   program?: string;
   parsed?: { type?: string; info?: Record<string, unknown> } | string;
@@ -40,6 +41,32 @@ const SOL_RESIDUE_LAMPORTS = 500_000n; // 0.0005 SOL
 function allInstructions(tx: RpcTx): Ix[] {
   const out = [...tx.transaction.message.instructions];
   for (const inner of tx.meta?.innerInstructions ?? []) out.push(...inner.instructions);
+  return out;
+}
+
+/** Programs whose own transfers are route legs or protocol fees, never an app's fee. */
+const ROUTE_PROGRAMS = new Set<string>([
+  ...Object.keys(VENUE_PROGRAMS),
+  "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+  "swapNyd8XiQwJ6ianp9snpu4brUqFxadzvHebnAXjJZ",
+  "vo1tWgqZMjG61Z2T9qUaMYKqZ75CYzMuaZ2LZP1n7HV",
+  "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+]);
+
+/** Every instruction with the program that directly invoked it (null for top-level) and its top-level entry program. */
+function withInvoker(tx: RpcTx): { ix: Ix; invoker: string | null; entry: string }[] {
+  const out: { ix: Ix; invoker: string | null; entry: string }[] = [];
+  const top = tx.transaction.message.instructions;
+  top.forEach((ix) => out.push({ ix, invoker: null, entry: ix.programId }));
+  for (const inner of tx.meta?.innerInstructions ?? []) {
+    const stack: string[] = [top[inner.index]?.programId ?? ""]; // stack[h-1] = program at stack height h
+    for (const ix of inner.instructions) {
+      const h = ix.stackHeight ?? 2;
+      stack.length = Math.max(1, h - 1);
+      out.push({ ix, invoker: stack[h - 2] ?? stack[stack.length - 1] ?? null, entry: stack[0] });
+      stack[h - 1] = ix.programId;
+    }
+  }
   return out;
 }
 
@@ -158,14 +185,48 @@ export function parseSwap(tx: RpcTx | null, wallet: string, signature: string): 
   const solLeg = legs.find(([m]) => m === WSOL_MINT)?.[1].raw ?? 0n;
   const solLegAbs = solLeg < 0n ? -solLeg : solLeg;
   const feeTransfers: { to: string; lamports: number }[] = [];
-  for (const ix of allInstructions(tx)) {
+  const invoked = withInvoker(tx);
+  // A fee is paid at the top level, or directly by the transaction's own entry program (an app's router).
+  // Anything moved deeper — inside an aggregator or AMM call — is a route leg or a protocol fee.
+  const routeLeg = (invoker: string | null, entry: string) => invoker !== null && (invoker !== entry || ROUTE_PROGRAMS.has(invoker));
+  for (const { ix, invoker, entry } of invoked) {
     if (ix.program !== "system" || typeof ix.parsed !== "object" || !ix.parsed || ix.parsed.type !== "transfer") continue;
+    if (routeLeg(invoker, entry)) continue; // moved by a DEX/aggregator: part of the route or a protocol fee
     const info = ix.parsed.info ?? {};
     const to = String(info.destination);
     const lamports = BigInt(Number(info.lamports ?? 0));
     if (info.source !== wallet || to === wallet || JITO_TIP_ACCOUNTS.has(to) || tokenAccountIdx.has(keys.indexOf(to))) continue;
     if (solLegAbs > 0n && lamports * 20n > solLegAbs) continue; // >5% of the SOL leg = the trade itself (e.g. a bonding curve)
+    if (solLegAbs === 0n && lamports > 50_000_000n) continue; // no SOL leg: only small SOL payments can be fees
     feeTransfers.push({ to, lamports: Number(lamports) });
+  }
+
+  // Token-side fees: SPL transfers signed by the wallet to an account it does not own, small relative to that token's leg.
+  // Wrapped-SOL fees are folded into the SOL fee list; other tokens are kept separately and valued at the arrival mark.
+  const tokenFees: { to: string; mint: string; amount: number }[] = [];
+  const ownerOf = (idx: number) => postByIdx.get(idx)?.owner ?? preByIdx.get(idx)?.owner;
+  const mintOf = (idx: number) => postByIdx.get(idx)?.mint ?? preByIdx.get(idx)?.mint;
+  const decOf = (idx: number) => (postByIdx.get(idx) ?? preByIdx.get(idx))?.uiTokenAmount.decimals;
+  for (const { ix, invoker, entry } of invoked) {
+    if ((ix.program !== "spl-token" && ix.program !== "spl-token-2022") || typeof ix.parsed !== "object" || !ix.parsed) continue;
+    if (routeLeg(invoker, entry)) continue; // e.g. a split-route leg into a third pool
+    if (ix.parsed.type !== "transfer" && ix.parsed.type !== "transferChecked") continue;
+    const info = ix.parsed.info as Record<string, unknown>;
+    if (info.authority !== wallet && info.multisigAuthority !== wallet) continue;
+    const src = keys.indexOf(String(info.source));
+    const dst = keys.indexOf(String(info.destination));
+    const dstOwner = ownerOf(dst);
+    if (dstOwner === wallet) continue;
+    const mint = String(info.mint ?? mintOf(src) ?? mintOf(dst) ?? "");
+    const tokenAmount = info.tokenAmount as { amount?: string; decimals?: number } | undefined;
+    const raw = BigInt(String(tokenAmount?.amount ?? info.amount ?? "0"));
+    const decimals = tokenAmount?.decimals ?? decOf(src) ?? decOf(dst);
+    if (!mint || decimals === undefined || raw === 0n) continue;
+    const legRaw = mint === WSOL_MINT ? solLegAbs : (() => { const d = deltas.get(mint)?.raw ?? 0n; return d < 0n ? -d : d; })();
+    if (legRaw === 0n || raw * 20n > legRaw) continue; // not part of this swap's legs, or too large to be a fee
+    const recipient = dstOwner ?? String(info.destination);
+    if (mint === WSOL_MINT) feeTransfers.push({ to: recipient, lamports: Number(raw) });
+    else tokenFees.push({ to: recipient, mint, amount: Number(raw) / 10 ** decimals });
   }
   const programs = [...new Set(allInstructions(tx).map((i) => i.programId))];
 
@@ -187,6 +248,7 @@ export function parseSwap(tx: RpcTx | null, wallet: string, signature: string): 
       venues,
       programs,
       feeTransfers,
+      tokenFees,
       accountKeys: keys,
     },
   };

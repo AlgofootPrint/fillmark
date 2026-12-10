@@ -61,7 +61,7 @@ export default function AppsPage() {
                 <th scope="col" className="r hide-sm">Median size</th>
                 <th scope="col">Mark → all-in cost</th>
                 <th scope="col" className="r">Third-party fees</th>
-                <th scope="col" className="r hide-sm">In-pool (indicative)</th>
+                <th scope="col" className="r">In-pool (indicative)</th>
                 <th scope="col" className="r">All-in</th>
               </tr>
             </thead>
@@ -76,21 +76,15 @@ export default function AppsPage() {
                     <td className="c-pair">
                       <div className="pair">{a.name}</div>
                       <div className="side">
-                        {a.source ? (
-                          <a href={a.source} target="_blank" rel="noreferrer">labelled by DefiLlama fee wallets</a>
-                        ) : a.id === "none" ? (
-                          "baseline · no third-party fee transfer"
-                        ) : (
-                          "unlabelled · identified by its fee wallets"
-                        )}
+                        {a.source ? "DefiLlama label" : a.id === "none" ? "baseline · no third-party fee" : "unlabelled · by fee wallet"}
                         {a.note ? ` · ${a.note}` : ""}
                       </div>
                     </td>
-                    <td className="r num">
+                    <td className="r num" data-label="Swaps">
                       {a.priced}
-                      <div className="muted" style={{ fontSize: 11.5 }}>{a.split} split</div>
+                      <div className="muted" style={{ fontSize: 11.5 }}>{a.split} with block mark</div>
                     </td>
-                    <td className="r num hide-sm">{compactUsd(a.medianSizeUsd)}</td>
+                    <td className="r num hide-sm" data-label="Median size">{compactUsd(a.medianSizeUsd)}</td>
                     <td className="c-gap">
                       <div className="app-bar" role="img" aria-label={`App fee ${fmt(a.appFeeBps.median)}, in-pool ${fmt(a.inPoolBps.median)}`}>
                         <span className="ab-axis" />
@@ -100,14 +94,14 @@ export default function AppsPage() {
                         <span className="ab-dot" style={{ left: `${feeW + poolW}%` }} />
                       </div>
                     </td>
-                    <td className="r num">
+                    <td className="r num c-fee" data-label="Fees">
                       <span className={fee > 0 ? "leak" : ""}>{fmt(a.appFeeBps.median)}</span>
                       <div className="muted" style={{ fontSize: 11.5 }}>
                         {a.appFeeBps.p25 !== null ? `${Math.round(a.appFeeBps.p25)}–${Math.round(a.appFeeBps.p75 ?? 0)}` : ""}
                       </div>
                     </td>
-                    <td className="r num hide-sm">{fmt(a.inPoolBps.median)}</td>
-                    <td className="r num c-cost">
+                    <td className="r num c-pool" data-label="In-pool">{fmt(a.inPoolBps.median)}</td>
+                    <td className="r num c-all" data-label="All-in">
                       <strong>{fmt(a.allInBps.median)}</strong>
                       <div className="muted" style={{ fontSize: 11.5 }}>
                         {a.allInBps.p25 !== null ? `${Math.round(a.allInBps.p25)}–${Math.round(a.allInBps.p75 ?? 0)}` : ""}
@@ -120,8 +114,12 @@ export default function AppsPage() {
           </table>
         </div>
         <div style={{ padding: "12px 24px 20px", display: "flex", gap: 18, flexWrap: "wrap", fontSize: 13 }} className="muted">
-          <span><span className="legend-sw" style={{ background: "var(--leak)" }} /> app fee (median)</span>
-          <span><span className="legend-sw" style={{ background: "color-mix(in oklab, var(--leak) 45%, var(--paper))" }} /> in-pool execution (median)</span>
+          <span><span className="legend-sw" style={{ background: "var(--leak)" }} /> third-party fees (median)</span>
+          <span><span className="legend-sw sw-pool" /> in-pool execution (median)</span>
+          <span>
+            &ldquo;DefiLlama label&rdquo; = recipient wallets or router program listed in{" "}
+            <a href="https://github.com/DefiLlama/dimension-adapters/tree/master/fees" target="_blank" rel="noreferrer">DefiLlama&apos;s public fee adapters</a>.
+          </span>
           <span>
             Numbers under each value are the 25th–75th percentile. Ranked by third-party fees, which are exact. In-pool cost depends on which tokens each
             app&apos;s users trade, so read it as context.

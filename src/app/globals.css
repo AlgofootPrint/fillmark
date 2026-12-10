@@ -1656,3 +1656,75 @@ pre.calc {
     width: 120px;
   }
 }
+
+/* ---------- round 7 fixes ---------- */
+:root {
+  --pool: color-mix(in oklab, var(--leak) 45%, var(--paper));
+  --pool-fill: repeating-linear-gradient(135deg, var(--pool) 0 4px, color-mix(in oklab, var(--pool) 70%, var(--card)) 4px 6px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pool: #c9826b;
+  }
+}
+.app-bar .ab-pool,
+.sw-pool,
+.decomp-legend .sw[style*="pool-fill"] {
+  background: var(--pool-fill);
+}
+.sw-pool {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.split-bar span {
+  opacity: 1 !important;
+}
+.split-bar span:nth-child(2) {
+  background: var(--pool);
+}
+.split-bar span:nth-child(n + 3) {
+  background: var(--ink-3);
+}
+.tok-letter {
+  display: inline-grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.head-nav a {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .head-nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .ledger.apps-table tr.row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "pair pair pair pair" "gap gap gap gap";
+  }
+  .ledger.apps-table td.c-gap .app-bar {
+    width: 100%;
+  }
+  .ledger.apps-table td[data-label] {
+    grid-area: auto;
+    text-align: left;
+  }
+  .ledger.apps-table td.c-pool {
+    display: block;
+  }
+  .ledger.apps-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+}

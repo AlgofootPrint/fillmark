@@ -165,7 +165,7 @@ function ReportBody({ report }: { report: Report }) {
   const parts = useMemo(
     () => [
       { key: "fee", label: "App fees, sent straight from your wallet to the app's fee wallets", value: Math.max(0, s.appFeeUsd), color: "var(--leak)" },
-      { key: "in", label: "In-pool execution: price impact, LP fees, MEV", value: Math.max(0, s.inPoolUsd2), color: "color-mix(in oklab, var(--leak) 45%, var(--paper))" },
+      { key: "in", label: "In-pool execution: price impact, LP fees, MEV", value: Math.max(0, s.inPoolUsd2), color: "var(--pool-fill)" },
       { key: "net", label: "Network fees and Jito tips", value: decNetwork, color: "var(--ink-2)" },
     ],
     [s.appFeeUsd, s.inPoolUsd2, decNetwork],
@@ -301,7 +301,7 @@ function ReportBody({ report }: { report: Report }) {
       {recipients.length > 0 && (
         <section className="panel" style={{ marginBottom: 16 }}>
           <div className="eyebrow">Who took your fee</div>
-          <h3>{usd(recTotal)} went to {recipients.length} wallet{recipients.length === 1 ? "" : "s"} you never chose</h3>
+          <h3>{usd(recTotal)} went to {recipients.length} wallet{recipients.length === 1 ? "" : "s"} inside your swaps</h3>
           <p className="panel-sub">
             Every lamport below left your wallet inside a swap and went to an address that is not a pool. App names come from DefiLlama&apos;s public
             fee adapters; anything else is shown by address, not guessed.

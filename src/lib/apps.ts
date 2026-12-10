@@ -82,18 +82,32 @@ export interface AppAttribution {
   recipients: { to: string; lamports: number; share: number }[];
   /** First non-infrastructure program invoked (an app's own router), if any. */
   program: string | null;
+  /** Fees taken in tokens other than SOL (valued at the arrival mark in assess()). */
+  tokenFees: { to: string; mint: string; amount: number }[];
+  /** How the label was matched: the app's router program, its fee wallet, or not at all. */
+  matchedBy: "program" | "fee-wallet" | null;
+  /** Lamports that went to wallets DefiLlama lists for this app (the app's own cut, when known). */
+  ownCutLamports: number;
 }
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 
-export function attributeApp(swap: Pick<ParsedSwap, "programs" | "feeTransfers">): AppAttribution {
+export function attributeApp(swap: Pick<ParsedSwap, "programs" | "feeTransfers" | "tokenFees">): AppAttribution {
   const fees = swap.feeTransfers;
+  const tokenFees = swap.tokenFees ?? [];
   const total = fees.reduce((s, f) => s + f.lamports, 0);
   const recipients = [...fees].sort((a, b) => b.lamports - a.lamports).map((f) => ({ ...f, share: total ? f.lamports / total : 0 }));
   const program = swap.programs.find((p) => !INFRA.has(p)) ?? null;
-  const label = APPS.find((a) => a.programs.some((p) => swap.programs.includes(p)) || fees.some((f) => a.feeWallets.includes(f.to)));
-  if (label) return { id: label.id, name: label.name, labelled: true, source: label.source, feeLamports: total, recipients, program };
-  if (!fees.length) return { id: "none", name: "No app fee", labelled: false, source: null, feeLamports: 0, recipients, program };
-  const top = recipients[0].to;
-  return { id: `unlabelled:${top}`, name: `Unlabelled · ${short(top)}`, labelled: false, source: null, feeLamports: total, recipients, program };
+  const byWallet = APPS.find((a) => fees.some((f) => a.feeWallets.includes(f.to)) || tokenFees.some((f) => a.feeWallets.includes(f.to)));
+  const byProgram = APPS.find((a) => a.programs.some((p) => swap.programs.includes(p)));
+  const label = byWallet ?? byProgram;
+  const base = { recipients, program, tokenFees, feeLamports: total };
+  if (label) {
+    const own = new Set(label.feeWallets);
+    const ownCutLamports = fees.filter((f) => own.has(f.to)).reduce((s, f) => s + f.lamports, 0);
+    return { ...base, id: label.id, name: label.name, labelled: true, source: label.source, matchedBy: byWallet ? "fee-wallet" : "program", ownCutLamports };
+  }
+  if (!fees.length && !tokenFees.length) return { ...base, id: "none", name: "No app fee", labelled: false, source: null, matchedBy: null, ownCutLamports: 0 };
+  const top = recipients[0]?.to ?? tokenFees[0].to;
+  return { ...base, id: `unlabelled:${top}`, name: `Unlabelled · ${short(top)}`, labelled: false, source: null, matchedBy: null, ownCutLamports: 0 };
 }

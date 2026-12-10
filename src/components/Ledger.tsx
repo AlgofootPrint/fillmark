@@ -94,7 +94,8 @@ export function Ledger({
                         {r.sold.symbol} <span className="arrow" aria-hidden>→</span> {r.bought.symbol}
                       </div>
                       <div className="side">
-                        {r.side} · {r.app.id === "none" ? "no app fee" : r.app.name}
+                        {r.side}
+                        {r.venues.length ? ` · ${r.venues.slice(0, 2).join(" + ")}` : ""} · {r.app.id === "none" ? "no app fee" : r.app.labelled ? r.app.name : `fee → ${r.app.recipients[0]?.to.slice(0, 4)}…`}
                       </div>
                     </td>
                     <td className="hide-sm muted" style={{ whiteSpace: "nowrap" }}>{when(r.blockTime)}</td>

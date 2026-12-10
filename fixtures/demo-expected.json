@@ -17,10 +17,10 @@
  "failedFeeUsd": 0,
  "sandwichFlags": 0,
  "decomposed": 32,
- "driftUsd": 139.35539586247242,
- "executionUsd": 604.3119927065298,
+ "driftUsd": 227.71993137661732,
+ "executionUsd": 515.9474571923852,
  "appFeeUsd": 133.80889749142688,
- "inPoolUsd2": 470.503095215103,
+ "inPoolUsd2": 382.1385597009583,
  "feeCheck": {
   "n": 21,
   "transfersUsd": 70.17043133080362,
@@ -36,7 +36,7 @@
    "volumeUsd": 13717.070842739042,
    "appFeeUsd": 133.80889749142688,
    "appFeeBps": 97.54917724454046,
-   "medianExecBps": 330.90298490243185
+   "medianExecBps": 314.17930370853196
   }
  ],
  "byToken": [

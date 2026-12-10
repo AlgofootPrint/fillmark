@@ -74,6 +74,8 @@ export interface SwapAssessment {
 
 export interface BlockMark {
   mint: string;
+  /** Number of prior trades the median was taken over (1–3). */
+  prints?: number;
   priceUsd: number;
   block: number;
   ageSec: number;
@@ -90,23 +92,29 @@ export interface TokenTrade {
   to_token_address: string;
   price_from_in_usd: string;
   price_to_in_usd: string;
+  is_anomalous?: boolean;
 }
 
-/** The last trade of `mint` (any pool, any trader) in a block strictly before our swap's block. */
+/**
+ * Pre-trade price of `mint`: median of the last (up to 3) non-anomalous Coingecko-indexed trades, any pool and trader,
+ * in blocks strictly before our swap's block and no more than 2 minutes earlier. A single print carries its own impact;
+ * the median of a few is steadier.
+ */
 export function blockBeforeMark(mint: string, signature: string, slot: number, blockTime: number, trades: TokenTrade[]): BlockMark | null {
   const own = trades.find((t) => t.tx_hash === signature);
   const myBlock = own?.block_number ?? slot;
-  let best: TokenTrade | null = null;
-  for (const t of trades) {
-    if (t.tx_hash === signature || t.block_number >= myBlock) continue;
-    if (!best || t.block_number > best.block_number) best = t;
-  }
-  if (!best) return null;
-  const priceUsd = Number(best.from_token_address === mint ? best.price_from_in_usd : best.to_token_address === mint ? best.price_to_in_usd : NaN);
-  if (!(priceUsd > 0)) return null;
-  const ageSec = Math.max(0, blockTime - Math.floor(Date.parse(best.block_timestamp) / 1000));
-  if (ageSec > 120) return null;
-  return { mint, priceUsd, block: best.block_number, ageSec, tx: best.tx_hash, pool: best.pool_address };
+  const priceOf = (t: TokenTrade) => Number(t.from_token_address === mint ? t.price_from_in_usd : t.to_token_address === mint ? t.price_to_in_usd : NaN);
+  const prior = trades
+    .filter((t) => t.tx_hash !== signature && t.block_number < myBlock && !t.is_anomalous && priceOf(t) > 0)
+    .filter((t) => blockTime - Math.floor(Date.parse(t.block_timestamp) / 1000) <= 120)
+    .sort((a, b) => b.block_number - a.block_number)
+    .slice(0, 3);
+  if (!prior.length) return null;
+  const prices = prior.map(priceOf).sort((a, b) => a - b);
+  const priceUsd = prices[prices.length >> 1];
+  const latest = prior[0];
+  const ageSec = Math.max(0, blockTime - Math.floor(Date.parse(latest.block_timestamp) / 1000));
+  return { mint, priceUsd, block: latest.block_number, ageSec, tx: latest.tx_hash, pool: latest.pool_address, prints: prior.length };
 }
 
 /** Split market cost into drift (before your block) and execution (at the block-before price). */
@@ -211,8 +219,15 @@ export function assess(
   const totalCostBps = totalCostUsd !== null ? (totalCostUsd / sold.valueUsd!) * 1e4 : null;
   let unpricedReason: string | undefined;
   if (!priced) unpricedReason = "error" in arrivalSold ? `${sold.symbol}: ${arrivalSold.error}` : "error" in arrivalBought ? `${bought.symbol}: ${arrivalBought.error}` : "Zero-value leg";
-  const app: AppAttribution = swap.app ?? { id: "none", name: "No app fee", labelled: false, source: null, feeLamports: 0, recipients: [], program: null };
-  const appFeeUsd = okSol ? (app.feeLamports / 1e9) * okSol.priceUsd : null;
+  const app: AppAttribution =
+    swap.app ?? { id: "none", name: "No app fee", labelled: false, source: null, feeLamports: 0, recipients: [], program: null, tokenFees: [], matchedBy: null, ownCutLamports: 0 };
+  // Token-side fees are valued at the arrival mark of the leg they came from; a fee in a token we can't price leaves the fee unpriced.
+  const tokenFeeUsd = app.tokenFees.reduce<number | null>((sum, f) => {
+    if (sum === null) return null;
+    const p = f.mint === swap.sold.mint ? okS?.priceUsd : f.mint === swap.bought.mint ? okB?.priceUsd : undefined;
+    return p === undefined ? null : sum + f.amount * p;
+  }, 0);
+  const appFeeUsd = okSol && tokenFeeUsd !== null ? (app.feeLamports / 1e9) * okSol.priceUsd + tokenFeeUsd : null;
   return {
     app,
     appFeeUsd,

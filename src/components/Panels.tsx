@@ -28,7 +28,7 @@ export function TokenTable({ report }: { report: Report }) {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={img} alt="" className="tok-img" loading="lazy" />
                       ) : (
-                        <span className="tok-img" aria-hidden />
+                        <span className="tok-img tok-letter" aria-hidden>{t.symbol.slice(0, 1).toUpperCase()}</span>
                       )}
                       {t.symbol}
                     </span>

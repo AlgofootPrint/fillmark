@@ -1,8 +1,9 @@
 import { getTransaction } from "./solana/rpc";
 import { parseSwap } from "./solana/parse";
-import { tokensMulti, walletTrades } from "./coingecko/client";
+import { tokensMulti, tokenTradesAround, walletTrades } from "./coingecko/client";
+import { attributeApp } from "./apps";
 import { PriceBook } from "./tca/prices";
-import { assess, SOL_MINT, type IndexedTrade, type TokenMeta } from "./tca/compute";
+import { applyBlockMark, assess, blockBeforeMark, SOL_MINT, type IndexedTrade, type TokenMeta } from "./tca/compute";
 import { isWallet } from "./audit";
 import { mode } from "./http";
 
@@ -42,7 +43,27 @@ export async function verifySwap(signature: string, wallet: string) {
   } catch (e) {
     indexError = (e as Error).message;
   }
-  const a = assess(s, meta, book.arrival(s.sold.mint, s.blockTime), book.arrival(s.bought.mint, s.blockTime), book.arrival(SOL_MINT, s.blockTime), indexed);
+  // Exactly the report's pipeline for one swap: app attribution, arrival marks, reconciliation, block-before mark.
+  const a = assess(
+    { ...s, app: attributeApp(s) },
+    meta,
+    book.arrival(s.sold.mint, s.blockTime),
+    book.arrival(s.bought.mint, s.blockTime),
+    book.arrival(SOL_MINT, s.blockTime),
+    indexed,
+  );
+  applyBlockMark(a, null);
+  let blockTrades: unknown[] = [];
+  if (a.priced && a.side !== "swap") {
+    const token = a.side === "sell" ? a.sold.mint : a.bought.mint;
+    try {
+      const around = (await tokenTradesAround(token, s.blockTime)).map((t) => t.attributes);
+      applyBlockMark(a, blockBeforeMark(token, s.signature, s.slot, s.blockTime, around));
+      blockTrades = around.filter((t) => t.block_number < (a.blockMark?.block ?? 0) + 1).slice(0, 5);
+    } catch {
+      /* left unsplit, reported as such */
+    }
+  }
   const { accountKeys: _k, ...swap } = s;
   void _k;
   return {
@@ -61,6 +82,7 @@ export async function verifySwap(signature: string, wallet: string) {
         bought: a.bought.arrival ?? { error: book.arrival(s.bought.mint, s.blockTime) },
       },
       coingeckoIndex: indexError ? { error: indexError } : (indexed ?? []).filter((t) => t.tx_hash === signature),
+      blockMarkInputs: blockTrades,
       result: a,
     },
   };

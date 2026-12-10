@@ -32,6 +32,8 @@ export interface ParsedSwap {
    * platform, bot and referral fees as they actually moved onchain.
    */
   feeTransfers: { to: string; lamports: number }[];
+  /** Token-side fees (non-SOL), e.g. a cut of the bought token or of USDC, valued later at the arrival mark. */
+  tokenFees?: { to: string; mint: string; amount: number }[];
   /** All account keys in the tx (used to find the pool CoinGecko indexed). */
   accountKeys: string[];
 }

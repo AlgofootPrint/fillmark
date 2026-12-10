@@ -71,3 +71,17 @@ describe("block-before mark", () => {
     expect(a.driftUsd! + a.executionUsd!).toBeCloseTo(a.marketCostUsd!, 9);
   });
 });
+
+describe("block-before mark robustness", () => {
+  const MINT = "TOKEN";
+  const T = 1_800_000_000;
+  const tr = (tx: string, block: number, price: number, anomalous = false): TokenTrade => ({
+    tx_hash: tx, block_number: block, block_timestamp: new Date((T - (100 - block)) * 1000).toISOString(), pool_address: "P",
+    from_token_address: "SOL", to_token_address: MINT, price_from_in_usd: "60", price_to_in_usd: String(price), is_anomalous: anomalous,
+  });
+  it("skips anomalous prints and takes the median of the last three", () => {
+    const m = blockBeforeMark(MINT, "me", 100, T, [tr("a", 96, 1.0), tr("b", 97, 1.2), tr("c", 98, 1.1), tr("x", 99, 50, true)]);
+    expect(m?.priceUsd).toBe(1.1);
+    expect(m?.prints).toBe(3);
+  });
+});

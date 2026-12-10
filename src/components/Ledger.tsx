@@ -42,32 +42,6 @@ export function Ledger({
     requestAnimationFrame(() => document.getElementById(`row-${focus}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
   }, [focus, shown, limit]);
 
-  useEffect(() => {
-    const rowsEls = Array.from(document.querySelectorAll<HTMLElement>(".ledger tr.row:not(.in)"));
-    if (!("IntersectionObserver" in window)) {
-      rowsEls.forEach((r) => r.classList.add("in"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          // Also reveal every row above it, so a fast scroll never leaves an empty gap bar behind.
-          const idx = rowsEls.indexOf(e.target as HTMLElement);
-          for (const r of rowsEls.slice(0, idx + 1)) {
-            if (!r.classList.contains("in")) {
-              r.classList.add("in");
-              io.unobserve(r);
-            }
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px" },
-    );
-    rowsEls.forEach((r) => io.observe(r));
-    return () => io.disconnect();
-  }, [shown, limit]);
-
   const counts: Record<Filter, number> = {
     all: rows.length,
     buy: rows.filter((r) => r.side === "buy").length,

@@ -1485,32 +1485,12 @@ pre.calc {
 .section-rule + .section {
   padding-top: var(--s-6);
 }
-/* ledger: each row's gap draws in when it scrolls into view */
-.ledger tr.row .gap .span,
-.ledger tr.row .gap .fill {
+/* ledger: gap bars are drawn by default; they grow once on mount (240ms). The fill dot is never hidden. */
+.gap .fill {
   animation: none;
-  transform: scaleX(0);
 }
-.ledger tr.row .gap .fill {
-  transform: scale(0);
-  transition: transform 220ms var(--ease-out) 260ms;
-}
-.ledger tr.row .gap .span {
-  transition: transform 320ms var(--ease-out);
-}
-.ledger tr.row.in .gap .span {
-  transform: scaleX(1);
-}
-.ledger tr.row.in .gap .fill {
-  transform: scale(1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .ledger tr.row .gap .span {
-    transform: scaleX(1);
-  }
-  .ledger tr.row .gap .fill {
-    transform: scale(1);
-  }
+.eyebrow {
+  text-wrap: balance;
 }
 @media (max-width: 640px) {
   .wallet-table thead {

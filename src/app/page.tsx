@@ -59,7 +59,7 @@ function ProofStrip() {
             {Math.round(Math.min(...fees))}–{Math.round(Math.max(...fees))}
             <small> bps</small>
           </span>
-          <Meter value={Math.max(...fees)} max={200} cells={20} label={`Labelled apps take up to ${Math.round(Math.max(...fees))} bps, on a 200 bps scale`} />
+          <Meter from={Math.min(...fees)} value={Math.max(...fees)} max={200} cells={20} label={`Labelled apps take ${Math.round(Math.min(...fees))} to ${Math.round(Math.max(...fees))} bps, on a 200 bps scale`} />
           <span className="proof-small">
             what {labelled.length} labelled trading apps take in third-party fees, measured on {total} real swaps.
           </span>

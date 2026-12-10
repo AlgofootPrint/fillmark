@@ -2030,3 +2030,17 @@ pre.calc {
 .proof-item .meter .cell {
   width: 5px;
 }
+
+/* ---------- visual review round 4 polish ---------- */
+.split-bar span:nth-child(2) {
+  background: var(--green-ink);
+}
+.meter.stack .cell:not(.on) {
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.meter .cell.on.range {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 2px, var(--ink-3) 2px 4px);
+}
+.fill-dot {
+  background: var(--green-ink);
+}

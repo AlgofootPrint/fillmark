@@ -86,6 +86,7 @@ export default function AppsPage() {
                     <td className="r num hide-sm" data-label="Median size">{compactUsd(a.medianSizeUsd)}</td>
                     <td className="c-gap">
                       <StackMeter
+                        cells={20}
                         fee={fee}
                         pool={Math.max(0, pool)}
                         max={scaleMax}

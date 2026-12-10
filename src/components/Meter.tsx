@@ -11,7 +11,10 @@ export function Meter({
   tone = "ink",
   size = "sm",
   label,
+  from,
 }: {
+  /** Optional lower bound: cells up to `from` are solid, cells from `from` to `value` show the range. */
+  from?: number;
   value: number;
   max: number;
   cells?: number;
@@ -23,12 +26,13 @@ export function Meter({
   const lit = Math.min(cells, Math.round(ratio * cells));
   const partial = Math.min(1, Math.max(0, ratio * cells - Math.floor(ratio * cells)));
   const over = ratio > 1;
+  const litFrom = from === undefined ? lit : Math.min(lit, Math.round((Math.max(0, from) / max) * cells));
   return (
     <span className={`meter meter-${size} tone-${tone}`} role="img" aria-label={label} title={label}>
       {Array.from({ length: cells }, (_, i) => (
         <span
           key={i}
-          className={`cell ${i < lit ? "on" : ""}`}
+          className={`cell ${i < lit ? "on" : ""} ${i >= litFrom && i < lit ? "range" : ""}`}
           style={
             i === lit && !over && partial > 0.15 && lit < cells
               ? { opacity: 0.25 + partial * 0.5 }

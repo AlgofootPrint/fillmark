@@ -16,7 +16,7 @@ for (const reduced of [false, true]) {
   await page.locator(".ledger tr.row").nth(1).click();
   await page.waitForTimeout(100);
   r.drawerBrackets = await page.evaluate(() =>
-    document.getAnimations({ subtree: true } as GetAnimationsOptions).filter((a) => { const t = (a.effect as KeyframeEffect).target as Element; return t?.classList?.contains("calc-wrap"); }).map((a) => ({ pseudo: (a.effect as KeyframeEffect).pseudoElement, name: (a as CSSAnimation).animationName, duration: a.effect!.getTiming().duration })),
+    document.getAnimations().filter((a) => { const t = (a.effect as KeyframeEffect).target as Element; return t?.classList?.contains("calc-wrap"); }).map((a) => ({ pseudo: (a.effect as KeyframeEffect).pseudoElement, name: (a as CSSAnimation).animationName, duration: a.effect!.getTiming().duration })),
   );
   await page.goto("http://localhost:3000/drills");
   await page.locator("#missing-hop button").click();

@@ -1,0 +1,86 @@
+{
+ "sampledAt": "2026-12-10T09:58:02.323Z",
+ "method": "fee payers of recent Jupiter/PumpSwap/Meteora DLMM txs; excluded wallets with 100 txs in <3h (automated) or <15 txs",
+ "wallets": [
+  {
+   "wallet": "6JJexjmUpCPgRLVBXfWC7E3iuPVUsRovLUGAb7r79nar",
+   "txs": 100,
+   "spanH": 5
+  },
+  {
+   "wallet": "GqAjGfdQy2WNoDTzmRh8tmtec16tUo4UGdoMELuyV4Y8",
+   "txs": 66,
+   "spanH": 123
+  },
+  {
+   "wallet": "CtqXA1yanPYGahzuKy9b8jXYxyda5hKVaRrjFjS6XaqA",
+   "txs": 100,
+   "spanH": 5
+  },
+  {
+   "wallet": "G8Yx8su5iah5pRwpMXKUHawbV4iw9ej1QcCFpfoKGEbt",
+   "txs": 21,
+   "spanH": 14
+  },
+  {
+   "wallet": "Aar1uRpPS7Q1quAmq5q3JqHZYFHMdgavnkSA9KfvpRnZ",
+   "txs": 15,
+   "spanH": 12
+  },
+  {
+   "wallet": "2qyqia2tb9KhKhPG1S5ESJEQc79zaQRV7uQDsfBL8jJ5",
+   "txs": 68,
+   "spanH": 123
+  },
+  {
+   "wallet": "7g73sx9f46rdQXjpGSCT9i1oPk3sJAKodKCQUn9DLf3V",
+   "txs": 82,
+   "spanH": 122
+  },
+  {
+   "wallet": "37szXuEsvMQAZ1RAC3k2LJUdcbjLemgMqbFmAtaBvJot",
+   "txs": 100,
+   "spanH": 120
+  },
+  {
+   "wallet": "5Yjrdc5U3HrHnijiRPpXSVYsK6vc55ABcXBowNwG648y",
+   "txs": 100,
+   "spanH": 4
+  },
+  {
+   "wallet": "G4ie53nsk3M43EpVioHRTLNi4vz7E7gZGh5phzb9JdK6",
+   "txs": 49,
+   "spanH": 118
+  },
+  {
+   "wallet": "2LrzkkrngAzoc3w1cDFUyu9hXGVUxJXW9vv6skZo4Esi",
+   "txs": 22,
+   "spanH": 121
+  },
+  {
+   "wallet": "Phhrg6oXPVmShUJdz2tnsidrAgwpHpYKauuGKbPVjEV",
+   "txs": 85,
+   "spanH": 119
+  },
+  {
+   "wallet": "353zXLLdoCmLqGnYT62Vo4PfdYDEt2FeBbJzHsvFqjbG",
+   "txs": 100,
+   "spanH": 14
+  },
+  {
+   "wallet": "RZFSRM6TGYeJdyE1wyca8DsSefftiJTRMDQYoSofATK",
+   "txs": 100,
+   "spanH": 5
+  },
+  {
+   "wallet": "6AQSxkeooC5zfF1VTwVqS6GTQe6qVvZLnvXWfNkckkht",
+   "txs": 100,
+   "spanH": 121
+  },
+  {
+   "wallet": "3EX5occ65hv2FX1xJqKCwjfJcQCJvXbofDi5XbSGwLcj",
+   "txs": 100,
+   "spanH": 17
+  }
+ ]
+}

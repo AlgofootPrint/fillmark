@@ -1,0 +1,90 @@
+import type { RpcTx } from "./parse";
+import { fetchJson, ReplayMiss } from "../http";
+
+const DEFAULT_RPC = "https://solana-rpc.publicnode.com";
+
+export function rpcUrl(): string {
+  return process.env.SOLANA_RPC_URL?.trim() || DEFAULT_RPC;
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export class RpcError extends Error {}
+
+async function call<T>(method: string, params: unknown[], attempts = 6): Promise<T> {
+  let lastErr = "";
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
+      // fixtureKey excludes the RPC URL so provider keys embedded in it never reach fixtures.
+      const res = await fetchJson<{ result?: T; error?: { message: string } }>("rpc", rpcUrl(), {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body,
+        fixtureKey: `rpc ${body}`,
+      });
+      if ((res.body as { error?: unknown })?.error === "Injected fault (failure drill)") throw new RpcError(`${method}: upstream unavailable (HTTP ${res.status})`);
+      if (res.status === 429 || res.status >= 500) {
+        lastErr = `HTTP ${res.status}`;
+        await sleep(800 * 2 ** i);
+        continue;
+      }
+      const j = res.body;
+      if (j.error) throw new RpcError(`${method}: ${j.error.message}`);
+      return j.result as T;
+    } catch (e) {
+      if (e instanceof RpcError || e instanceof ReplayMiss) throw e;
+      lastErr = (e as Error).message;
+      await sleep(800 * 2 ** i);
+    }
+  }
+  throw new RpcError(`${method} failed after retries (${lastErr})`);
+}
+
+export interface SigInfo {
+  signature: string;
+  slot: number;
+  blockTime: number | null;
+  err: unknown;
+}
+
+/** Most recent signatures for an address, newest first, stopping at `sinceUnix` or `max`. */
+export async function recentSignatures(address: string, max: number, sinceUnix: number): Promise<SigInfo[]> {
+  const out: SigInfo[] = [];
+  let before: string | undefined;
+  while (out.length < max) {
+    const page = await call<SigInfo[]>("getSignaturesForAddress", [
+      address,
+      { limit: Math.min(1000, max - out.length), ...(before ? { before } : {}) },
+    ]);
+    if (!page.length) break;
+    for (const s of page) {
+      if (s.blockTime && s.blockTime < sinceUnix) return out;
+      out.push(s);
+    }
+    before = page[page.length - 1].signature;
+    if (page.length < 1000) break;
+  }
+  return out;
+}
+
+export function getTransaction(signature: string): Promise<RpcTx | null> {
+  return call<RpcTx | null>("getTransaction", [
+    signature,
+    { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed" },
+  ]);
+}
+
+/** Run `fn` over items with bounded concurrency, preserving order. */
+export async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T, i: number) => Promise<R>): Promise<R[]> {
+  const out = new Array<R>(items.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i], i);
+    }
+  });
+  await Promise.all(workers);
+  return out;
+}

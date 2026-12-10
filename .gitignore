@@ -1,0 +1,15 @@
+# private working evidence (never publish)
+/hackathon/
+# env
+.env
+.env.*
+!.env.example
+# deps/build
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store

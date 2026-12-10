@@ -1,0 +1,33 @@
+{
+  "name": "fillmark",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Execution-quality reports for Solana wallets, powered by Coingecko API data.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "vitest run",
+    "study": "tsx scripts/study.ts",
+    "find-wallets": "tsx scripts/find-wallets.ts",
+    "record-demo": "tsx scripts/record-demo.ts"
+  },
+  "dependencies": {
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "type": "module"
+}

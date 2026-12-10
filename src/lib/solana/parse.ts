@@ -1,0 +1,172 @@
+import { JITO_TIP_ACCOUNTS, VENUE_PROGRAMS } from "./programs";
+import { Leg, ParseResult, WSOL_MINT } from "../types";
+
+/* Minimal shape of a `getTransaction` response with `encoding: "jsonParsed"`. */
+interface TokenBal {
+  accountIndex: number;
+  mint: string;
+  owner?: string;
+  uiTokenAmount: { amount: string; decimals: number };
+}
+interface Ix {
+  programId: string;
+  program?: string;
+  parsed?: { type?: string; info?: Record<string, unknown> } | string;
+}
+export interface RpcTx {
+  slot: number;
+  blockTime: number | null;
+  meta: {
+    err: unknown;
+    fee: number;
+    preBalances: number[];
+    postBalances: number[];
+    preTokenBalances?: TokenBal[];
+    postTokenBalances?: TokenBal[];
+    innerInstructions?: { index: number; instructions: Ix[] }[];
+  } | null;
+  transaction: {
+    signatures: string[];
+    message: {
+      accountKeys: { pubkey: string; signer: boolean; writable: boolean }[];
+      instructions: Ix[];
+    };
+  };
+}
+
+/** SOL residue below this (after fees, tips and rent are removed) is treated as noise, not a swap leg. */
+const SOL_RESIDUE_LAMPORTS = 500_000n; // 0.0005 SOL
+
+function allInstructions(tx: RpcTx): Ix[] {
+  const out = [...tx.transaction.message.instructions];
+  for (const inner of tx.meta?.innerInstructions ?? []) out.push(...inner.instructions);
+  return out;
+}
+
+function venuesOf(tx: RpcTx): string[] {
+  const seen = new Set<string>();
+  for (const ix of allInstructions(tx)) {
+    const label = VENUE_PROGRAMS[ix.programId];
+    if (label) seen.add(label);
+  }
+  return [...seen];
+}
+
+/**
+ * Turn one transaction into a swap from `wallet`'s point of view, or explain why it is not one.
+ *
+ * Method: net balance changes of every token account the wallet owns, plus its SOL balance
+ * (with network fee, Jito tips and refundable rent removed, and wrapped SOL merged into SOL).
+ * A swap is exactly one asset going down and exactly one going up. This is route-agnostic:
+ * it works for Jupiter, direct AMM calls, Pump.fun, bots — anything that moves the wallet's balances.
+ */
+export function parseSwap(tx: RpcTx | null, wallet: string, signature: string): ParseResult {
+  if (!tx || !tx.meta) return { skipped: { signature, blockTime: null, reason: "not-found" } };
+  const keys = tx.transaction.message.accountKeys.map((k) => k.pubkey);
+  const venues = venuesOf(tx);
+  const blockTime = tx.blockTime ?? 0;
+  const w = keys.indexOf(wallet);
+  const isPayer = keys[0] === wallet;
+
+  if (tx.meta.err) {
+    return {
+      skipped: { signature, blockTime, reason: "failed", feeLamports: isPayer ? tx.meta.fee : 0, venues },
+    };
+  }
+  if (w < 0) return { skipped: { signature, blockTime, reason: "not-a-swap" } };
+
+  const pre = tx.meta.preTokenBalances ?? [];
+  const post = tx.meta.postTokenBalances ?? [];
+
+  // 1. Token deltas for accounts owned by the wallet, keyed by mint.
+  const deltas = new Map<string, { raw: bigint; decimals: number }>();
+  const bump = (mint: string, decimals: number, d: bigint) => {
+    const cur = deltas.get(mint) ?? { raw: 0n, decimals };
+    cur.raw += d;
+    deltas.set(mint, cur);
+  };
+  const preByIdx = new Map(pre.map((b) => [b.accountIndex, b]));
+  const postByIdx = new Map(post.map((b) => [b.accountIndex, b]));
+  const idxs = new Set([...preByIdx.keys(), ...postByIdx.keys()]);
+  for (const i of idxs) {
+    const a = preByIdx.get(i);
+    const b = postByIdx.get(i);
+    const owner = b?.owner ?? a?.owner;
+    if (owner !== wallet) continue;
+    const mint = (b ?? a)!.mint;
+    const decimals = (b ?? a)!.uiTokenAmount.decimals;
+    const d = BigInt(b?.uiTokenAmount.amount ?? "0") - BigInt(a?.uiTokenAmount.amount ?? "0");
+    if (d !== 0n) bump(mint, decimals, d);
+  }
+
+  // 2. Jito tips paid by the wallet.
+  let tip = 0n;
+  for (const ix of allInstructions(tx)) {
+    if (ix.program !== "system" || typeof ix.parsed !== "object" || !ix.parsed) continue;
+    const info = ix.parsed.info ?? {};
+    if (ix.parsed.type === "transfer" && info.source === wallet && JITO_TIP_ACCOUNTS.has(String(info.destination))) {
+      tip += BigInt(Number(info.lamports ?? 0));
+    }
+  }
+
+  // 3. Refundable rent: accounts newly funded in this tx (payer = wallet) or wallet token accounts closed back to it.
+  let rent = 0n;
+  if (isPayer) {
+    for (let i = 0; i < keys.length; i++) {
+      if (i === w || JITO_TIP_ACCOUNTS.has(keys[i])) continue;
+      const before = BigInt(tx.meta.preBalances[i] ?? 0);
+      const after = BigInt(tx.meta.postBalances[i] ?? 0);
+      const wsolPost = postByIdx.get(i)?.mint === WSOL_MINT ? BigInt(postByIdx.get(i)!.uiTokenAmount.amount) : 0n;
+      const wsolPre = preByIdx.get(i)?.mint === WSOL_MINT ? BigInt(preByIdx.get(i)!.uiTokenAmount.amount) : 0n;
+      if (before === 0n && after > 0n) rent += after - wsolPost;
+      else if (before > 0n && after === 0n && preByIdx.get(i)?.owner === wallet) rent -= before - wsolPre;
+    }
+  }
+
+  // 4. Native SOL change attributable to trading.
+  const fee = isPayer ? BigInt(tx.meta.fee) : 0n;
+  const lamportDelta = BigInt(tx.meta.postBalances[w]) - BigInt(tx.meta.preBalances[w]);
+  const native = lamportDelta + fee + tip + rent;
+  const wsol = deltas.get(WSOL_MINT);
+  const solRaw = native + (wsol?.raw ?? 0n);
+  deltas.delete(WSOL_MINT);
+  if (solRaw !== 0n) deltas.set(WSOL_MINT, { raw: solRaw, decimals: 9 });
+
+  // 5. Classify.
+  let legs = [...deltas.entries()].filter(([, v]) => v.raw !== 0n);
+  if (legs.length > 2) {
+    const sol = deltas.get(WSOL_MINT);
+    if (sol && (sol.raw < 0n ? -sol.raw : sol.raw) < SOL_RESIDUE_LAMPORTS) legs = legs.filter(([m]) => m !== WSOL_MINT);
+  }
+  if (legs.length === 2 && legs[0][0] === WSOL_MINT) legs.reverse();
+  const neg = legs.filter(([, v]) => v.raw < 0n);
+  const posi = legs.filter(([, v]) => v.raw > 0n);
+  if (legs.length > 2) return { skipped: { signature, blockTime, reason: "multi-asset", venues } };
+  if (neg.length !== 1 || posi.length !== 1) return { skipped: { signature, blockTime, reason: "not-a-swap", venues } };
+  // SOL-only residue on one side (e.g. a plain transfer that also paid rent) is not a swap.
+  for (const [m, v] of legs) {
+    if (m === WSOL_MINT && (v.raw < 0n ? -v.raw : v.raw) < SOL_RESIDUE_LAMPORTS && venues.length === 0) {
+      return { skipped: { signature, blockTime, reason: "not-a-swap", venues } };
+    }
+  }
+
+  const toLeg = (mint: string, v: { raw: bigint; decimals: number }): Leg => {
+    const abs = v.raw < 0n ? -v.raw : v.raw;
+    return { mint, raw: abs.toString(), decimals: v.decimals, amount: Number(abs) / 10 ** v.decimals };
+  };
+
+  return {
+    swap: {
+      signature,
+      slot: tx.slot,
+      blockTime,
+      sold: toLeg(neg[0][0], neg[0][1]),
+      bought: toLeg(posi[0][0], posi[0][1]),
+      feeLamports: Number(fee),
+      tipLamports: Number(tip),
+      rentLamports: Number(rent),
+      venues,
+      accountKeys: keys,
+    },
+  };
+}

@@ -157,8 +157,9 @@ function Gap({ bpsValue }: { bpsValue: number | null }) {
   const t = Math.max(-1, Math.min(1, bpsValue / SCALE));
   const pos = 50 + t * 46;
   const color = bpsValue > 0 ? "var(--leak)" : "var(--gain)";
+  const capped = Math.abs(bpsValue) > SCALE;
   return (
-    <div className="gap" style={{ color }} aria-label={`Fill ${bps(bpsValue)} from the mark`} role="img">
+    <div className={`gap ${capped ? (bpsValue > 0 ? "capped-r" : "capped-l") : ""}`} style={{ color }} aria-label={`Fill ${bps(bpsValue)} from the mark${capped ? " (beyond the ±500 bps scale)" : ""}`} role="img" title={capped ? "Beyond the ±500 bps scale" : undefined}>
       <span className="axis" />
       <span className="span" style={{ left: `${Math.min(50, pos)}%`, width: `${Math.abs(pos - 50)}%`, background: color, transformOrigin: t >= 0 ? "left" : "right" }} />
       <span className="mark" />

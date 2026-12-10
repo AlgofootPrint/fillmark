@@ -1548,3 +1548,23 @@ pre.calc {
     font-size: 13px;
   }
 }
+/* off-scale rows: a small chevron past the dot says "the gap continues beyond ±500 bps" */
+.gap.capped-r::after,
+.gap.capped-l::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+}
+.gap.capped-r::after {
+  right: -4px;
+  transform: rotate(45deg);
+}
+.gap.capped-l::after {
+  left: -4px;
+  transform: rotate(-135deg);
+}

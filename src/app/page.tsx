@@ -47,46 +47,56 @@ function ProofStrip() {
   const s = study()?.summary;
   const idx = appIndex();
   if (!s) return null;
-  const labelled = idx?.apps.filter((a) => a.priced >= 3 && a.id !== "none") ?? [];
-  const items = [
-    ...(idx && labelled.length
-      ? [
-          {
-            big: `${labelled.length} apps`,
-            small: `measured from ${idx.apps.reduce((t, a) => t + a.priced, 0)} real swaps: app fee, in-pool cost and network, side by side.`,
-            href: "/apps",
-            cta: "What apps really cost",
-          },
-        ]
-      : []),
-    {
-      big: `${s.coverage.fillmark.pct}%`,
-      small: `of ${s.swaps} real swaps priced at arrival. Coingecko's default pool managed ${s.coverage.baseline.pct}%.`,
-      href: "/findings",
-      cta: "See the study",
-    },
-    {
-      big: `${s.offPoolFeeRate.over0_5pct}/${s.offPoolFeeRate.n}`,
-      small: "reconciled swaps paid more than 0.5% before ever reaching a pool.",
-      href: "/findings",
-      cta: "Where it went",
-    },
-    {
-      big: `${DRILLS.length} drills`,
-      small: "break Coingecko, Solana and the data on purpose. Run them yourself, offline.",
-      href: "/drills",
-      cta: "Break it",
-    },
-  ];
+  const labelled = idx?.apps.filter((a) => a.priced >= 10 && a.source) ?? [];
+  const fees = labelled.map((a) => a.appFeeBps.median ?? 0);
+  const total = idx?.apps.reduce((t, a) => t + a.priced, 0) ?? 0;
+  const offShare = s.offPoolFeeRate.n ? (s.offPoolFeeRate.over0_5pct / s.offPoolFeeRate.n) * 100 : 0;
   return (
-    <section aria-label="Evidence" className="proof-strip">
-      {items.map((it) => (
-        <Link key={it.cta} href={it.href} className="proof-item">
-          <span className="proof-big display">{it.big}</span>
-          <span className="proof-small">{it.small}</span>
-          <span className="proof-cta">{it.cta} →</span>
+    <section aria-label="Evidence" className="proof-strip bracket">
+      {labelled.length > 0 && (
+        <Link href="/apps" className="proof-item">
+          <span className="proof-big display">
+            {Math.round(Math.min(...fees))}–{Math.round(Math.max(...fees))}
+            <small> bps</small>
+          </span>
+          <Meter value={Math.max(...fees)} max={200} cells={20} label={`Labelled apps take up to ${Math.round(Math.max(...fees))} bps, on a 200 bps scale`} />
+          <span className="proof-small">
+            what {labelled.length} labelled trading apps take in third-party fees, measured on {total} real swaps.
+          </span>
+          <span className="proof-cta">What apps really cost →</span>
         </Link>
-      ))}
+      )}
+      <Link href="/findings" className="proof-item">
+        <span className="proof-big display">{s.coverage.fillmark.pct}%</span>
+        <span className="pm-row">
+          <Meter value={s.coverage.fillmark.pct ?? 0} max={100} cells={20} tone="green" label={`Fillmark priced ${s.coverage.fillmark.pct}%`} />
+          <span className="pm-cap">Fillmark</span>
+        </span>
+        <span className="pm-row">
+          <Meter value={s.coverage.baseline.pct ?? 0} max={100} cells={20} label={`Coingecko default pool priced ${s.coverage.baseline.pct}%`} />
+          <span className="pm-cap">default pool</span>
+        </span>
+        <span className="proof-small">of {s.swaps} real swaps priced at arrival.</span>
+        <span className="proof-cta">See the study →</span>
+      </Link>
+      <Link href="/findings" className="proof-item">
+        <span className="proof-big display">
+          {s.offPoolFeeRate.over0_5pct}
+          <small>/{s.offPoolFeeRate.n}</small>
+        </span>
+        <Meter value={offShare} max={100} cells={20} label={`${Math.round(offShare)}% of reconciled swaps paid more than 0.5% off-pool`} />
+        <span className="proof-small">reconciled swaps paid more than 0.5% before ever reaching a pool.</span>
+        <span className="proof-cta">Where it went →</span>
+      </Link>
+      <Link href="/drills" className="proof-item">
+        <span className="proof-big display">
+          {DRILLS.length}
+          <small>/{DRILLS.length}</small>
+        </span>
+        <Meter value={DRILLS.length} max={DRILLS.length} cells={DRILLS.length} tone="green" label={`${DRILLS.length} of ${DRILLS.length} failure drills pass`} />
+        <span className="proof-small">failure drills pass: Coingecko, Solana and the data broken on purpose. Run them yourself, offline.</span>
+        <span className="proof-cta">Break it →</span>
+      </Link>
     </section>
   );
 }

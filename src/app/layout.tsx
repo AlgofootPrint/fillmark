@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Sora } from "next/font/google";
 import Link from "next/link";
 import { Brand } from "@/components/Logo";
+import { NavLinks } from "@/components/NavLinks";
 import "./globals.css";
 
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap", weight: ["300", "400", "500"] });
@@ -34,22 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="brand" aria-label="Fillmark home">
               <Brand />
             </Link>
-            <nav className="head-nav" aria-label="Primary">
-              <Link href="/apps">App costs</Link>
-              <Link href="/report?demo=1" className="hide-sm">Demo</Link>
-              <Link href="/findings" className="hide-sm">Findings</Link>
-              <Link href="/drills" className="hide-sm">Drills</Link>
-              <Link href="/judges">For judges</Link>
-              <details className="nav-more show-sm">
-                <summary aria-label="More pages">More</summary>
-                <div className="nav-menu">
-                  <Link href="/report?demo=1">Demo report</Link>
-                  <Link href="/findings">Findings</Link>
-                  <Link href="/drills">Failure drills</Link>
-                  <Link href="/audit">Blink</Link>
-                </div>
-              </details>
-            </nav>
+            <NavLinks />
           </div>
         </header>
         <main>{children}</main>

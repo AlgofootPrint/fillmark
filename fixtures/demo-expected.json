@@ -16,6 +16,29 @@
  "failedTxs": 0,
  "failedFeeUsd": 0,
  "sandwichFlags": 0,
+ "decomposed": 32,
+ "driftUsd": 139.35539586247242,
+ "executionUsd": 604.3119927065298,
+ "appFeeUsd": 133.80889749142688,
+ "inPoolUsd2": 470.503095215103,
+ "feeCheck": {
+  "n": 21,
+  "transfersUsd": 70.17043133080362,
+  "offPoolUsd": 91.89079058106347
+ },
+ "byApp": [
+  {
+   "id": "unlabelled:HR6xhpJYYiTvmAtUZvpLMN7qbr6TxCw1Sgq3fab8vCoa",
+   "name": "Unlabelled · HR6x…vCoa",
+   "labelled": false,
+   "source": null,
+   "swaps": 32,
+   "volumeUsd": 13717.070842739042,
+   "appFeeUsd": 133.80889749142688,
+   "appFeeBps": 97.54917724454046,
+   "medianExecBps": 330.90298490243185
+  }
+ ],
  "byToken": [
   {
    "mint": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",

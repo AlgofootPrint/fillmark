@@ -109,17 +109,20 @@ export function parseSwap(tx: RpcTx | null, wallet: string, signature: string): 
     }
   }
 
-  // 3. Refundable rent: accounts newly funded in this tx (payer = wallet) or wallet token accounts closed back to it.
+  // 3. Refundable rent: only the wallet's OWN token accounts created (deposit) or closed (refund) in this tx.
+  //    Lamports sent to any other new account (fee recipients, program PDAs) are a real cost, not rent.
   let rent = 0n;
   if (isPayer) {
     for (let i = 0; i < keys.length; i++) {
-      if (i === w || JITO_TIP_ACCOUNTS.has(keys[i])) continue;
+      if (i === w) continue;
       const before = BigInt(tx.meta.preBalances[i] ?? 0);
       const after = BigInt(tx.meta.postBalances[i] ?? 0);
-      const wsolPost = postByIdx.get(i)?.mint === WSOL_MINT ? BigInt(postByIdx.get(i)!.uiTokenAmount.amount) : 0n;
-      const wsolPre = preByIdx.get(i)?.mint === WSOL_MINT ? BigInt(preByIdx.get(i)!.uiTokenAmount.amount) : 0n;
-      if (before === 0n && after > 0n) rent += after - wsolPost;
-      else if (before > 0n && after === 0n && preByIdx.get(i)?.owner === wallet) rent -= before - wsolPre;
+      const postTb = postByIdx.get(i);
+      const preTb = preByIdx.get(i);
+      const wsolPost = postTb?.mint === WSOL_MINT ? BigInt(postTb.uiTokenAmount.amount) : 0n;
+      const wsolPre = preTb?.mint === WSOL_MINT ? BigInt(preTb.uiTokenAmount.amount) : 0n;
+      if (before === 0n && after > 0n && postTb?.owner === wallet) rent += after - wsolPost;
+      else if (before > 0n && after === 0n && preTb?.owner === wallet) rent -= before - wsolPre;
     }
   }
 
@@ -150,6 +153,22 @@ export function parseSwap(tx: RpcTx | null, wallet: string, signature: string): 
     }
   }
 
+  // Fee transfers: plain SOL sent by the wallet to non-token accounts, small relative to the SOL leg.
+  const tokenAccountIdx = new Set([...preByIdx.keys(), ...postByIdx.keys()]);
+  const solLeg = legs.find(([m]) => m === WSOL_MINT)?.[1].raw ?? 0n;
+  const solLegAbs = solLeg < 0n ? -solLeg : solLeg;
+  const feeTransfers: { to: string; lamports: number }[] = [];
+  for (const ix of allInstructions(tx)) {
+    if (ix.program !== "system" || typeof ix.parsed !== "object" || !ix.parsed || ix.parsed.type !== "transfer") continue;
+    const info = ix.parsed.info ?? {};
+    const to = String(info.destination);
+    const lamports = BigInt(Number(info.lamports ?? 0));
+    if (info.source !== wallet || to === wallet || JITO_TIP_ACCOUNTS.has(to) || tokenAccountIdx.has(keys.indexOf(to))) continue;
+    if (solLegAbs > 0n && lamports * 20n > solLegAbs) continue; // >5% of the SOL leg = the trade itself (e.g. a bonding curve)
+    feeTransfers.push({ to, lamports: Number(lamports) });
+  }
+  const programs = [...new Set(allInstructions(tx).map((i) => i.programId))];
+
   const toLeg = (mint: string, v: { raw: bigint; decimals: number }): Leg => {
     const abs = v.raw < 0n ? -v.raw : v.raw;
     return { mint, raw: abs.toString(), decimals: v.decimals, amount: Number(abs) / 10 ** v.decimals };
@@ -166,6 +185,8 @@ export function parseSwap(tx: RpcTx | null, wallet: string, signature: string): 
       tipLamports: Number(tip),
       rentLamports: Number(rent),
       venues,
+      programs,
+      feeTransfers,
       accountKeys: keys,
     },
   };

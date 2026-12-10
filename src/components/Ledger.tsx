@@ -93,7 +93,9 @@ export function Ledger({
                       <div className="pair">
                         {r.sold.symbol} <span className="arrow" aria-hidden>→</span> {r.bought.symbol}
                       </div>
-                      <div className="side">{r.side}{r.venues.length ? ` · ${r.venues.slice(0, 2).join(" + ")}` : ""}</div>
+                      <div className="side">
+                        {r.side} · {r.app.id === "none" ? "no app fee" : r.app.name}
+                      </div>
                     </td>
                     <td className="hide-sm muted" style={{ whiteSpace: "nowrap" }}>{when(r.blockTime)}</td>
                     <td className="r num hide-sm">{usd(r.sold.valueUsd)}</td>
@@ -183,6 +185,15 @@ function Proof({ r }: { r: SwapAssessment }) {
               <div><span className="k">market cost  </span>{usd(r.marketCostUsd, { precise: true })} <span className="k">({bps(r.marketCostBps)})</span></div>
               <div><span className="k">network fee  </span>{usd(r.networkFeeUsd, { precise: true })}{r.tipUsd ? <> <span className="k">+ tip</span> {usd(r.tipUsd, { precise: true })}</> : null}</div>
               <div><span className="k">total        </span><strong className={(r.totalCostUsd ?? 0) > 0 ? "leak" : "gain"}>{usd(r.totalCostUsd, { precise: true, sign: true })}</strong> <span className="k">({bps(r.totalCostBps, true)})</span></div>
+              {r.executionUsd !== null && r.executionUsd !== undefined && (
+                <>
+                  <hr />
+                  <div><span className="k">drift        </span>{usd(r.driftUsd, { precise: true, sign: true })} <span className="k">minute mark → block before yours</span></div>
+                  <div><span className="k">execution    </span><strong>{usd(r.executionUsd, { precise: true, sign: true })}</strong> <span className="k">at the block-before price</span></div>
+                  <div><span className="k">  app fee    </span>{usd(r.appFeeUsd, { precise: true })} <span className="k">({bps(r.appFeeBps)})</span></div>
+                  <div><span className="k">  in-pool    </span>{usd((r.executionUsd ?? 0) - (r.appFeeUsd ?? 0), { precise: true, sign: true })}</div>
+                </>
+              )}
               {rec.status === "matched" && (
                 <>
                   <hr />
@@ -216,6 +227,40 @@ function Proof({ r }: { r: SwapAssessment }) {
           <dd className="num">{r.sold.arrival ? `close of ${isoMinute(r.sold.arrival.candleTs)} candle · ${r.sold.arrival.staleSec}s before` : "—"}</dd>
           <dt>Mark ({r.bought.symbol})</dt>
           <dd className="num">{r.bought.arrival ? `close of ${isoMinute(r.bought.arrival.candleTs)} candle · ${r.bought.arrival.staleSec}s before` : "—"}</dd>
+          <dt>Block mark</dt>
+          <dd>
+            {r.blockMark ? (
+              <>
+                <span className="num">{price(r.blockMark.priceUsd)}</span> from{" "}
+                <a href={`https://solscan.io/tx/${r.blockMark.tx}`} target="_blank" rel="noreferrer">the last trade</a> in block{" "}
+                <span className="num">{r.blockMark.block}</span>, {r.blockMark.ageSec}s earlier (Coingecko token trades)
+              </>
+            ) : (
+              "No Coingecko-indexed trade in an earlier block within 2 min, so drift and execution are not split"
+            )}
+          </dd>
+          <dt>App</dt>
+          <dd>
+            {r.app.id === "none" ? (
+              "No fee transfer to a third party in this transaction"
+            ) : (
+              <>
+                {r.app.source ? (
+                  <a href={r.app.source} target="_blank" rel="noreferrer">{r.app.name}</a>
+                ) : (
+                  r.app.name
+                )}
+                {" · "}
+                {r.app.recipients.map((f, i) => (
+                  <span key={f.to}>
+                    {i ? ", " : ""}
+                    <a className="num" href={`https://solscan.io/account/${f.to}`} target="_blank" rel="noreferrer">{short(f.to, 4)}</a> {Math.round(f.share * 100)}%
+                  </span>
+                ))}
+                {r.app.program ? <span className="muted"> · program {short(r.app.program, 4)}</span> : null}
+              </>
+            )}
+          </dd>
           <dt>Mark source</dt>
           <dd>
             {[r.sold, r.bought].map((l) =>

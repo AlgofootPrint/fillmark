@@ -166,12 +166,22 @@ export async function walletTrades(wallet: string, fromUnix: number, toUnix: num
   return out;
 }
 
-/** Every trade of a token across all pools within a short window (used to look for sandwich patterns). */
-export async function tokenTradesAround(mint: string, unix: number) {
-  const from = isoMinute(unix);
-  const to = isoMinute(unix + 60);
-  const res = await cg<RangedTradesResponse>(
-    `/onchain/networks/solana/tokens/${mint}/trades/range?from=${from}&to=${to}&per_page=300`,
-  );
-  return res.data ?? [];
+/**
+ * Every trade of a token across all pools from two minutes before to one minute after a swap.
+ * Used for the block-before mark (last trade in an earlier block) and to look for sandwich patterns.
+ */
+export async function tokenTradesAround(mint: string, unix: number, maxPages = 3) {
+  const from = isoMinute(unix - 120);
+  const to = isoMinute(Math.min(unix + 60, Math.floor(Date.now() / 1000)));
+  const out: RangedTradesResponse["data"] = [];
+  let cursor: string | undefined;
+  for (let p = 0; p < maxPages; p++) {
+    const res = await cg<RangedTradesResponse>(
+      `/onchain/networks/solana/tokens/${mint}/trades/range?from=${from}&to=${to}&per_page=300${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`,
+    );
+    out.push(...(res.data ?? []));
+    cursor = res.meta?.next_cursor ?? undefined;
+    if (!cursor) break;
+  }
+  return out;
 }

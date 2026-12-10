@@ -25,6 +25,13 @@ export interface ParsedSwap {
   rentLamports: number;
   /** Human labels of DEX/aggregator programs invoked. */
   venues: string[];
+  /** Every program id invoked (top-level and inner), unique. */
+  programs: string[];
+  /**
+   * Small SOL transfers from the wallet to third-party accounts inside the swap (≤5% of the SOL leg):
+   * platform, bot and referral fees as they actually moved onchain.
+   */
+  feeTransfers: { to: string; lamports: number }[];
   /** All account keys in the tx (used to find the pool CoinGecko indexed). */
   accountKeys: string[];
 }

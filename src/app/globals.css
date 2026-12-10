@@ -1568,3 +1568,9 @@ pre.calc {
   left: -4px;
   transform: rotate(-135deg);
 }
+.headline-split {
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+  max-width: 38em;
+}

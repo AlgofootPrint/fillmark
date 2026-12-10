@@ -160,17 +160,32 @@ function ReportBody({ report }: { report: Report }) {
   const s = report.summary;
   const [focus, setFocus] = useState<string | null>(null);
   const sym = (m: string) => report.tokens[m]?.symbol;
-  const reconciledRows = report.rows.filter((r) => r.priced && r.reconciliation.status === "matched");
-  const recNetwork = reconciledRows.reduce((a, r) => a + (r.networkFeeUsd ?? 0) + (r.tipUsd ?? 0), 0);
+  const decRows = report.rows.filter((r) => r.priced && r.executionUsd !== null && r.executionUsd !== undefined);
+  const decNetwork = decRows.reduce((a, r) => a + (r.networkFeeUsd ?? 0) + (r.tipUsd ?? 0), 0);
   const parts = useMemo(
     () => [
-      { key: "off", label: "Fees taken before your trade reached a pool", value: Math.max(0, s.offPoolUsd), color: "var(--leak)" },
-      { key: "in", label: "In-pool execution: price impact, LP fees, drift", value: Math.max(0, s.inPoolUsd), color: "color-mix(in oklab, var(--leak) 45%, var(--paper))" },
-      { key: "net", label: "Network fees and Jito tips", value: recNetwork, color: "var(--ink-2)" },
+      { key: "fee", label: "App fees, sent straight from your wallet to the app's fee wallets", value: Math.max(0, s.appFeeUsd), color: "var(--leak)" },
+      { key: "in", label: "In-pool execution: price impact, LP fees, MEV", value: Math.max(0, s.inPoolUsd2), color: "color-mix(in oklab, var(--leak) 45%, var(--paper))" },
+      { key: "net", label: "Network fees and Jito tips", value: decNetwork, color: "var(--ink-2)" },
     ],
-    [s.offPoolUsd, s.inPoolUsd, recNetwork],
+    [s.appFeeUsd, s.inPoolUsd2, decNetwork],
   );
   const partsTotal = parts.reduce((a, p) => a + p.value, 0);
+  const recipients = useMemo(() => {
+    const m = new Map<string, { to: string; lamports: number; usd: number; swaps: number; app: string }>();
+    for (const r of report.rows) {
+      const solPx = r.app.feeLamports > 0 && r.appFeeUsd ? r.appFeeUsd / (r.app.feeLamports / 1e9) : 0;
+      for (const f of r.app.recipients) {
+        const cur = m.get(f.to) ?? { to: f.to, lamports: 0, usd: 0, swaps: 0, app: r.app.name };
+        cur.lamports += f.lamports;
+        cur.usd += (f.lamports / 1e9) * solPx;
+        cur.swaps++;
+        m.set(f.to, cur);
+      }
+    }
+    return [...m.values()].sort((a, b) => b.usd - a.usd).slice(0, 6);
+  }, [report.rows]);
+  const recTotal = recipients.reduce((a, r) => a + r.usd, 0);
   const positive = s.totalCostUsd > 0;
 
   return (
@@ -195,7 +210,7 @@ function ReportBody({ report }: { report: Report }) {
 
       <section className="headline reveal" aria-labelledby="headline-figure">
         <div>
-          <div className="eyebrow">Total execution cost vs. Coingecko arrival price</div>
+          <div className="eyebrow">Implementation shortfall vs. Coingecko arrival price</div>
           <p id="headline-figure" className={`headline-figure ${positive ? "" : "neutral"}`} aria-label={usd(s.totalCostUsd)}>
             <CountUp value={s.totalCostUsd} />
           </p>
@@ -203,6 +218,14 @@ function ReportBody({ report }: { report: Report }) {
             across <strong>{s.priced}</strong> priced swap{s.priced === 1 ? "" : "s"} worth <strong className="num">{usd(s.volumeUsd)}</strong> — that is{" "}
             <strong className="num">{bps(s.weightedBps)}</strong> of everything you traded. Median swap: <span className="num">{bps(s.medianBps)}</span>.
           </p>
+          {s.decomposed > 0 && (
+            <p className="headline-split">
+              Of that, <strong className="num">{usd(s.driftUsd, { sign: true })}</strong> was the market moving before your trades landed, and{" "}
+              <strong className="num leak">{usd(s.executionUsd)}</strong> was execution: <span className="num">{usd(s.appFeeUsd)}</span> in app fees and{" "}
+              <span className="num">{usd(s.inPoolUsd2)}</span> inside the pools
+              {s.decomposed < s.priced ? ` (split measured on ${s.decomposed} of ${s.priced} swaps)` : ""}.
+            </p>
+          )}
           <HeadlineRuler atMarkUsd={s.volumeUsd} receivedUsd={s.volumeUsd - s.totalCostUsd} />
           {s.unpriced > 0 && (
             <p className="muted" style={{ fontSize: 14, marginTop: 12 }}>
@@ -211,22 +234,24 @@ function ReportBody({ report }: { report: Report }) {
           )}
         </div>
         <div className="kpis">
-          <Kpi label="Off-pool fees" value={usd(s.offPoolUsd)} note={`from ${s.reconciled} Coingecko-matched swaps`} tone="leak" />
-          <Kpi label="In-pool execution" value={usd(s.inPoolUsd)} note="impact, LP fees, drift" />
-          <Kpi label="Network + tips" value={usd(s.networkFeeUsd + s.tipUsd)} note={s.failedTxs ? `+ ${usd(s.failedFeeUsd)} on ${s.failedTxs} failed swaps` : "base + priority fees"} />
+          <Kpi label="App fees" value={usd(s.byApp.reduce((x, b) => x + b.appFeeUsd, 0))} note={`${bps(s.byApp.reduce((x, b) => x + b.appFeeUsd, 0) / Math.max(1e-9, s.volumeUsd) * 1e4)} · measured from transfers`} tone="leak" />
+          <Kpi label="In-pool execution" value={usd(s.inPoolUsd2)} note="vs the block before yours" />
+          <Kpi label="Market drift" value={usd(s.driftUsd, { sign: true })} note="minute mark → block before yours" />
           <Kpi label="Verified by Coingecko" value={`${s.reconciled}/${s.swaps}`} note={s.notIndexed ? `${s.notIndexed} not in index` : "matched by tx hash"} tone="gain" />
-          <Kpi label="Sandwich patterns" value={String(s.sandwichFlags)} note="same block, same pool" tone={s.sandwichFlags ? "leak" : undefined} />
-          <Kpi label="Swaps found" value={String(s.swaps)} note={Object.entries(report.skipped).map(([k, v]) => `${v} ${k}`).join(" · ") || "all transactions were swaps"} />
+          <Kpi label="Network + tips" value={usd(s.networkFeeUsd + s.tipUsd)} note={s.failedTxs ? `+ ${usd(s.failedFeeUsd)} on ${s.failedTxs} failed swaps` : "base + priority fees"} />
+          <Kpi label="Sandwich patterns" value={String(s.sandwichFlags)} note={`${s.swaps} swaps · same block, same pool`} tone={s.sandwichFlags ? "leak" : undefined} />
         </div>
       </section>
 
       <section className="grid-2-wide" style={{ marginBottom: 16 }}>
         <div className="panel">
           <div className="eyebrow">Where the gap goes</div>
-          <h3>{partsTotal > 0 ? "Off-pool fees vs. the market itself" : "Cost breakdown"}</h3>
+          <h3>{partsTotal > 0 ? "What execution cost you" : "Cost breakdown"}</h3>
           <p className="panel-sub">
-            For the {s.reconciled} swaps Coingecko independently indexed, we compare what left your wallet with what reached the pool. The difference
-            never touched the market — it went to a bot, front-end or aggregator fee.
+            Measured against the last Coingecko-indexed trade in the block before each swap, so market drift is excluded. App fees are the SOL your
+            wallet sent to the app&apos;s fee wallets inside the same transaction.
+            {s.feeCheck.n > 0 &&
+              ` Cross-check: on the ${s.feeCheck.n} swaps Coingecko also indexed, those transfers account for ${usd(s.feeCheck.transfersUsd)} of ${usd(s.feeCheck.offPoolUsd)} that never reached a pool.`}
           </p>
           {partsTotal > 0 ? (
             <>
@@ -246,7 +271,7 @@ function ReportBody({ report }: { report: Report }) {
               </ul>
             </>
           ) : (
-            <p className="notice">No swaps could be reconciled with Coingecko&apos;s trade index, so the off-pool split is not shown.</p>
+            <p className="notice">No swap had a block-before price from Coingecko&apos;s trade index, so execution can&apos;t be separated from drift.</p>
           )}
         </div>
         <div className="panel">
@@ -272,6 +297,43 @@ function ReportBody({ report }: { report: Report }) {
           </table>
         </div>
       </section>
+
+      {recipients.length > 0 && (
+        <section className="panel" style={{ marginBottom: 16 }}>
+          <div className="eyebrow">Who took your fee</div>
+          <h3>{usd(recTotal)} went to {recipients.length} wallet{recipients.length === 1 ? "" : "s"} you never chose</h3>
+          <p className="panel-sub">
+            Every lamport below left your wallet inside a swap and went to an address that is not a pool. App names come from DefiLlama&apos;s public
+            fee adapters; anything else is shown by address, not guessed.
+          </p>
+          <div className="table-scroll">
+            <table className="mini-table stack-sm">
+              <thead>
+                <tr>
+                  <th scope="col">Recipient</th>
+                  <th scope="col">App</th>
+                  <th scope="col" className="r">Swaps</th>
+                  <th scope="col" className="r">Received</th>
+                  <th scope="col" className="r">Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recipients.map((r) => (
+                  <tr key={r.to}>
+                    <td data-label="Recipient" className="num">
+                      <a href={`https://solscan.io/account/${r.to}`} target="_blank" rel="noreferrer">{r.to.slice(0, 6)}…{r.to.slice(-6)}</a>
+                    </td>
+                    <td data-label="App">{r.app}</td>
+                    <td data-label="Swaps" className="r num">{r.swaps}</td>
+                    <td data-label="Received" className="r num leak">{usd(r.usd)}</td>
+                    <td data-label="Share" className="r num">{recTotal ? Math.round((r.usd / recTotal) * 100) : 0}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       <section className="panel" style={{ marginBottom: 16 }}>
         <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, alignItems: "baseline" }}>

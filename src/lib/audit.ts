@@ -2,7 +2,8 @@ import { getTransaction, mapLimit, recentSignatures } from "./solana/rpc";
 import { parseSwap } from "./solana/parse";
 import { tokensMulti, tokenTradesAround, walletTrades, CoingeckoError } from "./coingecko/client";
 import { DefaultPoolBook, PriceBook } from "./tca/prices";
-import { assess, IndexedTrade, SOL_MINT, STABLES, summarize, Summary, SwapAssessment, TokenMeta } from "./tca/compute";
+import { applyBlockMark, assess, blockBeforeMark, IndexedTrade, SOL_MINT, STABLES, summarize, Summary, SwapAssessment, TokenMeta } from "./tca/compute";
+import { attributeApp } from "./apps";
 import type { ParsedSwap, SkippedTx } from "./types";
 import { mode, ReplayMiss } from "./http";
 
@@ -14,6 +15,8 @@ export interface AuditOptions {
   asOf?: number;
   /** "volume" (default): highest-24h-volume pools. "default": Coingecko's own most-liquid-pool pick (baseline). */
   priceSource?: "volume" | "default";
+  /** Max swaps priced against the block before them (one Coingecko call each). */
+  maxDecompose?: number;
 }
 
 export interface SizeGuard {
@@ -159,25 +162,34 @@ export async function* runAudit(opts: AuditOptions): AsyncGenerator<AuditEvent> 
 
     // 5. Assess each swap
     const rows: SwapAssessment[] = swaps.map((s) =>
-      assess(s, meta, book.arrival(s.sold.mint, s.blockTime), book.arrival(s.bought.mint, s.blockTime), book.arrival(SOL_MINT, s.blockTime), indexed),
+      assess(
+        { ...s, app: attributeApp(s) },
+        meta,
+        book.arrival(s.sold.mint, s.blockTime),
+        book.arrival(s.bought.mint, s.blockTime),
+        book.arrival(SOL_MINT, s.blockTime),
+        indexed,
+      ),
     );
+    const slotOf = new Map(swaps.map((s) => [s.signature, s.slot]));
 
-    // 6. Sandwich pattern scan (largest reconciled swaps first)
+    // 6. Block-before mark + sandwich scan from Coingecko's token trades around each swap (largest first)
     const candidates = rows
-      .filter((r) => r.reconciliation.status === "matched" && r.priced)
+      .filter((r) => r.priced && r.side !== "swap")
       .sort((a, b) => b.sold.valueUsd! - a.sold.valueUsd!)
-      .slice(0, 25);
+      .slice(0, opts.maxDecompose ?? 80);
+    for (const r of rows) applyBlockMark(r, null);
     if (candidates.length) {
-      yield { type: "stage", stage: "mev", detail: `Scanning ${candidates.length} largest swaps for sandwich patterns` };
+      yield { type: "stage", stage: "mev", detail: `Pricing ${candidates.length} swaps against the block before them` };
       let sdone = 0;
       for (const r of candidates) {
-        const rec = r.reconciliation;
-        if (rec.status !== "matched") continue;
         const token = r.side === "sell" ? r.sold.mint : r.bought.mint;
         try {
-          const around = await tokenTradesAround(token, r.blockTime);
+          const around = (await tokenTradesAround(token, r.blockTime)).map((t) => t.attributes);
           count("coingecko:/onchain/networks/solana/tokens/{mint}/trades/range");
-          r.sandwich = findSandwich(r.signature, wallet, rec.pools.map((p) => p.address), around.map((t) => t.attributes));
+          applyBlockMark(r, blockBeforeMark(token, r.signature, slotOf.get(r.signature) ?? 0, r.blockTime, around));
+          const rec = r.reconciliation;
+          r.sandwich = rec.status === "matched" ? findSandwich(r.signature, wallet, rec.pools.map((p) => p.address), around) : null;
         } catch {
           r.sandwich = null;
         }

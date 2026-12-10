@@ -53,7 +53,9 @@ const recLabel = (r?: SwapAssessment) =>
   !r ? "missing" : r.reconciliation.status === "partial" ? `partial — ${r.reconciliation.note}` : r.reconciliation.status;
 
 /** The first reconciled multi-hop swap in the healthy run (for the hop/tamper drills). */
-const multiHop = (h: Report) => h.rows.find((r) => r.reconciliation.status === "matched" && r.reconciliation.hops >= 2) ?? h.rows.find((r) => r.reconciliation.status === "matched");
+const multiHop = (h: Report) =>
+  h.rows.find((r) => r.reconciliation.status === "matched" && r.reconciliation.intermediates > 0) ??
+  h.rows.find((r) => r.reconciliation.status === "matched" && r.reconciliation.hops >= 2);
 
 export const DRILLS: DrillDef[] = [
   {
@@ -97,8 +99,9 @@ export const DRILLS: DrillDef[] = [
           rewrite: (body) => {
             const b = body as { data: WalletTrade[] };
             if (!target) return b;
+            // Delete the hop that delivers the bought token: the intermediate token is then left dangling.
             const hops = b.data.filter((t) => t.attributes.tx_hash === target.signature);
-            const last = hops.find((t) => t.attributes.to_token_address === target.bought.mint) ?? hops[hops.length - 1];
+            const last = hops.find((t) => t.attributes.to_token_address === target.bought.mint && t.attributes.from_token_address !== target.sold.mint) ?? hops[hops.length - 1];
             b.data = b.data.filter((t) => t !== last);
             return b;
           },
@@ -111,7 +114,7 @@ export const DRILLS: DrillDef[] = [
       const others = d ? d.rows.filter((r) => r.signature !== t?.signature) : [];
       const othersSame = others.every((r) => r.reconciliation.status === h.rows.find((x) => x.signature === r.signature)?.reconciliation.status);
       return [
-        { label: "Target swap is partial", pass: after?.reconciliation.status === "partial", detail: recLabel(after) },
+        { label: "Target swap is partial for the right reason (route can't be closed)", pass: after?.reconciliation.status === "partial" && /missing from Coingecko's index|do not cover both legs/.test(after.reconciliation.note), detail: recLabel(after) },
         { label: "No negative off-pool fee anywhere", pass: Boolean(d && d.rows.every((r) => r.reconciliation.status !== "matched" || r.reconciliation.offPoolUsd > -0.01 * (r.sold.valueUsd ?? 0))), detail: "checked all matched rows" },
         { label: "Every other swap unchanged", pass: Boolean(d) && othersSame, detail: `${others.length} other swaps compared` },
       ];

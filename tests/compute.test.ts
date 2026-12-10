@@ -15,6 +15,8 @@ const swap = (over: Partial<ParsedSwap> = {}): ParsedSwap => ({
   tipLamports: 0,
   rentLamports: 2_039_280,
   venues: ["Jupiter"],
+  programs: [],
+  feeTransfers: [],
   accountKeys: [],
   ...over,
 });

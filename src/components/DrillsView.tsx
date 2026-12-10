@@ -74,7 +74,7 @@ function Result({ out }: { out: DrillOutcome }) {
     <div className="grid-2" style={{ marginTop: 20, animation: "rise 240ms var(--ease-out) both" }}>
       <div>
         <div className="table-scroll">
-          <table className="mini-table">
+          <table className="mini-table drill-table">
             <thead>
               <tr>
                 <th scope="col"> </th>

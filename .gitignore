@@ -13,3 +13,6 @@ coverage/
 next-env.d.ts
 .vercel
 .DS_Store
+
+# local recordings
+/video/

@@ -9,6 +9,7 @@ const config: NextConfig = {
     "/judges": ["./study/results.json", "./fixtures/demo-expected.json"],
   },
   poweredByHeader: false,
+  devIndicators: false,
 };
 
 export default config;

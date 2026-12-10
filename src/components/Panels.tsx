@@ -60,7 +60,7 @@ export function SizeGuardPanel({ report }: { report: Report }) {
       </p>
       {g.length ? (
         <div className="table-scroll">
-          <table className="mini-table">
+          <table className="mini-table guard-table">
             <thead>
               <tr>
                 <th scope="col">Token</th>
@@ -74,12 +74,12 @@ export function SizeGuardPanel({ report }: { report: Report }) {
                 const over = t.size1pctUsd !== null && t.yourMedianSizeUsd !== null && t.yourMedianSizeUsd > t.size1pctUsd;
                 return (
                   <tr key={t.mint}>
-                    <td>{t.symbol}</td>
-                    <td className="r num">{compactUsd(t.reserveUsd)}</td>
-                    <td className="r num">{compactUsd(t.size1pctUsd)}</td>
-                    <td className={`r num ${over ? "leak" : ""}`}>
+                    <td data-label="Token">{t.symbol}</td>
+                    <td data-label="Deepest pool" className="r num">{compactUsd(t.reserveUsd)}</td>
+                    <td data-label="~1% impact at" className="r num">{compactUsd(t.size1pctUsd)}</td>
+                    <td data-label="Your median" className={`r num ${over ? "leak" : ""}`}>
                       {compactUsd(t.yourMedianSizeUsd)}
-                      {over && <div style={{ fontSize: 11.5 }}>above the pool&apos;s comfort size</div>}
+                      {over && <div className="guard-note">above the pool&apos;s comfort size</div>}
                     </td>
                   </tr>
                 );

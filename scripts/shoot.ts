@@ -6,7 +6,7 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe" });
 for (const p of paths) {
   for (const [name, vp] of [["desk", { width: 1440, height: 900 }], ["mob", { width: 390, height: 844 }]] as const) {
-    const page = await browser.newPage({ viewport: vp, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: vp, deviceScaleFactor: 1, colorScheme: process.env.DARK ? "dark" : "light", reducedMotion: process.env.REDUCED ? "reduce" : "no-preference" });
     const errors: string[] = [];
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     page.on("pageerror", (e) => errors.push(e.message));

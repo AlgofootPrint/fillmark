@@ -195,7 +195,9 @@ function ReportBody({ report }: { report: Report }) {
       <section className="headline reveal" aria-labelledby="headline-figure">
         <div>
           <div className="eyebrow">Total execution cost vs. Coingecko arrival price</div>
-          <p id="headline-figure" className={`headline-figure ${positive ? "" : "neutral"}`}>{usd(s.totalCostUsd)}</p>
+          <p id="headline-figure" className={`headline-figure ${positive ? "" : "neutral"}`} aria-label={usd(s.totalCostUsd)}>
+            <CountUp value={s.totalCostUsd} />
+          </p>
           <p className="headline-sub">
             across <strong>{s.priced}</strong> priced swap{s.priced === 1 ? "" : "s"} worth <strong className="num">{usd(s.volumeUsd)}</strong> — that is{" "}
             <strong className="num">{bps(s.weightedBps)}</strong> of everything you traded. Median swap: <span className="num">{bps(s.medianBps)}</span>.
@@ -277,9 +279,7 @@ function ReportBody({ report }: { report: Report }) {
           </div>
           <span className="muted" style={{ fontSize: 13 }}>Above the line you paid more than the market. Select a dot to open its proof.</span>
         </div>
-        <div className="scatter-scroll">
-          <CostScatter rows={report.rows} onSelect={setFocus} focus={focus} />
-        </div>
+        <CostScatter rows={report.rows} onSelect={setFocus} focus={focus} />
       </section>
 
       <section className="grid-2" style={{ marginBottom: 16 }}>
@@ -325,6 +325,25 @@ function ReportBody({ report }: { report: Report }) {
       </section>
     </div>
   );
+}
+
+/** The gap "opens": the headline counts up from $0 once (skipped under reduced motion). */
+function CountUp({ value }: { value: number }) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t0 = performance.now();
+    const dur = 900;
+    let raf = 0;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - t0) / dur);
+      setShown(value * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <span aria-hidden>{usd(shown)}</span>;
 }
 
 function Kpi({ label, value, note, tone }: { label: string; value: string; note?: string; tone?: "leak" | "gain" }) {

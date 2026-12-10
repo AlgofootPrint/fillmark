@@ -1,0 +1,15 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe" });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto("http://localhost:3000/report?demo=1", { waitUntil: "networkidle" });
+await page.waitForSelector(".headline-figure", { timeout: 60000 });
+await page.locator("tr.row").first().focus();
+await page.keyboard.press("Enter");
+await page.waitForTimeout(400);
+await page.locator("tr.row").first().scrollIntoViewIfNeeded();
+await page.screenshot({ path: "hackathon/visual/keyboard-row-open.png" });
+await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+for (let i = 0; i < 6; i++) await page.keyboard.press("Tab");
+await page.screenshot({ path: "hackathon/visual/keyboard-focus-home.png" });
+console.log("focused:", await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80)));
+await browser.close();

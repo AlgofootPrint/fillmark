@@ -13,12 +13,12 @@ function WorkedExample() {
         {Array.from({ length: 17 }, (_, i) => (
           <line key={i} x1={20 + i * 20} y1={i % 4 === 0 ? 62 : 66} x2={20 + i * 20} y2="70" stroke="var(--rule-strong)" />
         ))}
-        <rect x="119" y="30" width="2.5" height="48" fill="var(--ink)" />
+        <rect className="ex-tick" x="119" y="30" width="2.5" height="48" fill="var(--ink)" />
         <text x="120" y="22" textAnchor="middle" style={{ fill: "var(--ink)" }}>MARK $0.3900</text>
         <text x="120" y="96" textAnchor="middle">Coingecko close,</text>
         <text x="120" y="109" textAnchor="middle">minute before you</text>
-        <rect x="121" y="68" width="138" height="4" rx="2" fill="var(--leak)" />
-        <circle cx="260" cy="70" r="7" fill="var(--leak)" stroke="var(--card)" strokeWidth="2.5" />
+        <rect className="ex-gap" x="121" y="68" width="138" height="4" rx="2" fill="var(--leak)" />
+        <circle className="ex-dot" cx="260" cy="70" r="7" fill="var(--leak)" stroke="var(--card)" strokeWidth="2.5" />
         <text x="260" y="44" textAnchor="middle" style={{ fill: "var(--leak)" }}>FILL $0.4040</text>
         <text x="260" y="96" textAnchor="middle">what you actually</text>
         <text x="260" y="109" textAnchor="middle">paid per token</text>

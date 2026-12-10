@@ -103,6 +103,9 @@ export function Ledger({
                     <td className="r">
                       <div className={`num ${r.priced ? ((r.totalCostUsd ?? 0) > 0 ? "leak" : "gain") : "muted"}`}>{r.priced ? usd(r.totalCostUsd, { sign: true }) : "unpriced"}</div>
                       <div className="num muted" style={{ fontSize: 12 }}>{bps(r.totalCostBps, true)}</div>
+                      <div className="show-sm" style={{ marginTop: 4 }}>
+                        <RecBadge r={r} />
+                      </div>
                     </td>
                     <td className="hide-sm">
                       <RecBadge r={r} />
@@ -124,7 +127,7 @@ export function Ledger({
       {shown.length > limit && (
         <div style={{ padding: 16, textAlign: "center" }}>
           <button className="btn btn-ghost btn-small" type="button" onClick={() => setLimit((l) => l + 50)}>
-            Show {Math.min(50, shown.length - limit)} more of {shown.length - limit}
+            {shown.length - limit <= 50 ? `Show ${shown.length - limit} more` : `Show 50 more (${shown.length - limit} hidden)`}
           </button>
         </div>
       )}

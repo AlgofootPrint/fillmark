@@ -22,7 +22,7 @@ export function CostScatter({ rows, onSelect, focus }: { rows: SwapAssessment[];
   const narrow = width < 640;
   const W = width;
   const H = narrow ? 300 : 320;
-  const M = { l: narrow ? 44 : 56, r: narrow ? 16 : 28, t: 16, b: 34 };
+  const M = { l: narrow ? 44 : 56, r: narrow ? 16 : 28, t: 30, b: 34 };
 
   const xs = pts.map((r) => Math.log10(r.sold.valueUsd!));
   const x0 = Math.floor(Math.min(...xs));

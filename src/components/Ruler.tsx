@@ -18,9 +18,9 @@ export function HeadlineRuler({ atMarkUsd, receivedUsd }: { atMarkUsd: number; r
   const caption = `${leak ? "Lost" : "Gained"} ${usd(Math.abs(gapUsd))} · ${fmtPct(pct)} of ${usd(atMarkUsd)} traded`;
   return (
     <figure className="hmeter" aria-label={`At the Coingecko mark your swaps were worth ${usd(atMarkUsd)}; you received ${usd(receivedUsd)}. ${caption}.`}>
-      <div className={`hmeter-cells ${leak ? "" : "is-gain"}`} aria-hidden>
+      <div className={`hmeter-cells ${leak ? "" : "is-gain"}`} aria-hidden style={{ ["--lit" as string]: `${(lit / CELLS) * 100}%` }}>
         {Array.from({ length: CELLS }, (_, i) => (
-          <span key={i} className={`hcell ${i < lit ? "on" : ""}`} style={i < lit ? { animationDelay: `${600 + i * 18}ms` } : undefined} />
+          <span key={i} className={`hcell ${i < lit ? "on" : ""}`} style={i < lit ? { animationDelay: `${Math.round((i / Math.max(1, lit)) * 820)}ms` } : undefined} />
         ))}
       </div>
       <div className="hmeter-scale" aria-hidden>

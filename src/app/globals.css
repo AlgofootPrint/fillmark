@@ -1908,3 +1908,64 @@ pre.calc {
     backdrop-filter: none;
   }
 }
+.calc-wrap {
+  border-radius: var(--r-2);
+}
+.calc-wrap::before,
+.calc-wrap::after {
+  border-radius: 0;
+  animation: fade 300ms var(--ease-out) 120ms both;
+}
+.report-index a[aria-current] {
+  background: var(--mint);
+  border-color: var(--green);
+  color: var(--green-ink);
+}
+.fold summary {
+  cursor: pointer;
+  list-style: none;
+}
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold summary::after {
+  content: "+";
+  margin-left: 8px;
+  color: var(--green-ink);
+}
+.fold[open] summary::after {
+  content: "–";
+}
+/* signature: the headline meter fills with the count-up, then one scan line sweeps the lit cells */
+.hmeter-cells {
+  position: relative;
+}
+.hmeter-cells::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 0;
+  width: 2px;
+  background: var(--green);
+  box-shadow: 0 0 14px 3px rgba(34, 197, 94, 0.55);
+  border-radius: 2px;
+  opacity: 0;
+  animation: scan 1100ms var(--ease-out) 900ms 1 both;
+}
+@keyframes scan {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: var(--lit, 50%);
+    opacity: 0;
+  }
+}

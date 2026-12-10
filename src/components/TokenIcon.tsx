@@ -7,5 +7,5 @@ export function TokenIcon({ src, symbol }: { src: string | null | undefined; sym
   const [broken, setBroken] = useState(false);
   if (!src || broken) return <span className="tok-img tok-letter" aria-hidden>{symbol.slice(0, 1).toUpperCase()}</span>;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" className="tok-img" loading="lazy" onError={() => setBroken(true)} />;
+  return <img src={src} alt="" className="tok-img" onError={() => setBroken(true)} />;
 }

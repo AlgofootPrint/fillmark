@@ -207,6 +207,7 @@ function ReportBody({ report }: { report: Report }) {
         </div>
       </header>
 
+      <ActiveIndex />
       <nav className="report-index" aria-label="Report sections">
         {[
           ["summary", "Summary"],
@@ -377,7 +378,8 @@ function ReportBody({ report }: { report: Report }) {
 
       <section style={{ marginTop: 32 }} className="grid-2">
         <div>
-          <div className="eyebrow">Notes and limits</div>
+          <details className="fold">
+            <summary className="eyebrow">Notes and limits</summary>
           <ul style={{ paddingLeft: 18, color: "var(--ink-2)", fontSize: 14.5 }}>
             <li>The arrival mark is the Coingecko close of the last full minute before each swap, taken from the token&apos;s highest-24h-volume pool (pool OHLCV), not Coingecko&apos;s default most-liquid pool, which can be inflated. Fast-moving tokens add noise in both directions, so look at totals and medians rather than single trades.</li>
             <li>Refundable account rent is shown per swap but never counted as a cost.</li>
@@ -386,9 +388,11 @@ function ReportBody({ report }: { report: Report }) {
               <li key={n}>{n}</li>
             ))}
           </ul>
+          </details>
         </div>
         <div>
-          <div className="eyebrow">Data calls behind this report</div>
+          <details className="fold">
+            <summary className="eyebrow">Data calls behind this report</summary>
           <table className="mini-table" style={{ marginTop: 8 }}>
             <tbody>
               {Object.entries(report.calls).map(([k, v]) => (
@@ -399,6 +403,7 @@ function ReportBody({ report }: { report: Report }) {
               ))}
             </tbody>
           </table>
+          </details>
           <p className="muted" style={{ fontSize: 13 }}>Wallet {short(report.wallet, 6)} · generated {new Date(report.asOf * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC</p>
         </div>
       </section>
@@ -425,6 +430,26 @@ function CountUp({ value }: { value: number }) {
     return () => cancelAnimationFrame(raf);
   }, [value]);
   return <span aria-hidden>{usd(shown)}</span>;
+}
+
+/** Highlights the report-index chip of the section currently in view. */
+function ActiveIndex() {
+  useEffect(() => {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".report-index a"));
+    const ids = links.map((a) => a.getAttribute("href")!.slice(1));
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (!vis) return;
+        links.forEach((l) => l.toggleAttribute("aria-current", l.getAttribute("href") === `#${vis.target.id}`));
+      },
+      { rootMargin: "-130px 0px -55% 0px" },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+  return null;
 }
 
 function Kpi({ label, value, note, tone }: { label: string; value: string; note?: string; tone?: "leak" | "gain" }) {

@@ -1,0 +1,11 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe" });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+await page.goto("http://localhost:3000/report?demo=1", { waitUntil: "networkidle" });
+await page.waitForSelector(".headline-figure", { timeout: 60000 });
+await page.waitForTimeout(2500);
+await page.locator(".nav-more summary").click();
+await page.waitForTimeout(300);
+await page.screenshot({ path: "hackathon/visual/mob-top-menu.png" });
+await browser.close();
+console.log("menu ok");

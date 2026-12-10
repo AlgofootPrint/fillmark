@@ -174,7 +174,7 @@ function Proof({ r }: { r: SwapAssessment }) {
     <div className="proof">
       <div>
         <div className="eyebrow" style={{ margin: "12px 0 8px" }}>The arithmetic</div>
-        <div className="calc bracket">
+        <div className="bracket calc-wrap"><div className="calc">
           {r.priced ? (
             <>
               <div><span className="k">sold   </span>{amount(r.sold.amount)} {r.sold.symbol} × {price(r.sold.arrival?.priceUsd)} = <strong>{usd(r.sold.valueUsd, { precise: true })}</strong></div>
@@ -218,6 +218,7 @@ function Proof({ r }: { r: SwapAssessment }) {
             <div>Not priced: {r.unpricedReason}. Excluded from totals.</div>
           )}
         </div>
+        </div>
       </div>
       <div>
         <div className="eyebrow" style={{ margin: "12px 0 8px" }}>Sources</div>
@@ -236,9 +237,10 @@ function Proof({ r }: { r: SwapAssessment }) {
           <dd>
             {r.blockMark ? (
               <>
-                <span className="num">{price(r.blockMark.priceUsd)}</span> from{" "}
-                <a href={`https://solscan.io/tx/${r.blockMark.tx}`} target="_blank" rel="noreferrer">the last trade</a> in block{" "}
-                <span className="num">{r.blockMark.block}</span>, {r.blockMark.ageSec}s earlier (Coingecko token trades)
+                <span className="num">{price(r.blockMark.priceUsd)}</span>, median of the last {r.blockMark.prints ?? 1} non-anomalous trade
+                {(r.blockMark.prints ?? 1) === 1 ? "" : "s"} in earlier blocks (latest:{" "}
+                <a href={`https://solscan.io/tx/${r.blockMark.tx}`} target="_blank" rel="noreferrer">block {r.blockMark.block}</a>, {r.blockMark.ageSec}s
+                before yours) · Coingecko token trades
               </>
             ) : (
               "No Coingecko-indexed trade in an earlier block within 2 min, so drift and execution are not split"

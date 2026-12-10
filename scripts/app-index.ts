@@ -20,7 +20,7 @@ process.env.FILLMARK_MODE ??= "live";
 const { getTransaction, mapLimit, recentSignatures } = await import("../src/lib/solana/rpc");
 const { parseSwap } = await import("../src/lib/solana/parse");
 const { APPS, attributeApp } = await import("../src/lib/apps");
-const { tokensMulti, tokenTradesAround } = await import("../src/lib/coingecko/client");
+const { tokensMulti, tokenTradesAround, walletTrades } = await import("../src/lib/coingecko/client");
 const { PriceBook } = await import("../src/lib/tca/prices");
 const { applyBlockMark, assess, blockBeforeMark, median, SOL_MINT } = await import("../src/lib/tca/compute");
 type ParsedSwap = import("../src/lib/types").ParsedSwap;
@@ -119,7 +119,15 @@ await mapLimit([...times.entries()], 3, async ([m, t]) => book.load(m, t));
 log("block-before marks for", all.length, "swaps");
 const assessed = new Map<string, SwapAssessment>();
 await mapLimit(all, 3, async (s) => {
-  const a = assess({ ...s, app: attributeApp(s) }, meta, book.arrival(s.sold.mint, s.blockTime), book.arrival(s.bought.mint, s.blockTime), book.arrival(SOL_MINT, s.blockTime), null);
+  // Coingecko's independent record of this swap: needed to see fees taken inside a router (no wallet transfer).
+  let indexed: import("../src/lib/tca/compute").IndexedTrade[] | null = null;
+  try {
+    const now = Math.floor(Date.now() / 1000);
+    indexed = (await walletTrades(s.accountKeys[0], s.blockTime - 120, Math.min(now, s.blockTime + 120), 1)).map((t) => t.attributes);
+  } catch {
+    indexed = null;
+  }
+  const a = assess({ ...s, app: attributeApp(s) }, meta, book.arrival(s.sold.mint, s.blockTime), book.arrival(s.bought.mint, s.blockTime), book.arrival(SOL_MINT, s.blockTime), indexed);
   applyBlockMark(a, null);
   if (a.priced && a.side !== "swap") {
     const token = a.side === "sell" ? a.sold.mint : a.bought.mint;
@@ -132,6 +140,27 @@ await mapLimit(all, 3, async (s) => {
   }
   assessed.set(s.signature, a);
 });
+
+/* ---------- baseline purity: "no app fee" must be confirmed by Coingecko's index ---------- */
+{
+  const base = cohorts.find((c) => c.id === "none");
+  if (base) {
+    const keep: ParsedSwap[] = [];
+    const router: ParsedSwap[] = [];
+    let unverified = 0;
+    for (const s of base.swaps) {
+      const a = assessed.get(s.signature)!;
+      const v = a.sold.valueUsd ?? 0;
+      if (a.reconciliation.status !== "matched" || !v) unverified++;
+      else if ((a.reconciliation.offPoolUsd / v) * 1e4 <= 10) keep.push(s);
+      else router.push(s);
+    }
+    base.swaps = keep;
+    base.name = "No fee (confirmed by Coingecko)";
+    base.note = `${unverified} unreconciled swaps excluded from the baseline`;
+    if (router.length) cohorts.push({ id: "router-fee", name: "Fee inside router (no wallet transfer)", source: null, note: "off-pool value confirmed by Coingecko's index; recipient not visible", swaps: router });
+  }
+}
 
 /* ---------- aggregate ---------- */
 const q = (xs: number[], p: number) => {
@@ -159,6 +188,9 @@ const rows = cohorts.flatMap((c) =>
       inPoolBps: a.executionUsd !== null && a.executionUsd !== undefined ? bps(a.executionUsd - (a.appFeeUsd ?? 0)) : null,
       networkBps: bps((a.networkFeeUsd ?? 0) + (a.tipUsd ?? 0)),
       driftBps: bps(a.driftUsd),
+      reconciled: a.reconciliation.status,
+      offPoolBps: a.reconciliation.status === "matched" ? bps(a.reconciliation.offPoolUsd) : null,
+      hiddenFeeBps: bps(a.hiddenFeeUsd),
       blockMarkAgeSec: a.blockMark?.ageSec ?? null,
       recipients: a.app.recipients.map((r) => ({ to: r.to, share: Math.round(r.share * 1000) / 1000 })),
       program: a.app.program,
@@ -183,6 +215,9 @@ const apps = cohorts.map((c) => {
     appFeeBps: { median: r2(median(fee)), p25: r2(q(fee, 0.25)), p75: r2(q(fee, 0.75)) },
     inPoolBps: { median: r2(median(split.map((r) => r.inPoolBps!))), p25: r2(q(split.map((r) => r.inPoolBps!), 0.25)), p75: r2(q(split.map((r) => r.inPoolBps!), 0.75)) },
     networkBps: r2(median(rs.map((r) => r.networkBps ?? 0))),
+    reconciled: rs.filter((r) => r.reconciled === "matched").length,
+    offPoolBps: r2(median(rs.filter((r) => r.offPoolBps !== null).map((r) => r.offPoolBps!))),
+    hiddenFeeBps: r2(median(rs.filter((r) => r.hiddenFeeBps !== null).map((r) => r.hiddenFeeBps!))),
     allInBps: { median: r2(median(allIn)), p25: r2(q(allIn, 0.25)), p75: r2(q(allIn, 0.75)) },
     allInBps100to1k: { n: mid.length, median: r2(median(mid.map((r) => r.execBps! + (r.networkBps ?? 0)))) },
     feeSplit: (() => {

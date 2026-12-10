@@ -202,7 +202,9 @@ function Proof({ r }: { r: SwapAssessment }) {
                     <div className={Math.abs(rec.offPoolUsd - r.appFeeUsd) <= Math.max(0.01, 0.05 * r.appFeeUsd) ? "gain" : "k"}>
                       {Math.abs(rec.offPoolUsd - r.appFeeUsd) <= Math.max(0.01, 0.05 * r.appFeeUsd)
                         ? "✓ matches the fee transfers above — two independent sources agree"
-                        : `differs from the fee transfers above by ${usd(rec.offPoolUsd - r.appFeeUsd, { precise: true, sign: true })}`}
+                        : rec.offPoolUsd > r.appFeeUsd
+                          ? `${usd(rec.offPoolUsd - r.appFeeUsd, { precise: true })} more never reached a pool: taken outside your own transfers (inside a router or from the output); recipient not visible`
+                          : `your fee transfers exceed Coingecko's off-pool estimate by ${usd(r.appFeeUsd - rec.offPoolUsd, { precise: true })}`}
                     </div>
                   )}
                 </>

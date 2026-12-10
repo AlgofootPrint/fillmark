@@ -5,9 +5,13 @@ import { useState } from "react";
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
-type Injected = { connect: () => Promise<{ publicKey?: { toString(): string } } | void>; publicKey?: { toString(): string } | null };
+export type Injected = {
+  connect: () => Promise<{ publicKey?: { toString(): string } } | void>;
+  publicKey?: { toString(): string } | null;
+  signAndSendTransaction?: (tx: unknown) => Promise<{ signature: string } | string>;
+};
 
-function findWallet(): { name: string; provider: Injected } | null {
+export function findWallet(): { name: string; provider: Injected } | null {
   const w = window as unknown as Record<string, unknown> & {
     phantom?: { solana?: Injected };
     solflare?: Injected & { isSolflare?: boolean };

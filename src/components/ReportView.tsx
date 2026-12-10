@@ -9,6 +9,7 @@ import { CostScatter } from "./CostScatter";
 import { Ledger } from "./Ledger";
 import { SizeGuardPanel, TokenTable } from "./Panels";
 import { HeadlineRuler } from "./Ruler";
+import { SealButton } from "./SealButton";
 
 const STAGES = [
   { id: "signatures", label: "Reading transaction history from Solana" },
@@ -242,6 +243,7 @@ function ReportBody({ report }: { report: Report }) {
             </p>
           )}
           <HeadlineRuler atMarkUsd={s.volumeUsd} receivedUsd={s.volumeUsd - s.totalCostUsd} />
+          <SealButton wallet={report.wallet} replay={report.mode === "replay"} />
           {s.unpriced > 0 && (
             <p className="muted" style={{ fontSize: 14, marginTop: 12 }}>
               {s.unpriced} more swap{s.unpriced === 1 ? "" : "s"} had no reliable Coingecko price and are excluded, not counted as zero.
@@ -266,7 +268,9 @@ function ReportBody({ report }: { report: Report }) {
             Measured against the last Coingecko-indexed trade in the block before each swap, so market drift is excluded. App fees are the SOL your
             wallet sent to the app&apos;s fee wallets inside the same transaction.
             {s.feeCheck.n > 0 &&
-              ` Cross-check: on the ${s.feeCheck.n} swaps Coingecko also indexed, those transfers account for ${usd(s.feeCheck.transfersUsd)} of ${usd(s.feeCheck.offPoolUsd)} that never reached a pool.`}
+              ` Cross-check: on the ${s.feeCheck.n} swaps Coingecko also indexed, your transfers account for ${usd(s.feeCheck.transfersUsd)} of ${usd(s.feeCheck.offPoolUsd)} that never reached a pool.`}
+            {s.hiddenFeeUsd > 0.005 &&
+              ` The other ${usd(s.hiddenFeeUsd)} was taken outside your own transfers (inside a router or from the output); its recipient isn't visible, so it stays inside the in-pool figure.`}
           </p>
           {partsTotal > 0 ? (
             <>

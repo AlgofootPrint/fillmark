@@ -50,6 +50,9 @@ export interface AppIndexApp {
   appFeeBps: { median: number | null; p25: number | null; p75: number | null };
   inPoolBps: { median: number | null; p25: number | null; p75: number | null };
   networkBps: number | null;
+  reconciled?: number;
+  offPoolBps?: number | null;
+  hiddenFeeBps?: number | null;
   allInBps: { median: number | null; p25: number | null; p75: number | null };
   allInBps100to1k: { n: number; median: number | null };
   feeSplit: { to: string; avgShare: number }[];

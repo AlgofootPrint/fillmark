@@ -25,11 +25,15 @@ export default function AppsPage() {
   }
   const apps = idx.apps.filter((a) => a.priced >= 10);
   const missing = idx.apps.filter((a) => a.priced < 10);
-  // Ranked by third-party fees: exact onchain transfers, the robust number. In-pool cost is shown as context only.
-  const ranked = [...apps].sort((a, b) => (a.appFeeBps.median ?? 1e9) - (b.appFeeBps.median ?? 1e9) || (a.inPoolBps.median ?? 0) - (b.inPoolBps.median ?? 0));
+  // "Never reached a pool" is Coingecko-confirmed (reconciled swaps): it catches fees a wallet transfer can't show.
+  // Rank by it where at least 10 swaps reconcile; otherwise by the fees visible as wallet transfers.
+  const confirmed = (a: (typeof apps)[number]) => ((a.reconciled ?? 0) >= 10 && a.offPoolBps !== null && a.offPoolBps !== undefined ? a.offPoolBps : null);
+  const rankKey = (a: (typeof apps)[number]) => confirmed(a) ?? 1e6 + (a.appFeeBps.median ?? 1e5); // unconfirmed rows sort after confirmed ones
+  const ranked = [...apps].sort((a, b) => rankKey(a) - rankKey(b));
   const ownWallets = (id: string) => new Set(APPS.find((x) => x.id === id)?.feeWallets ?? []);
   const labelledFees = apps.filter((a) => a.source).map((a) => a.appFeeBps.median ?? 0);
-  const scaleMax = Math.max(100, ...ranked.map((a) => (a.appFeeBps.median ?? 0) + Math.max(0, a.inPoolBps.median ?? 0))) * 1.1;
+  const labelledOff = apps.filter((a) => a.source).map(confirmed).filter((x): x is number => x !== null);
+  const scaleMax = Math.max(200, ...ranked.map((a) => Math.max(a.appFeeBps.median ?? 0, confirmed(a) ?? 0))) * 1.1;
   const total = idx.apps.reduce((s, a) => s + a.priced, 0);
   const baseline = apps.find((a) => a.id === "none");
 
@@ -43,12 +47,12 @@ export default function AppsPage() {
           </h1>
         </div>
         <p>
-          Measured, not advertised. {total} recent real swaps, each measured the same way. Third-party fees are every lamport the trader&apos;s wallet
-          sent to someone other than the market inside the swap: the app&apos;s cut, referrers and landing-service tips. They are exact, read straight
-          from the transaction.
-          {labelledFees.length > 0 &&
-            ` Every labelled app took between ${Math.round(Math.min(...labelledFees))} and ${Math.round(Math.max(...labelledFees))} bps at the median.`}{" "}
-          In-pool cost is execution against the last Coingecko-indexed trade in the block before.
+          Measured, not advertised. {total} recent real swaps, each measured the same way. <strong>Fees you can see</strong> are the lamports the
+          trader&apos;s wallet sent to someone other than the market inside the swap
+          {labelledFees.length > 0 && `: ${Math.round(Math.min(...labelledFees))}–${Math.round(Math.max(...labelledFees))} bps at the median for labelled apps`}.{" "}
+          <strong>Never reached a pool</strong> is what Coingecko&apos;s own trade index confirms left the wallet but never hit the market
+          {labelledOff.length > 0 && `: ${Math.round(Math.min(...labelledOff))}–${Math.round(Math.max(...labelledOff))} bps`}. It also catches fees taken
+          inside a router or from the output, and token transfer taxes.
         </p>
       </section>
 
@@ -61,51 +65,49 @@ export default function AppsPage() {
                 <th scope="col" className="r">Swaps</th>
                 <th scope="col" className="r hide-sm">Median size</th>
                 <th scope="col">Cost meter</th>
-                <th scope="col" className="r">Third-party fees</th>
+                <th scope="col" className="r">Fees you can see</th>
+                <th scope="col" className="r">Never reached a pool</th>
                 <th scope="col" className="r">In-pool (indicative)</th>
-                <th scope="col" className="r">All-in</th>
               </tr>
             </thead>
             <tbody>
               {ranked.map((a) => {
                 const fee = Math.max(0, a.appFeeBps.median ?? 0);
-                const pool = a.inPoolBps.median ?? 0;
+                const off = confirmed(a);
                 return (
                   <tr key={a.id} className={`row app-row ${a.id === "none" ? "is-baseline" : ""}`}>
                     <td className="c-pair">
                       <div className="pair">{a.name}</div>
                       <div className="side">
-                        {a.source ? "DefiLlama label" : a.id === "none" ? "baseline · no third-party fee" : "unlabelled · by fee wallet"}
+                        {a.source ? "DefiLlama label" : a.id === "none" ? "baseline" : a.id === "router-fee" ? "fee inside a router" : "unlabelled · by fee wallet"}
                         {a.note ? ` · ${a.note}` : ""}
                       </div>
                     </td>
                     <td className="r num" data-label="Swaps">
                       {a.priced}
-                      <div className="muted" style={{ fontSize: 11.5 }}>{a.split} with block mark</div>
+                      <div className="muted" style={{ fontSize: 12 }}>{a.reconciled ?? 0} confirmed</div>
                     </td>
                     <td className="r num hide-sm" data-label="Median size">{compactUsd(a.medianSizeUsd)}</td>
                     <td className="c-gap">
                       <StackMeter
                         cells={20}
                         fee={fee}
-                        pool={Math.max(0, pool)}
+                        pool={Math.max(0, (off ?? fee) - fee)}
                         max={scaleMax}
-                        label={`Third-party fees ${fmt(a.appFeeBps.median)}, in-pool ${fmt(a.inPoolBps.median)}`}
+                        label={`Fees you can see ${fmt(a.appFeeBps.median)}; never reached a pool ${off === null ? "not confirmed" : fmt(off)}`}
                       />
                     </td>
-                    <td className="r num c-fee" data-label="Fees">
-                      <span className={fee > 0 ? "leak" : ""}>{fmt(a.appFeeBps.median)}</span>
-                      <div className="muted" style={{ fontSize: 11.5 }}>
+                    <td className="r num c-fee" data-label="Visible fees">
+                      <span>{fmt(a.appFeeBps.median)}</span>
+                      <div className="muted" style={{ fontSize: 12 }}>
                         {a.appFeeBps.p25 !== null ? `${Math.round(a.appFeeBps.p25)}–${Math.round(a.appFeeBps.p75 ?? 0)}` : ""}
                       </div>
                     </td>
-                    <td className="r num c-pool" data-label="In-pool">{fmt(a.inPoolBps.median)}</td>
-                    <td className="r num c-all" data-label="All-in">
-                      <strong>{fmt(a.allInBps.median)}</strong>
-                      <div className="muted" style={{ fontSize: 11.5 }}>
-                        {a.allInBps.p25 !== null ? `${Math.round(a.allInBps.p25)}–${Math.round(a.allInBps.p75 ?? 0)}` : ""}
-                      </div>
+                    <td className="r num c-all" data-label="Never reached a pool">
+                      <strong>{off === null ? "—" : fmt(off)}</strong>
+                      <div className="muted" style={{ fontSize: 12 }}>{off === null ? `${a.reconciled ?? 0} confirmed (<10)` : "Coingecko-confirmed"}</div>
                     </td>
+                    <td className="r num c-pool" data-label="In-pool">{fmt(a.inPoolBps.median)}</td>
                   </tr>
                 );
               })}
@@ -113,15 +115,15 @@ export default function AppsPage() {
           </table>
         </div>
         <div style={{ padding: "12px 24px 20px", display: "flex", gap: 18, flexWrap: "wrap", fontSize: 13 }} className="muted">
-          <span><span className="legend-sw" style={{ background: "var(--ink)" }} /> third-party fees (median)</span>
-          <span><span className="legend-sw sw-pool" /> in-pool execution (median)</span>
+          <span><span className="legend-sw" style={{ background: "var(--ink)" }} /> fees you can see (median)</span>
+          <span><span className="legend-sw sw-pool" /> more that never reached a pool, Coingecko-confirmed (median)</span>
           <span>
             &ldquo;DefiLlama label&rdquo; = recipient wallets or router program listed in{" "}
             <a href="https://github.com/DefiLlama/dimension-adapters/tree/master/fees" target="_blank" rel="noreferrer">DefiLlama&apos;s public fee adapters</a>.
           </span>
           <span>
-            Numbers under each value are the 25th–75th percentile. Ranked by third-party fees, which are exact. In-pool cost depends on which tokens each
-            app&apos;s users trade, so read it as context.
+            Ranked by what never reached a pool where at least 10 swaps reconcile with Coingecko&apos;s index, otherwise by visible fees. In-pool
+            cost depends on which tokens each app&apos;s users trade, so read it as context.
           </span>
         </div>
       </section>

@@ -88,3 +88,17 @@ export async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T, i: nu
   await Promise.all(workers);
   return out;
 }
+
+/** Latest blockhash for building a transaction the user will sign. */
+export async function latestBlockhash(): Promise<string> {
+  const r = await call<{ value: { blockhash: string } }>("getLatestBlockhash", [{ commitment: "confirmed" }]);
+  return r.value.blockhash;
+}
+
+/** Simulate a base64 transaction without signatures (used to prove a seal transaction is valid). */
+export function simulateUnsigned(base64: string) {
+  return call<{ value: { err: unknown; logs: string[] | null; unitsConsumed?: number } }>("simulateTransaction", [
+    base64,
+    { encoding: "base64", sigVerify: false, replaceRecentBlockhash: true, commitment: "confirmed" },
+  ]);
+}

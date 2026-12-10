@@ -70,6 +70,11 @@ export interface SwapAssessment {
   executionUsd?: number | null;
   /** Market move between the minute mark and the block before yours. marketCost = drift + execution. */
   driftUsd?: number | null;
+  /**
+   * Off-pool value Coingecko's index confirms beyond the wallet's own fee transfers — taken inside a router or on
+   * the output side, recipient not visible in the wallet's transfers. Null unless the swap is reconciled.
+   */
+  hiddenFeeUsd: number | null;
 }
 
 export interface BlockMark {
@@ -228,9 +233,13 @@ export function assess(
     return p === undefined ? null : sum + f.amount * p;
   }, 0);
   const appFeeUsd = okSol && tokenFeeUsd !== null ? (app.feeLamports / 1e9) * okSol.priceUsd + tokenFeeUsd : null;
+  const recon = reconcile(swap, indexed, okS?.priceUsd ?? null, okB?.priceUsd ?? null);
+  const hiddenFeeUsd =
+    recon.status === "matched" && appFeeUsd !== null ? Math.max(0, recon.offPoolUsd - appFeeUsd > Math.max(0.01, 0.05 * Math.max(appFeeUsd, 0)) ? recon.offPoolUsd - appFeeUsd : 0) : null;
   return {
     app,
     appFeeUsd,
+    hiddenFeeUsd,
     appFeeBps: appFeeUsd !== null && sold.valueUsd ? (appFeeUsd / sold.valueUsd) * 1e4 : null,
     signature: swap.signature,
     blockTime: swap.blockTime,
@@ -247,7 +256,7 @@ export function assess(
     totalCostUsd,
     totalCostBps,
     rentSol: swap.rentLamports / 1e9,
-    reconciliation: reconcile(swap, indexed, okS?.priceUsd ?? null, okB?.priceUsd ?? null),
+    reconciliation: recon,
   };
 }
 
@@ -279,6 +288,8 @@ export interface Summary {
   executionUsd: number;
   appFeeUsd: number;
   inPoolUsd2: number;
+  /** Off-pool value beyond the wallet's own fee transfers (router / output-side fees), reconciled swaps only. */
+  hiddenFeeUsd: number;
   /** Fee transfers vs Coingecko-reconciled off-pool value, on swaps that have both. */
   feeCheck: { n: number; transfersUsd: number; offPoolUsd: number };
   byApp: { id: string; name: string; labelled: boolean; source: string | null; swaps: number; volumeUsd: number; appFeeUsd: number; appFeeBps: number | null; medianExecBps: number | null }[];
@@ -359,6 +370,7 @@ export function summarize(rows: SwapAssessment[], failed: { feeLamports: number 
     executionUsd,
     appFeeUsd: decFee,
     inPoolUsd2: executionUsd - decFee,
+    hiddenFeeUsd: priced.reduce((s, r) => s + (r.hiddenFeeUsd ?? 0), 0),
     feeCheck: {
       n: both.length,
       transfersUsd: both.reduce((s, r) => s + (r.appFeeUsd ?? 0), 0),

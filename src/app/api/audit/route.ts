@@ -1,6 +1,7 @@
 import { runAudit } from "@/lib/audit";
 import { demoConfig } from "@/lib/demo";
 import { modeScope } from "@/lib/http";
+import { rememberReport } from "@/lib/seal";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,7 +25,10 @@ export async function GET(req: Request) {
       const send = (o: unknown) => controller.enqueue(enc.encode(JSON.stringify(o) + "\n"));
       try {
         const run = async () => {
-          for await (const ev of runAudit({ wallet, maxTx, asOf })) send(ev);
+          for await (const ev of runAudit({ wallet, maxTx, asOf })) {
+            if (ev.type === "result" && ev.report.mode === "live") rememberReport(ev.report);
+            send(ev);
+          }
         };
         // The bundled demo is always served from recorded fixtures (unless we are re-recording it).
         if (cfg && process.env.FILLMARK_MODE !== "record") await modeScope.run("replay", run);

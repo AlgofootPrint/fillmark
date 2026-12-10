@@ -2044,3 +2044,33 @@ pre.calc {
 .fill-dot {
   background: var(--green-ink);
 }
+.seal-dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 18px;
+  margin: 16px 0 0;
+  font-size: 14.5px;
+}
+.seal-dl dt {
+  color: var(--ink-3);
+}
+.seal-dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.seal-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+}
+.seal-ok {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--green-ink);
+}
+.seal-note {
+  font-size: 13px;
+  margin-top: 14px;
+}

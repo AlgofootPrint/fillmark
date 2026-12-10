@@ -1,0 +1,27 @@
+import { isWallet } from "@/lib/audit";
+import { buildSealTx, digestOf, memoText, payloadOf, reportFor, serializeUnsigned } from "@/lib/seal";
+import { latestBlockhash } from "@/lib/solana/rpc";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 120;
+
+/** POST { wallet } → an unsigned Memo transaction sealing that wallet's Fillmark headline. The wallet signs it. */
+export async function POST(req: Request) {
+  let wallet = "";
+  try {
+    wallet = String(((await req.json()) as { wallet?: string }).wallet ?? "");
+  } catch {
+    /* validated below */
+  }
+  if (!isWallet(wallet)) return Response.json({ error: "Invalid wallet address" }, { status: 400 });
+  try {
+    const report = await reportFor(wallet);
+    const payload = payloadOf(report);
+    const memo = memoText(payload);
+    const tx = buildSealTx(wallet, memo, await latestBlockhash());
+    return Response.json({ transaction: serializeUnsigned(tx), memo, digest: digestOf(payload), payload });
+  } catch (e) {
+    return Response.json({ error: (e as Error).message }, { status: 502 });
+  }
+}

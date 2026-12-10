@@ -2,7 +2,7 @@
 
 **You saw one price. You got another.** Fillmark measures what Solana trading apps really cost. That means fees as they actually leave your wallet, not the advertised rate, plus price impact and network cost, from real swaps and Coingecko data. Two surfaces:
 
-- **App cost index (`/apps`):** every major trading app measured with the same method on recent real swaps, ranked by exact third-party fees, with each app's hidden fee split.
+- **App cost index (`/apps`):** every major trading app measured with the same method on recent real swaps, ranked by what Coingecko confirms never reached a pool, next to the fees visible in each transaction, with each app's fee split.
 - **Wallet report (`/report`):** any wallet's swaps, labelled by the app that executed them, with a per-swap receipt.
 
 Fillmark began as an execution-quality report for any Solana wallet. It measures what every swap actually cost against the Coingecko market price the minute before it executed. It then reconciles each fill with Coingecko's own trade index, which reveals how much of that cost went to bots and front-ends before your trade ever reached a pool.
@@ -86,23 +86,27 @@ Coingecko's token OHLCV picks a token's "most liquid pool" by *reported reserve*
 
 Coingecko's trade index can also miss a hop of a multi-hop route (for example token → X → cbBTC → SOL, where the final hop is absent). A naive reconciliation turns that into an impossible negative fee. Fillmark checks that the route closes (every intermediate token nets to zero) and that the fee share is plausible. Otherwise it marks the swap *partial*.
 
-### App cost index: 261 real swaps, measured 2026-12-10
+### App cost index: 251 real swaps, measured 2026-12-10
 
-`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps as the no-app baseline. It measures every swap with the same method. Apps are ranked by third-party fees, which are exact onchain transfers made at the top level or by the transaction's own entry program; route legs inside aggregators and AMMs are excluded. In-pool cost depends on which tokens each app's users trade, so treat it as context, not a verdict.
+`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps for the baseline. Every swap is measured with the report's method and also reconciled against Coingecko's wallet trade index.
 
-| App | Swaps | Third-party fees (median, p25–p75) | In-pool, indicative (median) | Label source |
-|---|---:|---|---:|---|
-| No app fee (direct) | 51 | 0 bps (0–0) | 89 bps | — |
-| Unlabelled · KfHb…zMFQ | 26 | 45 bps (40–45) | 420 bps | unlabelled, by fee wallet |
-| Unlabelled · HR6x…vCoa | 12 | 99 bps (99–99) | 442 bps | unlabelled, by fee wallet |
-| Axiom | 19 | 100 bps (100–100) | 875 bps | DefiLlama fee adapter |
-| Banana Gun | 13 | 100 bps (100–104) | 336 bps | DefiLlama fee adapter |
-| Telemetry | 37 | 100 bps (90–101) | 208 bps | DefiLlama fee adapter |
-| Photon | 34 | 107 bps (100–159) | 294 bps | DefiLlama fee adapter |
-| Bloom | 25 | 119 bps (102–148) | 419 bps | DefiLlama fee adapter |
-| Maestro | 39 | 148 bps (133–196) | 378 bps | DefiLlama fee adapter |
+- **Fees you can see**: SOL or token transfers the wallet made to third parties inside the swap, at the top level or from the transaction's own entry program. Route legs inside aggregators and AMMs are excluded. Labelled apps: **1–154 bps** at the median.
+- **Never reached a pool**: what Coingecko's index confirms left the wallet but never hit the market. Labelled apps: **100–231 bps** at the median. This also catches fees taken inside a router or from the output (BullX shows 1 bps visible but 100 bps here), and token transfer taxes. Fillmark does not claim which of these it is.
+- The baseline keeps only swaps with no third-party transfer **and** Coingecko-confirmed off-pool value under 10 bps. Swaps with neither a transfer nor confirmation are excluded, and the count is stated.
 
-Apps with fewer than 10 qualifying swaps are not ranked: BullX (5). Axiom is identified by its router program. Its fee recipients are not in DefiLlama's list, so its fee wallets may have changed. Per-swap rows are in `study/app-index.json`.
+| App | Swaps (confirmed) | Fees you can see (median, p25–p75) | Never reached a pool, Coingecko-confirmed (median) | In-pool, indicative | Label |
+|---|---:|---|---:|---:|---|
+| No fee (confirmed by Coingecko) | 11 (11) | 0 bps (0–0) | 0 bps | 120 bps | baseline |
+| BullX | 40 (40) | 1 bps (1–2) | 100 bps | 221 bps | DefiLlama fee adapter |
+| Banana Gun | 17 (15) | 104 bps (100–114) | 195 bps | 376 bps | DefiLlama fee adapter |
+| Maestro | 38 (32) | 154 bps (126–204) | 195 bps | 286 bps | DefiLlama fee adapter |
+| Telemetry | 36 (36) | 94 bps (76–100) | 197 bps | 1109 bps | DefiLlama fee adapter |
+| Photon | 29 (20) | 113 bps (105–120) | 214 bps | 323 bps | DefiLlama fee adapter |
+| Axiom | 19 (19) | 100 bps (100–100) | 220 bps | 875 bps | DefiLlama fee adapter |
+| Bloom | 35 (27) | 109 bps (104–119) | 231 bps | 517 bps | DefiLlama fee adapter |
+| Unlabelled · KfHb…zMFQ | 14 (6) | 41 bps (38–45) | — (<10 confirmed) | 189 bps | unlabelled, by fee wallet |
+
+Apps are ranked by "never reached a pool" where at least 10 swaps reconcile, otherwise listed after them by visible fees. Apps with fewer than 10 qualifying swaps are not ranked: Unlabelled · HR6x…vCoa (9), Fee inside router (no wallet transfer) (3). Per-swap rows are in `study/app-index.json`, and any row can be recomputed at `/api/verify`.
 
 ### Findings: 565 real swaps, 17 wallets (10 Dec 2026)
 

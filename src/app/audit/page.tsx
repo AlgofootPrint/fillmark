@@ -1,4 +1,10 @@
+import Link from "next/link";
 import { WalletForm } from "@/components/WalletForm";
+import { HeadlineRuler } from "@/components/Ruler";
+import { demoExpected } from "@/lib/evidence";
+import { bps, usd } from "@/lib/format";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Audit my fills — Fillmark",
@@ -18,6 +24,23 @@ export default function AuditPage() {
         report.
       </p>
       <WalletForm />
+      <SampleCard />
     </div>
+  );
+}
+
+function SampleCard() {
+  const d = demoExpected();
+  if (!d) return null;
+  return (
+    <Link href="/report?demo=1" className="panel sample-card" style={{ display: "block", marginTop: 40, textDecoration: "none" }}>
+      <div className="eyebrow">What you&apos;ll see · recorded demo wallet</div>
+      <p className="display" style={{ fontSize: 56, lineHeight: 1, margin: "12px 0 6px", color: "var(--leak)" }}>{usd(d.totalCostUsd)}</p>
+      <p className="muted" style={{ margin: 0 }}>
+        across {d.priced} swaps worth {usd(d.volumeUsd)} — {bps(d.weightedBps)}. {usd(d.offPoolUsd)} never reached a pool.
+      </p>
+      <HeadlineRuler atMarkUsd={d.volumeUsd} receivedUsd={d.volumeUsd - d.totalCostUsd} />
+      <span className="proof-cta">Open the full report →</span>
+    </Link>
   );
 }

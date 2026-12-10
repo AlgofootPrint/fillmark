@@ -16,10 +16,8 @@ export function Brand() {
   return (
     <>
       <LogoMark size={28} />
-      <span className="brand-word" aria-label="fillmark">
-        <span aria-hidden>
-          f<span className="tittle">ı</span>llmark
-        </span>
+      <span className="brand-word">
+        fillmark<span className="fill-dot" aria-hidden />
       </span>
     </>
   );

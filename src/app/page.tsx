@@ -2,6 +2,7 @@ import Link from "next/link";
 import { WalletForm } from "@/components/WalletForm";
 import { study } from "@/lib/evidence";
 import { DRILLS } from "@/lib/drills";
+import { SectionRule } from "@/components/Ruler";
 
 function WorkedExample() {
   // Illustrative arithmetic for the explainer — labelled as such, not a user's data.
@@ -98,6 +99,7 @@ export default function Home() {
 
       <ProofStrip />
 
+      <SectionRule />
       <section className="section" id="method">
         <div className="section-head">
           <div>
@@ -137,6 +139,7 @@ export default function Home() {
         </div>
       </section>
 
+      <SectionRule />
       <section className="section" id="data">
         <div className="section-head">
           <div>
@@ -144,7 +147,9 @@ export default function Home() {
             <h2 className="display">Four Coingecko endpoints do the heavy lifting.</h2>
           </div>
           <p>
-            Solana provides the facts of what happened. Coingecko provides the market it happened in. Remove either and there is no report.
+            Solana provides the facts of what happened. Coingecko provides the market it happened in. Remove either and there is no report. We
+            also check Coingecko&apos;s own data: pools are ranked by 24h volume, because the default &ldquo;most liquid pool&rdquo; can be an
+            inflated pool with stale candles. <Link href="/drills#default-pool">See the drill →</Link>
           </p>
         </div>
         <div className="table-scroll">

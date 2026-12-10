@@ -19,6 +19,15 @@ const out = await page.evaluate(() => {
       res.push(`HIDDEN-SCROLL ${el.tagName}.${el.className} hides ${el.scrollWidth - el.clientWidth}px`);
     }
   }
+  // Gutter breach: content inside <main> that reaches within 15px of the right edge without being full-bleed.
+  for (const el of Array.from(document.querySelectorAll("main *")) as HTMLElement[]) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.width < window.innerWidth - 1 && r.right > window.innerWidth - 15 && r.right <= window.innerWidth + 400) {
+      let p: HTMLElement | null = el.parentElement, scrolled = false;
+      while (p) { const o = getComputedStyle(p).overflowX; if (o === "auto" || o === "scroll") { scrolled = true; break; } p = p.parentElement; }
+      if (!scrolled && getComputedStyle(el).position !== "absolute") res.push(`GUTTER ${el.tagName}.${String(el.className).slice(0, 40)} right=${Math.round(r.right)}`);
+    }
+  }
   return res.slice(0, 15);
 });
 console.log(out.join("\n"));

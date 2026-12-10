@@ -42,6 +42,20 @@ export function Ledger({
     requestAnimationFrame(() => document.getElementById(`row-${focus}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
   }, [focus, shown, limit]);
 
+  useEffect(() => {
+    const rowsEls = Array.from(document.querySelectorAll<HTMLElement>(".ledger tr.row:not(.in)"));
+    if (!("IntersectionObserver" in window)) {
+      rowsEls.forEach((r) => r.classList.add("in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    rowsEls.forEach((r) => io.observe(r));
+    return () => io.disconnect();
+  }, [shown, limit]);
+
   const counts: Record<Filter, number> = {
     all: rows.length,
     buy: rows.filter((r) => r.side === "buy").length,

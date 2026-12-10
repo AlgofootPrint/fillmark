@@ -8,6 +8,7 @@ import { WalletForm } from "./WalletForm";
 import { CostScatter } from "./CostScatter";
 import { Ledger } from "./Ledger";
 import { SizeGuardPanel, TokenTable } from "./Panels";
+import { HeadlineRuler } from "./Ruler";
 
 const STAGES = [
   { id: "signatures", label: "Reading transaction history from Solana" },
@@ -202,6 +203,7 @@ function ReportBody({ report }: { report: Report }) {
             across <strong>{s.priced}</strong> priced swap{s.priced === 1 ? "" : "s"} worth <strong className="num">{usd(s.volumeUsd)}</strong> — that is{" "}
             <strong className="num">{bps(s.weightedBps)}</strong> of everything you traded. Median swap: <span className="num">{bps(s.medianBps)}</span>.
           </p>
+          <HeadlineRuler atMarkUsd={s.volumeUsd} receivedUsd={s.volumeUsd - s.totalCostUsd} />
           {s.unpriced > 0 && (
             <p className="muted" style={{ fontSize: 14, marginTop: 12 }}>
               {s.unpriced} more swap{s.unpriced === 1 ? "" : "s"} had no reliable Coingecko price and are excluded, not counted as zero.

@@ -42,7 +42,7 @@ export function DrillsView({ drills }: { drills: Item[] }) {
           return (
             <li key={d.id} className="panel" id={d.id}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap", alignItems: "flex-start" }}>
-                <div style={{ maxWidth: 720 }}>
+                <div style={{ maxWidth: 720, minWidth: 0, overflowWrap: "anywhere" }}>
                   <div className="eyebrow">Drill {String(i + 1).padStart(2, "0")}</div>
                   <h3 style={{ marginBottom: 6 }}>{d.title}</h3>
                   <p style={{ margin: "0 0 4px", fontSize: 14.5 }}>

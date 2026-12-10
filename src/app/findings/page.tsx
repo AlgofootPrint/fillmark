@@ -134,7 +134,7 @@ export default function Findings() {
         <div className="eyebrow">Per wallet</div>
         <h3>Open any of them</h3>
         <div className="table-scroll">
-          <table className="mini-table stack-sm">
+          <table className="mini-table wallet-table">
             <thead>
               <tr>
                 <th scope="col">Wallet</th>

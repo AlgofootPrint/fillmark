@@ -1334,3 +1334,228 @@ pre.calc {
     color: var(--ink-3);
   }
 }
+
+/* ---------- round 3: signature ruler, fill-dot wordmark, in-view gaps ---------- */
+.brand-word {
+  display: inline-flex;
+  align-items: baseline;
+}
+.fill-dot {
+  width: 0.24em;
+  height: 0.24em;
+  margin-left: 0.07em;
+  border-radius: 50%;
+  background: var(--leak);
+  display: inline-block;
+}
+.ruler {
+  margin: var(--s-5) 0 var(--s-2);
+  max-width: 640px;
+}
+.ruler-track {
+  position: relative;
+  height: 34px;
+}
+.ruler-tick {
+  position: absolute;
+  bottom: 12px;
+  width: 1px;
+  height: 5px;
+  background: var(--rule-strong);
+}
+.ruler-tick.mid {
+  height: 8px;
+}
+.ruler-tick.major {
+  height: 12px;
+  background: var(--ink-3);
+}
+.ruler-base {
+  position: absolute;
+  left: 0;
+  bottom: 11px;
+  height: 3px;
+  background: var(--ink);
+  border-radius: 2px;
+  transform-origin: left;
+  animation: grow 700ms var(--ease-out) 200ms both;
+}
+.ruler-gap {
+  position: absolute;
+  bottom: 10px;
+  height: 5px;
+  background: var(--leak);
+  border-radius: 2px;
+  transform-origin: left;
+  animation: grow 420ms var(--ease-out) 900ms both;
+}
+.ruler-gap.is-gain {
+  background: var(--gain);
+}
+.ruler-mark {
+  position: absolute;
+  bottom: 4px;
+  width: 2.5px;
+  height: 28px;
+  margin-left: -1.25px;
+  background: var(--ink);
+  animation: fade 300ms var(--ease-out) 700ms both;
+}
+.ruler-fill {
+  position: absolute;
+  bottom: 6.5px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--leak);
+  border: 2.5px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--leak);
+  animation: pop 320ms var(--ease-out) 1250ms both;
+}
+.ruler-fill.is-gain {
+  background: var(--gain);
+  box-shadow: 0 0 0 1px var(--gain);
+}
+.sample-card .ruler-fill {
+  border-color: var(--card);
+}
+.ruler-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 2px;
+  font-size: 14px;
+}
+.ruler-labels {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.section-rule {
+  position: relative;
+  height: 28px;
+  margin-top: var(--s-8);
+}
+.section-rule .sr-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--rule-strong);
+}
+.section-rule .sr-mark {
+  position: absolute;
+  left: 38%;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  background: var(--ink);
+}
+.section-rule .sr-gap {
+  position: absolute;
+  left: calc(38% + 2px);
+  width: 9%;
+  top: calc(50% - 1.5px);
+  height: 3px;
+  background: var(--leak);
+  border-radius: 2px;
+}
+.section-rule .sr-dot {
+  position: absolute;
+  left: calc(47% - 5px);
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--leak);
+}
+.section-rule + .section {
+  padding-top: var(--s-6);
+}
+/* ledger: each row's gap draws in when it scrolls into view */
+.ledger tr.row .gap .span,
+.ledger tr.row .gap .fill {
+  animation: none;
+  transform: scaleX(0);
+}
+.ledger tr.row .gap .fill {
+  transform: scale(0);
+  transition: transform 220ms var(--ease-out) 260ms;
+}
+.ledger tr.row .gap .span {
+  transition: transform 320ms var(--ease-out);
+}
+.ledger tr.row.in .gap .span {
+  transform: scaleX(1);
+}
+.ledger tr.row.in .gap .fill {
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ledger tr.row .gap .span {
+    transform: scaleX(1);
+  }
+  .ledger tr.row .gap .fill {
+    transform: scale(1);
+  }
+}
+@media (max-width: 640px) {
+  .wallet-table thead {
+    display: none;
+  }
+  .wallet-table tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    gap: 2px 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .wallet-table td {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  .wallet-table td:nth-child(1) {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+  .wallet-table td:nth-child(4) {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .wallet-table td:nth-child(2),
+  .wallet-table td:nth-child(3),
+  .wallet-table td:nth-child(5) {
+    grid-row: 2;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    text-align: left !important;
+  }
+  .wallet-table td:nth-child(2) {
+    grid-column: 1;
+  }
+  .wallet-table td:nth-child(3) {
+    grid-column: 2;
+  }
+  .wallet-table td:nth-child(5) {
+    grid-column: 3 / 5;
+    text-align: right !important;
+  }
+  .wallet-table td:nth-child(2)::after {
+    content: " swaps";
+  }
+  .wallet-table td:nth-child(3)::after {
+    content: " priced";
+  }
+  .wallet-table td[colspan] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .ruler-legend {
+    font-size: 13px;
+  }
+}

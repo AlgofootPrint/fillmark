@@ -59,7 +59,7 @@ export function Ledger({
           </button>
         ))}
       </div>
-      <div className="table-scroll">
+      <div className="table-scroll ledger-wrap">
         <table className="ledger">
           <thead>
             <tr>
@@ -89,7 +89,7 @@ export function Ledger({
                       }
                     }}
                   >
-                    <td>
+                    <td className="c-pair">
                       <div className="pair">
                         {r.sold.symbol} <span className="arrow" aria-hidden>→</span> {r.bought.symbol}
                       </div>
@@ -97,10 +97,10 @@ export function Ledger({
                     </td>
                     <td className="hide-sm muted" style={{ whiteSpace: "nowrap" }}>{when(r.blockTime)}</td>
                     <td className="r num hide-sm">{usd(r.sold.valueUsd)}</td>
-                    <td>
+                    <td className="c-gap">
                       <Gap bpsValue={r.totalCostBps} />
                     </td>
-                    <td className="r">
+                    <td className="r c-cost">
                       <div className={`num ${r.priced ? ((r.totalCostUsd ?? 0) > 0 ? "leak" : "gain") : "muted"}`}>{r.priced ? usd(r.totalCostUsd, { sign: true }) : "unpriced"}</div>
                       <div className="num muted" style={{ fontSize: 12 }}>{bps(r.totalCostBps, true)}</div>
                       <div className="show-sm" style={{ marginTop: 4 }}>

@@ -64,7 +64,7 @@ export default function Findings() {
           <div className="eyebrow">Baseline vs. Fillmark</div>
           <h3>Pool choice decides whether a swap can be measured</h3>
           <div className="table-scroll">
-            <table className="mini-table">
+            <table className="mini-table stack-sm">
               <thead>
                 <tr>
                   <th scope="col">Metric</th>
@@ -77,11 +77,11 @@ export default function Findings() {
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.metric}>
-                    <td>{r.metric}</td>
-                    <td className="r num">{r.base}</td>
-                    <td className="r num">{r.ours}</td>
-                    <td className="r num">{r.n}</td>
-                    <td className="muted" style={{ fontSize: 13 }}>{r.verdict}</td>
+                    <td data-label="Metric">{r.metric}</td>
+                    <td data-label="Default pool" className="r num">{r.base}</td>
+                    <td data-label="Fillmark" className="r num">{r.ours}</td>
+                    <td data-label="n" className="r num">{r.n}</td>
+                    <td data-label="Verdict" className="muted" style={{ fontSize: 13 }}>{r.verdict}</td>
                   </tr>
                 ))}
               </tbody>
@@ -134,7 +134,7 @@ export default function Findings() {
         <div className="eyebrow">Per wallet</div>
         <h3>Open any of them</h3>
         <div className="table-scroll">
-          <table className="mini-table">
+          <table className="mini-table stack-sm">
             <thead>
               <tr>
                 <th scope="col">Wallet</th>
@@ -147,17 +147,17 @@ export default function Findings() {
             <tbody>
               {st.wallets.map((w) => (
                 <tr key={w.wallet}>
-                  <td className="num">
+                  <td data-label="Wallet" className="num">
                     <Link href={`/report?wallet=${w.wallet}`}>{short(w.wallet, 6)}</Link>
                   </td>
                   {w.error ? (
                     <td colSpan={4} className="muted" style={{ fontSize: 13 }}>{w.error}</td>
                   ) : (
                     <>
-                      <td className="r num">{w.swaps}</td>
-                      <td className="r num">{w.priced}</td>
-                      <td className={`r num ${(w.totalCostUsd ?? 0) > 0 ? "leak" : "gain"}`}>{usd(w.totalCostUsd, { sign: true })}</td>
-                      <td className="r num">{bps(w.weightedBps)}</td>
+                      <td data-label="Swaps" className="r num">{w.swaps}</td>
+                      <td data-label="Priced" className="r num">{w.priced}</td>
+                      <td data-label="Cost" className={`r num ${(w.totalCostUsd ?? 0) > 0 ? "leak" : "gain"}`}>{usd(w.totalCostUsd, { sign: true })}</td>
+                      <td data-label="Weighted" className="r num">{bps(w.weightedBps)}</td>
                     </>
                   )}
                 </tr>

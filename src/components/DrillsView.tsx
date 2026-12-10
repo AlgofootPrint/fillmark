@@ -93,7 +93,7 @@ function Result({ out }: { out: DrillOutcome }) {
                 <tr>
                   <td>Error</td>
                   <td className="r muted">—</td>
-                  <td className="r leak" style={{ fontSize: 13 }}>{out.drilled.error}</td>
+                  <td className="r leak" style={{ fontSize: 13, whiteSpace: "normal", overflowWrap: "anywhere" }}>{out.drilled.error}</td>
                 </tr>
               )}
             </tbody>

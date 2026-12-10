@@ -329,14 +329,16 @@ function ReportBody({ report }: { report: Report }) {
 
 /** The gap "opens": the headline counts up from $0 once (skipped under reduced motion). */
 function CountUp({ value }: { value: number }) {
-  const [shown, setShown] = useState(value);
+  const [shown, setShown] = useState(() =>
+    typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : value,
+  );
   useEffect(() => {
     if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t0 = performance.now();
     const dur = 900;
     let raf = 0;
     const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur);
+      const p = Math.min(1, Math.max(0, (t - t0) / dur));
       setShown(value * (1 - Math.pow(1 - p, 3)));
       if (p < 1) raf = requestAnimationFrame(tick);
     };

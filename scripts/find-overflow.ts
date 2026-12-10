@@ -13,6 +13,12 @@ const out = await page.evaluate(() => {
       if (!clipped) res.push(`${el.tagName}.${(el as HTMLElement).className} right=${Math.round(r.right)}`);
     }
   }
+  for (const el of Array.from(document.querySelectorAll("body *")) as HTMLElement[]) {
+    const cs = getComputedStyle(el);
+    if ((cs.overflowX === "auto" || cs.overflowX === "hidden" || cs.overflowX === "scroll") && el.scrollWidth > el.clientWidth + 1) {
+      res.push(`HIDDEN-SCROLL ${el.tagName}.${el.className} hides ${el.scrollWidth - el.clientWidth}px`);
+    }
+  }
   return res.slice(0, 15);
 });
 console.log(out.join("\n"));

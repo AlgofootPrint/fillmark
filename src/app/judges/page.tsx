@@ -111,6 +111,7 @@ export default function Judges() {
       evidence: [
         "Decodes raw mainnet transactions (v0 and v1, lookup tables) through RPC and nets every token account the wallet owns, independent of route or DEX.",
         "Separates network fees, Jito tips and refundable rent, and merges wrapped SOL. Read-only wallet connect via injected Solana wallets.",
+        "A Solana Action (Blink) at /audit: shared on X, one tap passes the viewer's wallet and opens their report, with no transaction to sign (spec headers, actions.json, tested).",
       ],
     },
     {

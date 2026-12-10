@@ -951,6 +951,7 @@ ul.plain {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
@@ -1222,4 +1223,114 @@ h3 {
   font-size: 12px;
   word-spacing: normal;
   white-space: normal;
+}
+
+/* ---------- visual gate fixes (round 2): stacked mobile ledger ---------- */
+.brand-word {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "dlig" 0;
+}
+@media (max-width: 640px) {
+  .ledger-wrap {
+    overflow: visible;
+  }
+  .ledger,
+  .ledger tbody {
+    display: block;
+    width: 100%;
+  }
+  .ledger thead {
+    display: none;
+  }
+  .ledger tr.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "pair cost" "gap cost";
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ledger tr.row[aria-expanded="true"],
+  .ledger tr.row:hover {
+    background: var(--paper-2);
+  }
+  .ledger tr.row td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent !important;
+    min-width: 0;
+  }
+  .ledger tr.row td.hide-sm {
+    display: none;
+  }
+  .ledger td.c-pair {
+    grid-area: pair;
+  }
+  .ledger td.c-gap {
+    grid-area: gap;
+  }
+  .ledger td.c-cost {
+    grid-area: cost;
+    text-align: right;
+  }
+  .ledger .pair {
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+  .ledger .side {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ledger tr.drawer {
+    display: block;
+  }
+  .ledger tr.drawer td {
+    display: block;
+    width: 100%;
+  }
+  .gap {
+    width: 120px;
+  }
+}
+pre.calc {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .ledger .side {
+    white-space: normal;
+    overflow: visible;
+  }
+  .stack-sm thead {
+    display: none;
+  }
+  .stack-sm tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .stack-sm td {
+    border: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+  .stack-sm td:first-child {
+    grid-column: 1 / -1;
+    font-weight: 560;
+  }
+  .stack-sm td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
 }

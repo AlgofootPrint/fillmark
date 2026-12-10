@@ -11,7 +11,7 @@ Built for the Coingecko API × Superteam **Long Tail** hackathon, *Trading & Fin
 ```bash
 git clone <this repo> && cd fillmark
 npm install
-npm test        # 35 tests: parser on real mainnet txs, cost math, 7 failure drills, deterministic replay
+npm test        # 38 tests: parser on real mainnet txs, cost math, 7 failure drills, deterministic replay
 npm run dev     # open http://localhost:3000/report?demo=1 and http://localhost:3000/judges
 ```
 
@@ -90,6 +90,7 @@ The sample is small and not random: recent Jupiter, PumpSwap and Meteora traders
 - **Route-agnostic swap detection.** Fillmark nets the balance changes of every token account the wallet owns, plus its SOL balance, and merges wrapped SOL. A swap is exactly one asset out and one asset in, so Jupiter, Raydium, Orca, Meteora, Pump.fun and trading bots all work without per-DEX decoders.
 - **Fees are separated from cost.** The network fee (base plus priority) and Jito tips to the eight tip accounts are reported separately. Refundable account rent is detected and **never** counted as cost.
 - **Wallet connect.** Phantom, Solflare and Backpack can share their address read-only. Fillmark never asks for a signature and never moves funds.
+- **Solana Action (Blink).** Share `https://<host>/audit` on X and it unfurls as an **Audit my fills** Blink. One tap passes the viewer's connected wallet address and opens their report through the Actions `external-link` response, with no transaction to sign. The Action is served from `/api/actions/audit` and mapped by `/actions.json`, with Actions CORS and `X-Action-Version` / `X-Blockchain-Ids` headers.
 
 ## Failure behaviour
 

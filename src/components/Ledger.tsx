@@ -197,9 +197,16 @@ function Proof({ r }: { r: SwapAssessment }) {
               {rec.status === "matched" && (
                 <>
                   <hr />
+                  <div className="k">Coingecko trade index (independent check)</div>
                   <div><span className="k">reached pool </span>{amount(rec.poolIn)} {r.sold.symbol} → {amount(rec.poolOut)} {r.bought.symbol}</div>
                   <div><span className="k">off-pool     </span><strong>{usd(rec.offPoolUsd, { precise: true })}</strong> <span className="k">never reached the market</span></div>
-                  <div><span className="k">in-pool      </span>{usd(rec.inPoolUsd, { precise: true })}</div>
+                  {r.appFeeUsd !== null && r.appFeeUsd > 0 && (
+                    <div className={Math.abs(rec.offPoolUsd - r.appFeeUsd) <= Math.max(0.01, 0.05 * r.appFeeUsd) ? "gain" : "k"}>
+                      {Math.abs(rec.offPoolUsd - r.appFeeUsd) <= Math.max(0.01, 0.05 * r.appFeeUsd)
+                        ? "✓ matches the fee transfers above — two independent sources agree"
+                        : `differs from the fee transfers above by ${usd(rec.offPoolUsd - r.appFeeUsd, { precise: true, sign: true })}`}
+                    </div>
+                  )}
                 </>
               )}
               {r.rentSol !== 0 && (

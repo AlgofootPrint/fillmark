@@ -208,7 +208,7 @@ function ReportBody({ report }: { report: Report }) {
         </div>
       </header>
 
-      <section className="headline reveal" aria-labelledby="headline-figure">
+      <section className="headline reveal dotgrid" aria-labelledby="headline-figure">
         <div>
           <div className="eyebrow">Implementation shortfall vs. Coingecko arrival price</div>
           <p id="headline-figure" className={`headline-figure ${positive ? "" : "neutral"}`} aria-label={usd(s.totalCostUsd)}>
@@ -233,7 +233,7 @@ function ReportBody({ report }: { report: Report }) {
             </p>
           )}
         </div>
-        <div className="kpis">
+        <div className="kpis bracket">
           <Kpi label="App fees" value={usd(s.byApp.reduce((x, b) => x + b.appFeeUsd, 0))} note={`${bps(s.byApp.reduce((x, b) => x + b.appFeeUsd, 0) / Math.max(1e-9, s.volumeUsd) * 1e4)} · measured from transfers`} tone="leak" />
           <Kpi label="In-pool execution" value={usd(s.inPoolUsd2)} note="vs the block before yours" />
           <Kpi label="Market drift" value={usd(s.driftUsd, { sign: true })} note="minute mark → block before yours" />

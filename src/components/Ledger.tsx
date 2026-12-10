@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import type { SwapAssessment } from "@/lib/tca/compute";
+import { Meter } from "./Meter";
 import { amount, bps, isoMinute, price, short, usd, when } from "@/lib/format";
 
 type Filter = "all" | "buy" | "sell" | "flagged" | "unpriced";
@@ -66,7 +67,7 @@ export function Ledger({
               <th scope="col">Swap</th>
               <th scope="col" className="hide-sm">When</th>
               <th scope="col" className="r hide-sm">Size</th>
-              <th scope="col">Mark → fill</th>
+              <th scope="col">Cost meter</th>
               <th scope="col" className="r">Cost</th>
               <th scope="col" className="hide-sm">Coingecko</th>
             </tr>
@@ -153,21 +154,17 @@ function RecBadge({ r }: { r: SwapAssessment }) {
   }
 }
 
-/** The signature visual: the market mark (tick) and where your fill landed (dot), scaled in bps. */
+/** Per-swap cost as a 10-cell level meter (50 bps per cell). Favourable fills light green; off-scale shows "+". */
 function Gap({ bpsValue }: { bpsValue: number | null }) {
   if (bpsValue === null) return <span className="muted num" style={{ fontSize: 12 }}>no mark</span>;
-  const SCALE = 500; // ±500 bps spans the half-width
-  const t = Math.max(-1, Math.min(1, bpsValue / SCALE));
-  const pos = 50 + t * 46;
-  const color = bpsValue > 0 ? "var(--leak)" : "var(--gain)";
-  const capped = Math.abs(bpsValue) > SCALE;
   return (
-    <div className={`gap ${capped ? (bpsValue > 0 ? "capped-r" : "capped-l") : ""}`} style={{ color }} aria-label={`Fill ${bps(bpsValue)} from the mark${capped ? " (beyond the ±500 bps scale)" : ""}`} role="img" title={capped ? "Beyond the ±500 bps scale" : undefined}>
-      <span className="axis" />
-      <span className="span" style={{ left: `${Math.min(50, pos)}%`, width: `${Math.abs(pos - 50)}%`, background: color, transformOrigin: t >= 0 ? "left" : "right" }} />
-      <span className="mark" />
-      <span className="fill" style={{ left: `${pos}%` }} />
-    </div>
+    <Meter
+      value={Math.abs(bpsValue)}
+      max={500}
+      cells={10}
+      tone={bpsValue > 0 ? "ink" : "green"}
+      label={`${bpsValue > 0 ? "Cost" : "Better than the mark by"} ${bps(Math.abs(bpsValue))} (each cell 50 bps)`}
+    />
   );
 }
 

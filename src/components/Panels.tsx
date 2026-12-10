@@ -1,5 +1,6 @@
 import type { Report } from "@/lib/audit";
 import { bps, compactUsd, usd } from "@/lib/format";
+import { TokenIcon } from "./TokenIcon";
 
 export function TokenTable({ report }: { report: Report }) {
   const rows = report.summary.byToken.slice(0, 8);
@@ -24,12 +25,7 @@ export function TokenTable({ report }: { report: Report }) {
                 <tr key={t.mint}>
                   <td>
                     <span className="pair">
-                      {img ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={img} alt="" className="tok-img" loading="lazy" />
-                      ) : (
-                        <span className="tok-img tok-letter" aria-hidden>{t.symbol.slice(0, 1).toUpperCase()}</span>
-                      )}
+                      <TokenIcon src={img} symbol={t.symbol} />
                       {t.symbol}
                     </span>
                   </td>

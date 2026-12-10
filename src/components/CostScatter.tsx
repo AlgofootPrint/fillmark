@@ -63,7 +63,7 @@ export function CostScatter({ rows, onSelect, focus }: { rows: SwapAssessment[];
           const cx = sx(Math.log10(r.sold.valueUsd!));
           const cy = sy(r.totalCostBps!);
           const clipped = r.totalCostBps! > yMax || r.totalCostBps! < yMin;
-          const color = r.sandwich ? "var(--ink)" : r.totalCostBps! > 0 ? "var(--leak)" : "var(--gain)";
+          const color = r.sandwich ? "var(--danger)" : r.totalCostBps! > 0 ? "var(--ink)" : "var(--green-ink)";
           const isFocus = focus === r.signature;
           const label = `${r.sold.symbol} to ${r.bought.symbol}, ${usd(r.sold.valueUsd)}, ${bps(r.totalCostBps)}${clipped ? ", off scale" : ""}`;
           return (

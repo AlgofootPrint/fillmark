@@ -12,16 +12,20 @@ const shot = async (html: string, w: number, h: number, path: string) => {
 const img = (s: number) => `<img src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}" width="${s}" height="${s}" style="display:block">`;
 await shot(`<body style="margin:0">${img(180)}</body>`, 180, 180, "public/apple-icon.png");
 await shot(`<body style="margin:0">${img(512)}</body>`, 512, 512, "public/icon-512.png");
-const fonts = `<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz@9..144&family=Geist+Mono&family=Geist:wght@400;500&display=swap" rel="stylesheet">`;
+const fonts = `<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500&family=Geist+Mono&family=Geist:wght@400;500&display=swap" rel="stylesheet">`;
+const cells = (n: number, lit: number) =>
+  Array.from({ length: n }, (_, i) => `<span style="display:inline-block;width:14px;height:44px;margin-right:5px;border-radius:3px;background:${i < lit ? "#0b100e" : "#eef2f0"};border:1px solid ${i < lit ? "#0b100e" : "#e5ebe8"}"></span>`).join("");
+const dots = `background-image:radial-gradient(#dfe7e2 1.2px, transparent 1.4px);background-size:24px 24px;`;
 await shot(
-  `<html><head>${fonts}</head><body style="margin:0;width:1200px;height:630px;background:#f4f2eb;color:#17160f;font-family:Geist,sans-serif;position:relative;overflow:hidden">
-  <div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px">${img(44)}<span style="font-family:Fraunces;font-size:36px;letter-spacing:-0.03em">fillmark</span></div>
-  <div style="position:absolute;left:72px;top:168px;font-family:Fraunces;font-size:92px;line-height:0.98;letter-spacing:-0.03em">You saw one price.<br>You got <i style="color:#c63a17">another.</i></div>
-  <div style="position:absolute;left:72px;bottom:64px;right:72px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1.5px solid #17160f;padding-top:20px">
-    <span style="font-size:22px;color:#4a473d;max-width:720px">Execution-quality reports for Solana wallets — every swap measured against the Coingecko arrival price.</span>
-    <span style="font-family:'Geist Mono';font-size:15px;color:#4a473d;border:1px solid #d8d4c6;border-radius:99px;padding:6px 14px;background:#fbfaf6">Data by Coingecko API</span>
+  `<html><head>${fonts}</head><body style="margin:0;width:1200px;height:630px;background:#fff;${dots}color:#0b100e;font-family:Geist,sans-serif;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 30% 40%, rgba(255,255,255,0) 0%, #fff 75%)"></div>
+  <div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px">${img(44)}<span style="font-family:Sora;font-weight:500;font-size:32px;letter-spacing:-0.03em">fillmark<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-left:3px;box-shadow:0 0 0 4px #e3f8ea"></span></span></div>
+  <div style="position:absolute;left:72px;top:170px;font-family:Sora;font-weight:300;font-size:84px;line-height:1;letter-spacing:-0.04em">What Solana trading<br>apps <span style="color:#0b7a43;font-weight:400;background:linear-gradient(transparent 62%,#e3f8ea 62%,#e3f8ea 92%,transparent 92%)">really cost.</span></div>
+  <div style="position:absolute;left:72px;top:418px">${cells(28, 15)}</div>
+  <div style="position:absolute;left:72px;bottom:56px;right:72px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #e5ebe8;padding-top:18px">
+    <span style="font-size:21px;color:#39443f;max-width:760px">Fees measured from real swaps, execution vs the block before yours, every number recomputable.</span>
+    <span style="font-family:'Geist Mono';font-size:14px;color:#39443f;border:1px solid #e5ebe8;border-radius:99px;padding:6px 14px;background:#fff">Data by Coingecko API</span>
   </div>
-  <svg style="position:absolute;right:72px;top:170px" width="300" height="200" viewBox="0 0 300 200"><line x1="0" y1="120" x2="300" y2="120" stroke="#b9b4a2" stroke-width="2"/><rect x="88" y="44" width="5" height="96" fill="#17160f"/><rect x="92" y="116" width="128" height="8" rx="4" fill="#c63a17"/><circle cx="222" cy="120" r="13" fill="#c63a17" stroke="#f4f2eb" stroke-width="4"/></svg>
   </body></html>`,
   1200, 630, "public/og.png",
 );

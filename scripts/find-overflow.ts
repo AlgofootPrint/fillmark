@@ -32,6 +32,9 @@ const out = await page.evaluate(() => {
     const r = a.getBoundingClientRect();
     if (r.height > 0 && r.height > parseFloat(getComputedStyle(a).lineHeight || "22") * 1.5) res.push(`NAV-WRAP "${a.textContent}" h=${Math.round(r.height)}`);
   }
+  // Catch-all (includes pseudo-elements the element scan can't see): the page itself must not be wider than the viewport.
+  const extra = document.documentElement.scrollWidth - window.innerWidth;
+  if (extra > 0) res.push(`PAGE-OVERFLOW ${extra}px`);
   return res.slice(0, 15);
 });
 console.log(out.join("\n"));

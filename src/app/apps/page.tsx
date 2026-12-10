@@ -2,6 +2,7 @@ import Link from "next/link";
 import { appIndex } from "@/lib/evidence";
 import { compactUsd, short } from "@/lib/format";
 import { APPS } from "@/lib/apps";
+import { StackMeter } from "@/components/Meter";
 
 export const metadata = {
   title: "What Solana trading apps really cost — Fillmark",
@@ -34,7 +35,7 @@ export default function AppsPage() {
 
   return (
     <div className="wrap">
-      <section className="section-head" style={{ paddingTop: 56 }}>
+      <section className="section-head dotgrid" style={{ paddingTop: 56 }}>
         <div>
           <div className="eyebrow">App cost index · {new Date(idx.finishedAt).toUTCString().slice(5, 22)} UTC</div>
           <h1 className="display" style={{ fontSize: "clamp(40px,5.5vw,68px)", lineHeight: 1, margin: "10px 0 0" }}>
@@ -51,7 +52,7 @@ export default function AppsPage() {
         </p>
       </section>
 
-      <section className="panel" style={{ marginBottom: 16, padding: 0 }}>
+      <section className="panel bracket" style={{ marginBottom: 16, padding: 0 }}>
         <div className="table-scroll">
           <table className="ledger apps-table">
             <thead>
@@ -59,7 +60,7 @@ export default function AppsPage() {
                 <th scope="col">App</th>
                 <th scope="col" className="r">Swaps</th>
                 <th scope="col" className="r hide-sm">Median size</th>
-                <th scope="col">Mark → all-in cost</th>
+                <th scope="col">Cost meter</th>
                 <th scope="col" className="r">Third-party fees</th>
                 <th scope="col" className="r">In-pool (indicative)</th>
                 <th scope="col" className="r">All-in</th>
@@ -69,8 +70,6 @@ export default function AppsPage() {
               {ranked.map((a) => {
                 const fee = Math.max(0, a.appFeeBps.median ?? 0);
                 const pool = a.inPoolBps.median ?? 0;
-                const feeW = (fee / scaleMax) * 100;
-                const poolW = (Math.max(0, pool) / scaleMax) * 100;
                 return (
                   <tr key={a.id} className={`row app-row ${a.id === "none" ? "is-baseline" : ""}`}>
                     <td className="c-pair">
@@ -86,13 +85,12 @@ export default function AppsPage() {
                     </td>
                     <td className="r num hide-sm" data-label="Median size">{compactUsd(a.medianSizeUsd)}</td>
                     <td className="c-gap">
-                      <div className="app-bar" role="img" aria-label={`App fee ${fmt(a.appFeeBps.median)}, in-pool ${fmt(a.inPoolBps.median)}`}>
-                        <span className="ab-axis" />
-                        <span className="ab-mark" />
-                        <span className="ab-fee" style={{ width: `${feeW}%` }} />
-                        <span className="ab-pool" style={{ left: `${feeW}%`, width: `${poolW}%` }} />
-                        <span className="ab-dot" style={{ left: `${feeW + poolW}%` }} />
-                      </div>
+                      <StackMeter
+                        fee={fee}
+                        pool={Math.max(0, pool)}
+                        max={scaleMax}
+                        label={`Third-party fees ${fmt(a.appFeeBps.median)}, in-pool ${fmt(a.inPoolBps.median)}`}
+                      />
                     </td>
                     <td className="r num c-fee" data-label="Fees">
                       <span className={fee > 0 ? "leak" : ""}>{fmt(a.appFeeBps.median)}</span>
@@ -114,7 +112,7 @@ export default function AppsPage() {
           </table>
         </div>
         <div style={{ padding: "12px 24px 20px", display: "flex", gap: 18, flexWrap: "wrap", fontSize: 13 }} className="muted">
-          <span><span className="legend-sw" style={{ background: "var(--leak)" }} /> third-party fees (median)</span>
+          <span><span className="legend-sw" style={{ background: "var(--ink)" }} /> third-party fees (median)</span>
           <span><span className="legend-sw sw-pool" /> in-pool execution (median)</span>
           <span>
             &ldquo;DefiLlama label&rdquo; = recipient wallets or router program listed in{" "}

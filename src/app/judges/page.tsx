@@ -124,7 +124,7 @@ export default function Judges() {
       quote: "Clear UX and a clear 3-minute story.",
       evidence: [
         "One headline number, then the breakdown, then every swap with a proof drawer.",
-        "The mark→fill gap is the visual language throughout. Mobile and dark mode are supported, and reduced motion is respected.",
+        "Measurements are shown as segmented level meters, never as slider-like controls. Mobile and dark mode are supported, and reduced motion is respected.",
       ],
     },
   ];

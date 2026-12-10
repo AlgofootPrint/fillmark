@@ -86,22 +86,23 @@ Coingecko's token OHLCV picks a token's "most liquid pool" by *reported reserve*
 
 Coingecko's trade index can also miss a hop of a multi-hop route (for example token → X → cbBTC → SOL, where the final hop is absent). A naive reconciliation turns that into an impossible negative fee. Fillmark checks that the route closes (every intermediate token nets to zero) and that the fee share is plausible. Otherwise it marks the swap *partial*.
 
-### App cost index: 257 real swaps, measured 2026-12-10
+### App cost index: 261 real swaps, measured 2026-12-10
 
-`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps as the no-app baseline. It measures every swap with the same method. Apps are ranked by third-party fees, which are exact onchain transfers. In-pool cost depends on which tokens each app's users trade, so treat it as context, not a verdict.
+`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps as the no-app baseline. It measures every swap with the same method. Apps are ranked by third-party fees, which are exact onchain transfers made at the top level or by the transaction's own entry program; route legs inside aggregators and AMMs are excluded. In-pool cost depends on which tokens each app's users trade, so treat it as context, not a verdict.
 
 | App | Swaps | Third-party fees (median, p25–p75) | In-pool, indicative (median) | Label source |
 |---|---:|---|---:|---|
-| No app fee (direct) | 52 | 0 bps (0–0) | 168 bps | — |
-| Unlabelled Â· KfHbâ€¦zMFQ | 21 | 45 bps (40–45) | 272 bps | unlabelled, by fee wallet |
-| Axiom | 14 | 100 bps (100–100) | 674 bps | DefiLlama fee adapter |
-| Telemetry | 34 | 100 bps (96–100) | 581 bps | DefiLlama fee adapter |
-| Banana Gun | 17 | 104 bps (100–222) | 208 bps | DefiLlama fee adapter |
-| Bloom | 29 | 108 bps (97–177) | 423 bps | DefiLlama fee adapter |
-| Photon | 40 | 122 bps (101–149) | 243 bps | DefiLlama fee adapter |
-| Maestro | 37 | 148 bps (124–169) | 311 bps | DefiLlama fee adapter |
+| No app fee (direct) | 51 | 0 bps (0–0) | 89 bps | — |
+| Unlabelled · KfHb…zMFQ | 26 | 45 bps (40–45) | 420 bps | unlabelled, by fee wallet |
+| Unlabelled · HR6x…vCoa | 12 | 99 bps (99–99) | 442 bps | unlabelled, by fee wallet |
+| Axiom | 19 | 100 bps (100–100) | 875 bps | DefiLlama fee adapter |
+| Banana Gun | 13 | 100 bps (100–104) | 336 bps | DefiLlama fee adapter |
+| Telemetry | 37 | 100 bps (90–101) | 208 bps | DefiLlama fee adapter |
+| Photon | 34 | 107 bps (100–159) | 294 bps | DefiLlama fee adapter |
+| Bloom | 25 | 119 bps (102–148) | 419 bps | DefiLlama fee adapter |
+| Maestro | 39 | 148 bps (133–196) | 378 bps | DefiLlama fee adapter |
 
-Apps with fewer than 10 qualifying swaps are not ranked: BullX (5), Unlabelled Â· HR6xâ€¦vCoa (8). Axiom was identified by its router program. Its fee recipients are not in DefiLlama's list, so its fee wallets may have changed. Per-swap rows are in `study/app-index.json`.
+Apps with fewer than 10 qualifying swaps are not ranked: BullX (5). Axiom is identified by its router program. Its fee recipients are not in DefiLlama's list, so its fee wallets may have changed. Per-swap rows are in `study/app-index.json`.
 
 ### Findings: 565 real swaps, 17 wallets (10 Dec 2026)
 
@@ -150,7 +151,7 @@ src/lib/drills.ts    seven drills with machine-checked expectations
 scripts/             study.ts · record-demo.ts · find-wallets.ts
 ```
 
-Stack: Next.js 15 (App Router), React 19 and TypeScript, with no UI framework. Fonts are Fraunces, Geist and Geist Mono (SIL OFL), self-hosted through `next/font`. Tests use Vitest; screenshots use Playwright Core.
+Stack: Next.js 15 (App Router), React 19 and TypeScript, with no UI framework. Fonts are Sora, Geist and Geist Mono (SIL OFL), self-hosted through `next/font`. Tests use Vitest; screenshots use Playwright Core.
 
 ## Limitations
 

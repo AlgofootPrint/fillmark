@@ -103,18 +103,18 @@ Coingecko's trade index can also miss a hop of a multi-hop route (for example to
 
 Apps with fewer than 10 qualifying swaps are not ranked: BullX (5), Unlabelled Â· HR6xâ€¦vCoa (8). Axiom was identified by its router program. Its fee recipients are not in DefiLlama's list, so its fee wallets may have changed. Per-swap rows are in `study/app-index.json`.
 
-### Findings: 547 real swaps, 17 wallets (10 Dec 2026)
+### Findings: 565 real swaps, 17 wallets (10 Dec 2026)
 
 `npm run study` runs Fillmark and the obvious baseline (Coingecko's default pool) on the same swaps, with the same arrival rule and staleness limit:
 
 | Metric | Default pool | Fillmark | n |
 |---|---|---|---|
-| Swaps with a fresh arrival price | 202 (36.9%) | **538 (98.4%)** | 547 |
-| Swaps gained / lost by pool choice | — | 336 gained / 0 lost | 547 |
-| Mark agreement where both priced | — | median 0% difference, 8 legs >1% apart | 404 legs |
-| Reconciled with Coingecko's trade index | — | 461 matched · 70 partial (27 missing a hop) · 16 not indexed | 547 |
-| Reconciled swaps paying >0.5% off-pool | — | 120 (75th percentile 0.6%) | 461 |
-| Sandwich patterns flagged | — | 5 | 547 |
+| Swaps with a fresh arrival price | 228 (40.4%) | **561 (99.3%)** | 565 |
+| Swaps gained / lost by pool choice | — | 333 gained / 0 lost | 565 |
+| Mark agreement where both priced | — | median 0% difference, 12 legs >1% apart | 456 legs |
+| Reconciled with Coingecko's trade index | — | 489 matched · 63 partial (27 missing a hop) · 13 not indexed | 565 |
+| Reconciled swaps paying >0.5% off-pool | — | 125 (75th percentile 0.6%) | 489 |
+| Sandwich patterns flagged | — | 7 | 565 |
 
 The sample is small and not random: recent Jupiter, PumpSwap and Meteora traders, with automated wallets excluded. Per-swap rows are in `study/results.json`, and each can be recomputed at `/api/verify`. See `/findings` for caveats.
 

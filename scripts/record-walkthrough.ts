@@ -74,7 +74,7 @@ await wait(6000);
 await page.goto(`${BASE}/findings`);
 await caption(page, "We audited Coingecko's data too. Its default pool for SOL reported ~$1.9B in reserves with candles 2h apart.");
 await wait(7000);
-await caption(page, "Across 547 real swaps: the default pool priced 36.9%. Volume-ranked pools priced 98.4%.");
+await caption(page, "Across 565 real swaps: the default pool priced 40.4%. Volume-ranked pools priced 99.3%.");
 await wait(7000);
 // 7. Drills
 await page.goto(`${BASE}/drills`);

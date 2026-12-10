@@ -1790,3 +1790,121 @@ pre.calc {
     width: 5px;
   }
 }
+
+/* ---------- visual review round 2 ---------- */
+.side,
+.ledger th,
+.mini-table th,
+.ex-label,
+.hmeter-scale,
+.ruler-tick-label {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.muted[style*="11.5"] {
+  font-size: 12px !important;
+}
+@media (max-width: 640px) {
+  .stack-sm td[data-label]:not(:first-child)::before,
+  .guard-table td[data-label]:not(:first-child)::before,
+  .ledger.apps-table td[data-label]::before {
+    font-size: 11.5px;
+  }
+}
+.report-index {
+  position: sticky;
+  top: 60px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 0;
+  background: color-mix(in oklab, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.report-index a {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-decoration: none;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.report-index a:hover {
+  border-color: var(--green);
+  background: var(--mint);
+  color: var(--ink);
+}
+.calc.bracket::before,
+.calc.bracket::after {
+  border-radius: 0;
+  animation: fade 300ms var(--ease-out) 120ms both;
+}
+.pass-glow {
+  animation: pass-glow 900ms var(--ease-out) 1;
+}
+@keyframes pass-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+}
+.nav-more {
+  position: relative;
+}
+.nav-more summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+}
+.nav-more summary::-webkit-details-marker {
+  display: none;
+}
+.nav-more[open] summary {
+  background: var(--mint);
+  border-color: var(--green);
+}
+.nav-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  display: grid;
+  gap: 2px;
+  min-width: 180px;
+  padding: 8px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  z-index: 30;
+}
+.nav-menu a {
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.nav-menu a:hover {
+  background: var(--mint);
+}
+@media (max-width: 640px) {
+  .head-nav {
+    align-items: center;
+  }
+  .report-index {
+    top: 60px;
+  }
+}
+@media (max-width: 640px) {
+  .report-index {
+    position: static;
+    backdrop-filter: none;
+  }
+}

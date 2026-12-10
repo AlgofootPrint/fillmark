@@ -40,6 +40,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/findings" className="hide-sm">Findings</Link>
               <Link href="/drills" className="hide-sm">Drills</Link>
               <Link href="/judges">For judges</Link>
+              <details className="nav-more show-sm">
+                <summary aria-label="More pages">More</summary>
+                <div className="nav-menu">
+                  <Link href="/report?demo=1">Demo report</Link>
+                  <Link href="/findings">Findings</Link>
+                  <Link href="/drills">Failure drills</Link>
+                  <Link href="/audit">Blink</Link>
+                </div>
+              </details>
             </nav>
           </div>
         </header>

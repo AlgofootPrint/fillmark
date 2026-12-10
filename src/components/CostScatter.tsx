@@ -46,6 +46,7 @@ export function CostScatter({ rows, onSelect, focus }: { rows: SwapAssessment[];
   return (
     <div ref={ref} style={{ marginTop: 12 }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={`Scatter of all ${pts.length} priced swaps: trade size against cost in basis points`}>
+        <text x={M.l} y={10} style={{ fontSize: 10.5 }}>bps vs mark</text>
         <g className="grid">
           {yTicks.map((v) => (
             <g key={v}>

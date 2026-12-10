@@ -29,7 +29,13 @@ export function Meter({
         <span
           key={i}
           className={`cell ${i < lit ? "on" : ""}`}
-          style={i === lit && !over && partial > 0.15 && lit < cells ? { opacity: 0.25 + partial * 0.5 } : undefined}
+          style={
+            i === lit && !over && partial > 0.15 && lit < cells
+              ? { opacity: 0.25 + partial * 0.5 }
+              : i < lit
+                ? { animationDelay: `${i * 28}ms` }
+                : undefined
+          }
           data-part={i === lit && !over && partial > 0.15 ? "" : undefined}
         />
       ))}
@@ -45,7 +51,7 @@ export function StackMeter({ fee, pool, max, cells = 24, label }: { fee: number;
   return (
     <span className="meter meter-md stack" role="img" aria-label={label} title={label}>
       {Array.from({ length: cells }, (_, i) => (
-        <span key={i} className={`cell ${i < f ? "on fee" : i < f + p ? "on pool" : ""}`} />
+        <span key={i} className={`cell ${i < f ? "on fee" : i < f + p ? "on pool" : ""}`} style={i < f + p ? { animationDelay: `${i * 22}ms` } : undefined} />
       ))}
     </span>
   );

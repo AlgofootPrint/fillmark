@@ -146,7 +146,7 @@ function RecBadge({ r }: { r: SwapAssessment }) {
     case "matched":
       return <span className="badge badge-ok">matched · {r.reconciliation.hops} hop{r.reconciliation.hops > 1 ? "s" : ""}</span>;
     case "partial":
-      return <span className="badge badge-warn">partial</span>;
+      return <span className="badge badge-muted">partial</span>;
     case "not-indexed":
       return <span className="badge badge-muted">not indexed</span>;
     default:
@@ -174,7 +174,7 @@ function Proof({ r }: { r: SwapAssessment }) {
     <div className="proof">
       <div>
         <div className="eyebrow" style={{ margin: "12px 0 8px" }}>The arithmetic</div>
-        <div className="calc">
+        <div className="calc bracket">
           {r.priced ? (
             <>
               <div><span className="k">sold   </span>{amount(r.sold.amount)} {r.sold.symbol} × {price(r.sold.arrival?.priceUsd)} = <strong>{usd(r.sold.valueUsd, { precise: true })}</strong></div>

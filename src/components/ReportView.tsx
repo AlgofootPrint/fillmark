@@ -147,7 +147,6 @@ function ErrorView({ message, code, wallet }: { message: string; code?: string; 
       <div className="eyebrow">Execution report</div>
       <h1 className="display" style={{ fontSize: "clamp(36px,5vw,56px)", lineHeight: 1.02, margin: "12px 0 20px" }}>{title}</h1>
       <p className="notice err" role="alert">{message}</p>
-      {wallet && <p className="wallet-id muted" style={{ marginTop: 16 }}>{wallet}</p>}
       <div style={{ marginTop: 32 }}>
         <div className="eyebrow" style={{ marginBottom: 10 }}>Try another wallet</div>
         <WalletForm />
@@ -208,7 +207,22 @@ function ReportBody({ report }: { report: Report }) {
         </div>
       </header>
 
-      <section className="headline reveal dotgrid" aria-labelledby="headline-figure">
+      <nav className="report-index" aria-label="Report sections">
+        {[
+          ["summary", "Summary"],
+          ["breakdown", "Breakdown"],
+          ...(recipients.length ? [["fees", "Who took your fee"]] : []),
+          ["ledger", "Every swap"],
+          ["chart", "Size vs cost"],
+          ["tokens", "Tokens & size guard"],
+        ].map(([id, label]) => (
+          <a key={id} href={`#${id}`}>
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      <section className="headline reveal dotgrid" id="summary" aria-labelledby="headline-figure">
         <div>
           <div className="eyebrow">Implementation shortfall vs. Coingecko arrival price</div>
           <p id="headline-figure" className={`headline-figure ${positive ? "" : "neutral"}`} aria-label={usd(s.totalCostUsd)}>
@@ -239,11 +253,11 @@ function ReportBody({ report }: { report: Report }) {
           <Kpi label="Market drift" value={usd(s.driftUsd, { sign: true })} note="minute mark → block before yours" />
           <Kpi label="Verified by Coingecko" value={`${s.reconciled}/${s.swaps}`} note={s.notIndexed ? `${s.notIndexed} not in index` : "matched by tx hash"} tone="gain" />
           <Kpi label="Network + tips" value={usd(s.networkFeeUsd + s.tipUsd)} note={s.failedTxs ? `+ ${usd(s.failedFeeUsd)} on ${s.failedTxs} failed swaps` : "base + priority fees"} />
-          <Kpi label="Sandwich patterns" value={String(s.sandwichFlags)} note={`${s.swaps} swaps · same block, same pool`} tone={s.sandwichFlags ? "leak" : undefined} />
+          <Kpi label="Sandwich patterns" value={`${s.sandwichFlags} of ${s.swaps}`} note="swaps flagged · same block, same pool" tone={s.sandwichFlags ? "leak" : undefined} />
         </div>
       </section>
 
-      <section className="grid-2-wide" style={{ marginBottom: 16 }}>
+      <section className="grid-2-wide" id="breakdown" style={{ marginBottom: 16, scrollMarginTop: 120 }}>
         <div className="panel">
           <div className="eyebrow">Where the gap goes</div>
           <h3>{partsTotal > 0 ? "What execution cost you" : "Cost breakdown"}</h3>
@@ -299,7 +313,7 @@ function ReportBody({ report }: { report: Report }) {
       </section>
 
       {recipients.length > 0 && (
-        <section className="panel" style={{ marginBottom: 16 }}>
+        <section className="panel" id="fees" style={{ marginBottom: 16, scrollMarginTop: 120 }}>
           <div className="eyebrow">Who took your fee</div>
           <h3>{usd(recTotal)} went to {recipients.length} wallet{recipients.length === 1 ? "" : "s"} inside your swaps</h3>
           <p className="panel-sub">
@@ -335,7 +349,16 @@ function ReportBody({ report }: { report: Report }) {
         </section>
       )}
 
-      <section className="panel" style={{ marginBottom: 16 }}>
+      <section className="panel" id="ledger" style={{ padding: 0, marginBottom: 16, scrollMarginTop: 120 }}>
+        <div style={{ padding: "24px 24px 8px" }}>
+          <div className="eyebrow">Ledger</div>
+          <h3>Every swap, with its receipt</h3>
+          <p className="panel-sub">Open any row to see the exact Coingecko candles, the arithmetic and the matched trade records.</p>
+        </div>
+        <Ledger rows={report.rows} focus={focus} setFocus={setFocus} symbolOf={sym} />
+      </section>
+
+      <section className="panel" id="chart" style={{ marginBottom: 16, scrollMarginTop: 120 }}>
         <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, alignItems: "baseline" }}>
           <div>
             <div className="eyebrow">Every swap, mark to fill</div>
@@ -346,19 +369,11 @@ function ReportBody({ report }: { report: Report }) {
         <CostScatter rows={report.rows} onSelect={setFocus} focus={focus} />
       </section>
 
-      <section className="grid-2" style={{ marginBottom: 16 }}>
+      <section className="grid-2" id="tokens" style={{ marginBottom: 16, scrollMarginTop: 120 }}>
         <TokenTable report={report} />
         <SizeGuardPanel report={report} />
       </section>
 
-      <section className="panel" style={{ padding: 0 }}>
-        <div style={{ padding: "24px 24px 8px" }}>
-          <div className="eyebrow">Ledger</div>
-          <h3>Every swap, with its receipt</h3>
-          <p className="panel-sub">Open any row to see the exact Coingecko candles, the arithmetic and the matched trade records.</p>
-        </div>
-        <Ledger rows={report.rows} focus={focus} setFocus={setFocus} symbolOf={sym} />
-      </section>
 
       <section style={{ marginTop: 32 }} className="grid-2">
         <div>

@@ -28,7 +28,7 @@ const out = await page.evaluate(() => {
       if (!scrolled && getComputedStyle(el).position !== "absolute") res.push(`GUTTER ${el.tagName}.${String(el.className).slice(0, 40)} right=${Math.round(r.right)}`);
     }
   }
-  for (const a of Array.from(document.querySelectorAll(".head-nav a")) as HTMLElement[]) {
+  for (const a of Array.from(document.querySelectorAll(".head-nav > a")) as HTMLElement[]) {
     const r = a.getBoundingClientRect();
     if (r.height > 0 && r.height > parseFloat(getComputedStyle(a).lineHeight || "22") * 1.5) res.push(`NAV-WRAP "${a.textContent}" h=${Math.round(r.height)}`);
   }

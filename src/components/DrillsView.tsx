@@ -53,7 +53,7 @@ export function DrillsView({ drills }: { drills: Item[] }) {
                   </p>
                 </div>
                 <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                  {st.status === "done" && <span className={`badge ${st.out.pass ? "badge-ok" : "badge-leak"}`}>{st.out.pass ? "pass" : "fail"}</span>}
+                  {st.status === "done" && <span className={`badge ${st.out.pass ? "badge-ok pass-glow" : "badge-leak"}`}>{st.out.pass ? "pass" : "fail"}</span>}
                   <button className="btn btn-ghost btn-small" type="button" onClick={() => run(d.id)} disabled={st.status === "running"}>
                     {st.status === "running" ? "Running…" : st.status === "done" ? "Run again" : "Run drill"}
                   </button>

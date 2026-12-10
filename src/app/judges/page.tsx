@@ -11,6 +11,11 @@ export default function Judges() {
   const d = demoExpected();
   const steps: { do: React.ReactNode; see: React.ReactNode; proves: string }[] = [
     {
+      do: <Link href="/apps">Open the app cost index</Link>,
+      see: "Every major Solana trading app measured on recent real swaps with the same method: exact third-party fees (read from the transactions), in-pool execution vs the block before, sample sizes and a no-app baseline.",
+      proves: "Usefulness · Coingecko data at work",
+    },
+    {
       do: <Link href="/report?demo=1">Open the demo report</Link>,
       see: d ? (
         <>
@@ -79,7 +84,7 @@ export default function Judges() {
       name: "Usefulness",
       quote: "A real problem for a specific user. Would someone use it next week?",
       evidence: [
-        "Active Solana traders cannot see what bots, front-ends and thin pools take from them; wallets show balances, not execution quality.",
+        "Active Solana traders cannot see what bots, front-ends and thin pools take from them; wallets show balances, not execution quality. Advertised app fees contradict each other across review sites; /apps measures them from real swaps.",
         s
           ? `In the study, ${s.offPoolFeeRate.over0_5pct} of ${s.offPoolFeeRate.n} reconciled swaps paid over 0.5% before reaching a pool (75th percentile ${s.offPoolFeeRate.p75Pct}%), on top of in-pool impact. Across ${s.swaps} swaps, execution cost ${s.executionCost.weightedBps} bps of volume.`
           : "Off-pool fees are visible per swap.",

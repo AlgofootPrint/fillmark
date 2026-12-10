@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { WalletForm } from "@/components/WalletForm";
-import { study } from "@/lib/evidence";
+import { appIndex, study } from "@/lib/evidence";
 import { DRILLS } from "@/lib/drills";
 import { SectionRule } from "@/components/Ruler";
 
@@ -43,8 +43,20 @@ const ENDPOINTS = [
 
 function ProofStrip() {
   const s = study()?.summary;
+  const idx = appIndex();
   if (!s) return null;
+  const labelled = idx?.apps.filter((a) => a.priced >= 3 && a.id !== "none") ?? [];
   const items = [
+    ...(idx && labelled.length
+      ? [
+          {
+            big: `${labelled.length} apps`,
+            small: `measured from ${idx.apps.reduce((t, a) => t + a.priced, 0)} real swaps: app fee, in-pool cost and network, side by side.`,
+            href: "/apps",
+            cta: "What apps really cost",
+          },
+        ]
+      : []),
     {
       big: `${s.coverage.fillmark.pct}%`,
       small: `of ${s.swaps} real swaps priced at arrival. Coingecko's default pool managed ${s.coverage.baseline.pct}%.`,

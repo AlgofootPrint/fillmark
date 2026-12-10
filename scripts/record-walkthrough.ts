@@ -26,7 +26,17 @@ async function scrollTo(sel: string) {
   await page.locator(sel).first().evaluate((e) => e.scrollIntoView({ behavior: "smooth", block: "center" }));
   await wait(900);
 }
-// 1. Outcome first
+// 0. The index first: what apps really cost
+await page.goto(`${BASE}/apps`);
+await page.waitForSelector(".apps-table", { timeout: 90000 });
+await caption(page, "Every Solana trading app advertises a fee. We measured what they actually take, from real swaps.");
+await wait(6000);
+await caption(page, "Exact third-party fees, read straight from each transaction: direct routing 0 bps, labelled apps 100–148 bps.");
+await wait(7000);
+await scrollTo(".split-bar");
+await caption(page, "Most fees are split between the app, referrers and landing services. Here's where each fee goes.");
+await wait(6000);
+// 1. One wallet
 await page.goto(`${BASE}/report?demo=1`);
 await page.waitForSelector(".headline-figure", { timeout: 90000 });
 await caption(page, "A real Solana wallet. One day of trading. $743.72 lost to execution — and its wallet app shows none of it.");
@@ -77,7 +87,7 @@ await scrollTo("#missing-hop");
 await wait(9000);
 // 8. Judges
 await page.goto(`${BASE}/judges`);
-await caption(page, "Every criterion maps to live proof. npm test runs 35 checks with no keys.");
+await caption(page, "Every criterion maps to live proof. npm test runs 47 checks with no keys.");
 await wait(4000);
 await page.mouse.wheel(0, 900);
 await wait(6000);

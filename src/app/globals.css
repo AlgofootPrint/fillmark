@@ -1055,7 +1055,7 @@ h3 {
 /* landing proof strip */
 .proof-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule);
 }
@@ -1573,4 +1573,86 @@ pre.calc {
   font-size: 15.5px;
   color: var(--ink-2);
   max-width: 38em;
+}
+
+/* ---------- app cost index ---------- */
+.apps-table .app-row.is-baseline td {
+  background: color-mix(in oklab, var(--gain) 7%, transparent);
+}
+.apps-table .app-row {
+  cursor: default;
+}
+.app-bar {
+  position: relative;
+  width: 220px;
+  height: 18px;
+}
+.app-bar .ab-axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--rule-strong);
+}
+.app-bar .ab-mark {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  bottom: 1px;
+  width: 2px;
+  background: var(--ink);
+}
+.app-bar .ab-fee,
+.app-bar .ab-pool {
+  position: absolute;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  transform-origin: left;
+  animation: grow var(--t-med) var(--ease-out) both;
+}
+.app-bar .ab-fee {
+  left: 2px;
+  background: var(--leak);
+  border-radius: 2px 0 0 2px;
+}
+.app-bar .ab-pool {
+  background: color-mix(in oklab, var(--leak) 45%, var(--paper));
+  border-radius: 0 2px 2px 0;
+}
+.app-bar .ab-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--leak);
+  border: 2px solid var(--card);
+}
+.legend-sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.split-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 6px 0 4px;
+  background: var(--paper-2);
+}
+.split-bar span {
+  background: var(--leak);
+  border-right: 2px solid var(--card);
+}
+@media (max-width: 640px) {
+  .app-bar {
+    width: 120px;
+  }
 }

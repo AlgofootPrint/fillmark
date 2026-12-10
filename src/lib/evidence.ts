@@ -37,3 +37,29 @@ export const demoExpected = () =>
     "fixtures/demo-expected.json",
   );
 export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/<your-account>/fillmark";
+
+export interface AppIndexApp {
+  id: string;
+  name: string;
+  source: string | null;
+  note: string | null;
+  sampled: number;
+  priced: number;
+  split: number;
+  medianSizeUsd: number | null;
+  appFeeBps: { median: number | null; p25: number | null; p75: number | null };
+  inPoolBps: { median: number | null; p25: number | null; p75: number | null };
+  networkBps: number | null;
+  allInBps: { median: number | null; p25: number | null; p75: number | null };
+  allInBps100to1k: { n: number; median: number | null };
+  feeSplit: { to: string; avgShare: number }[];
+}
+export interface AppIndex {
+  startedAt: string;
+  finishedAt: string;
+  perApp: number;
+  minSol?: number;
+  apps: AppIndexApp[];
+  rows: unknown[];
+}
+export const appIndex = () => read<AppIndex>("study/app-index.json");

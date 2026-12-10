@@ -1,6 +1,11 @@
 # Fillmark
 
-**You saw one price. You got another.** Fillmark is an execution-quality report for any Solana wallet. It measures what every swap actually cost against the Coingecko market price the minute before it executed. It then reconciles each fill with Coingecko's own trade index, which reveals how much of that cost went to bots and front-ends before your trade ever reached a pool.
+**You saw one price. You got another.** Fillmark measures what Solana trading apps really cost. That means fees as they actually leave your wallet, not the advertised rate, plus price impact and network cost, from real swaps and Coingecko data. Two surfaces:
+
+- **App cost index (`/apps`):** every major trading app measured with the same method on recent real swaps, ranked by exact third-party fees, with each app's hidden fee split.
+- **Wallet report (`/report`):** any wallet's swaps, labelled by the app that executed them, with a per-swap receipt.
+
+Fillmark began as an execution-quality report for any Solana wallet. It measures what every swap actually cost against the Coingecko market price the minute before it executed. It then reconciles each fill with Coingecko's own trade index, which reveals how much of that cost went to bots and front-ends before your trade ever reached a pool.
 
 Built for the Coingecko API × Superteam **Long Tail** hackathon, *Trading & Financial Markets* track.
 
@@ -11,7 +16,7 @@ Built for the Coingecko API × Superteam **Long Tail** hackathon, *Trading & Fin
 ```bash
 git clone <this repo> && cd fillmark
 npm install
-npm test        # 38 tests: parser on real mainnet txs, cost math, 7 failure drills, deterministic replay
+npm test        # 47 tests: parser on real mainnet txs, cost math, 7 failure drills, deterministic replay
 npm run dev     # open http://localhost:3000/report?demo=1 and http://localhost:3000/judges
 ```
 
@@ -21,12 +26,17 @@ To audit any wallet live, copy `.env.example` to `.env.local` and set `COINGECKO
 
 | Page | What it shows |
 |---|---|
+| `/apps` | App cost index: app fee, in-pool execution and network cost per trading app, with sample sizes, spread and a no-app baseline |
 | `/report?wallet=<address>` | The audit: total cost, off-pool vs in-pool split, size vs cost scatter, size guard and a ledger in which every swap opens its proof |
 | `/judges` | Each judging criterion mapped to an action, the expected result and live evidence |
 | `/drills` | Seven failure drills you can run in the browser, each showing the healthy run beside the broken one |
 | `/findings` | Multi-wallet study comparing Fillmark with the obvious baseline, with denominators and caveats |
 | `/api/verify?sig=…&wallet=…` | Live recompute of one swap, with every input in the JSON |
 | `/api/health` | Data mode plus Coingecko and Solana RPC reachability |
+
+## How apps are identified
+
+The app fee is not inferred. It is the SOL the trader's wallet sends to third-party accounts inside the swap transaction. For example, the demo wallet's 2-SOL buy sends 0.0096 + 0.0064 + 0.0040 SOL to three wallets, exactly 1%, split 48/32/20. Apps are named only when those recipients, or the app's router program, appear in [DefiLlama's public fee adapters](https://github.com/DefiLlama/dimension-adapters/tree/master/fees), which DefiLlama itself uses to count each app's fees (Axiom, Photon, BullX, Maestro, Banana Gun, Bloom and Telemetry; addresses only, see `src/lib/apps.ts`). Every other app is shown by its top fee wallet, never guessed.
 
 ## What it measures
 
@@ -35,6 +45,13 @@ For every swap the wallet made:
 ```
 cost = (amount sold × mark_sold) − (amount bought × mark_bought) + network fee + Jito tips
 mark = Coingecko close of the last full minute *before* the swap (never the candle the swap itself moved)
+```
+
+Each swap is then split at the **block-before mark**, the last Coingecko-indexed trade of the token in a strictly earlier block (usually 0–3 s before):
+
+```
+market drift = cost vs minute mark − cost vs block-before mark   (the market moving before your trade landed)
+execution    = app fee (measured from transfers) + in-pool cost (impact, LP fees, MEV)
 ```
 
 This is the standard *implementation shortfall* measure from trading desks, applied to a retail Solana wallet. It captures slippage, price impact, LP fees, MEV and any fee taken along the way, whatever the route.
@@ -68,6 +85,23 @@ Every screen showing this data carries **Data by Coingecko API**. The key is use
 Coingecko's token OHLCV picks a token's "most liquid pool" by *reported reserve*. For SOL on 10 Dec 2026, it picked a MONERO/SOL pool reporting about $1.9B of reserve, with candles up to two hours apart. On the recorded demo wallet, that default could price only **8 of 32** swaps, and the reported cost would have shrunk from **$743.72 to $54.01**. Fillmark ranks pools by 24h volume and prices 32 of 32. The `default-pool` drill reproduces this offline, and `/findings` measures it across wallets.
 
 Coingecko's trade index can also miss a hop of a multi-hop route (for example token → X → cbBTC → SOL, where the final hop is absent). A naive reconciliation turns that into an impossible negative fee. Fillmark checks that the route closes (every intermediate token nets to zero) and that the fee share is plausible. Otherwise it marks the swap *partial*.
+
+### App cost index: 257 real swaps, measured 2026-12-10
+
+`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps as the no-app baseline. It measures every swap with the same method. Apps are ranked by third-party fees, which are exact onchain transfers. In-pool cost depends on which tokens each app's users trade, so treat it as context, not a verdict.
+
+| App | Swaps | Third-party fees (median, p25–p75) | In-pool, indicative (median) | Label source |
+|---|---:|---|---:|---|
+| No app fee (direct) | 52 | 0 bps (0–0) | 168 bps | — |
+| Unlabelled Â· KfHbâ€¦zMFQ | 21 | 45 bps (40–45) | 272 bps | unlabelled, by fee wallet |
+| Axiom | 14 | 100 bps (100–100) | 674 bps | DefiLlama fee adapter |
+| Telemetry | 34 | 100 bps (96–100) | 581 bps | DefiLlama fee adapter |
+| Banana Gun | 17 | 104 bps (100–222) | 208 bps | DefiLlama fee adapter |
+| Bloom | 29 | 108 bps (97–177) | 423 bps | DefiLlama fee adapter |
+| Photon | 40 | 122 bps (101–149) | 243 bps | DefiLlama fee adapter |
+| Maestro | 37 | 148 bps (124–169) | 311 bps | DefiLlama fee adapter |
+
+Apps with fewer than 10 qualifying swaps are not ranked: BullX (5), Unlabelled Â· HR6xâ€¦vCoa (8). Axiom was identified by its router program. Its fee recipients are not in DefiLlama's list, so its fee wallets may have changed. Per-swap rows are in `study/app-index.json`.
 
 ### Findings: 547 real swaps, 17 wallets (10 Dec 2026)
 

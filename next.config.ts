@@ -6,6 +6,7 @@ const config: NextConfig = {
     "/api/audit": ["./fixtures/**/*"],
     "/api/drills": ["./fixtures/**/*"],
     "/findings": ["./study/results.json"],
+    "/apps": ["./study/app-index.json"],
     "/judges": ["./study/results.json", "./fixtures/demo-expected.json"],
   },
   poweredByHeader: false,

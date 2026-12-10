@@ -13,7 +13,8 @@
     "verify": "vitest run",
     "study": "tsx scripts/study.ts",
     "find-wallets": "tsx scripts/find-wallets.ts",
-    "record-demo": "tsx scripts/record-demo.ts"
+    "record-demo": "tsx scripts/record-demo.ts",
+    "app-index": "tsx scripts/app-index.ts"
   },
   "dependencies": {
     "next": "^15.5.29",

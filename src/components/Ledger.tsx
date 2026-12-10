@@ -49,7 +49,19 @@ export function Ledger({
       return;
     }
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          // Also reveal every row above it, so a fast scroll never leaves an empty gap bar behind.
+          const idx = rowsEls.indexOf(e.target as HTMLElement);
+          for (const r of rowsEls.slice(0, idx + 1)) {
+            if (!r.classList.contains("in")) {
+              r.classList.add("in");
+              io.unobserve(r);
+            }
+          }
+        }
+      },
       { rootMargin: "0px 0px -8% 0px" },
     );
     rowsEls.forEach((r) => io.observe(r));

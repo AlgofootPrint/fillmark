@@ -18,6 +18,16 @@ for (const reduced of [false, true]) {
   await page.waitForSelector(".headline-figure", { timeout: 90000 });
   await page.waitForTimeout(1500);
   const s = (await page.evaluate(() => (window as any).__s)) as [number, string][];
+  const rowsTotal = await page.locator(".ledger tr.row").count();
+  const rowsInBefore = await page.locator(".ledger tr.row.in").count();
+  const spanBefore = await page.locator(".ledger tr.row").last().locator(".gap .span").evaluate((e) => getComputedStyle(e).transform);
+  for (let y = 0; y < 12; y++) {
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(120);
+  }
+  await page.waitForTimeout(600);
+  const rowsInAfter = await page.locator(".ledger tr.row.in").count();
+  const spanAfter = await page.locator(".ledger tr.row").last().locator(".gap .span").evaluate((e) => getComputedStyle(e).transform);
   const vals = s.map((x) => x[1]);
   await page.goto("http://localhost:3000/");
   const anims = await page.evaluate(() =>
@@ -28,6 +38,7 @@ for (const reduced of [false, true]) {
     }),
   );
   out[reduced ? "reducedMotion" : "default"] = {
+    ledgerDrawIn: { rowsTotal, rowsInBeforeScroll: rowsInBefore, rowsInAfterScroll: rowsInAfter, lastRowGapTransformBefore: spanBefore, lastRowGapTransformAfter: spanAfter },
     countUpFrames: s.length,
     first: vals.slice(0, 3),
     last: vals.at(-1),

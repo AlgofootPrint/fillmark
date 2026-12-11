@@ -99,6 +99,7 @@ export default function Judges() {
         "The wallet trade index independently reconciles every fill by tx hash, which is what splits off-pool fees from in-pool cost.",
         "Token trades (range) are used to scan same-block, same-pool activity for sandwich patterns. Tokens multi drives symbols, liquidity and the size guard.",
         "We audit the data too: pools are ranked by 24h volume because the default most-liquid-pool pick can be an inflated pool. See the default-pool drill and the findings.",
+        "The wallet trade index also confirms value that never reached a pool beyond the wallet's own fee transfers — fees taken inside routers or from the output. On /apps this shows BullX at 1 bps visible but 100 bps confirmed off-pool.",
       ],
     },
     {
@@ -117,6 +118,7 @@ export default function Judges() {
         "Decodes raw mainnet transactions (v0 and v1, lookup tables) through RPC and nets every token account the wallet owns, independent of route or DEX.",
         "Separates network fees, Jito tips and refundable rent, and merges wrapped SOL. Read-only wallet connect via injected Solana wallets.",
         "A Solana Action (Blink) at /audit: shared on X, one tap passes the viewer's wallet and opens their report, with no transaction to sign (spec headers, actions.json, tested).",
+        "Seal: the audited wallet signs a Memo transaction recording its execution score and a digest; /seal/<tx> reads it back from mainnet and checks the signer and digest. Simulated on mainnet (scripts/simulate-seal.ts): Memo program success, “Signed by” the wallet. Also a transaction-type Blink at /seal.",
       ],
     },
     {

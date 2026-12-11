@@ -31,7 +31,8 @@ export default function AppsPage() {
   const rankKey = (a: (typeof apps)[number]) => confirmed(a) ?? 1e6 + (a.appFeeBps.median ?? 1e5); // unconfirmed rows sort after confirmed ones
   const ranked = [...apps].sort((a, b) => rankKey(a) - rankKey(b));
   const ownWallets = (id: string) => new Set(APPS.find((x) => x.id === id)?.feeWallets ?? []);
-  const labelledFees = apps.filter((a) => a.source).map((a) => a.appFeeBps.median ?? 0);
+  const labelledFees = apps.filter((a) => a.source && (a.appFeeBps.median ?? 0) >= 10).map((a) => a.appFeeBps.median ?? 0);
+  const inProgram = apps.filter((a) => a.source && (a.appFeeBps.median ?? 0) < 10).map((a) => a.name);
   const labelledOff = apps.filter((a) => a.source).map(confirmed).filter((x): x is number => x !== null);
   const scaleMax = Math.max(200, ...ranked.map((a) => Math.max(a.appFeeBps.median ?? 0, confirmed(a) ?? 0))) * 1.1;
   const total = idx.apps.reduce((s, a) => s + a.priced, 0);
@@ -49,7 +50,8 @@ export default function AppsPage() {
         <p>
           Measured, not advertised. {total} recent real swaps, each measured the same way. <strong>Fees you can see</strong> are the lamports the
           trader&apos;s wallet sent to someone other than the market inside the swap
-          {labelledFees.length > 0 && `: ${Math.round(Math.min(...labelledFees))}–${Math.round(Math.max(...labelledFees))} bps at the median for labelled apps`}.{" "}
+          {labelledFees.length > 0 && `: ${Math.round(Math.min(...labelledFees))}–${Math.round(Math.max(...labelledFees))} bps at the median for labelled apps`}
+          {inProgram.length > 0 && ` (${inProgram.join(", ")} : its fee does not appear as a wallet transfer)`}.{" "}
           <strong>Never reached a pool</strong> is what Coingecko&apos;s own trade index confirms left the wallet but never hit the market
           {labelledOff.length > 0 && `: ${Math.round(Math.min(...labelledOff))}–${Math.round(Math.max(...labelledOff))} bps`}. It also catches fees taken
           inside a router or from the output, and token transfer taxes.

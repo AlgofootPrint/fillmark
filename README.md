@@ -90,7 +90,7 @@ Coingecko's trade index can also miss a hop of a multi-hop route (for example to
 
 `npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps for the baseline. Every swap is measured with the report's method and also reconciled against Coingecko's wallet trade index.
 
-- **Fees you can see**: SOL or token transfers the wallet made to third parties inside the swap, at the top level or from the transaction's own entry program. Route legs inside aggregators and AMMs are excluded. Labelled apps: **1–154 bps** at the median.
+- **Fees you can see**: SOL or token transfers the wallet made to third parties inside the swap, at the top level or from the transaction's own entry program. Route legs inside aggregators and AMMs are excluded. Labelled apps: **94–154 bps** at the median (BullX's fee does not appear as a wallet transfer; see the next line).
 - **Never reached a pool**: what Coingecko's index confirms left the wallet but never hit the market. Labelled apps: **100–231 bps** at the median. This also catches fees taken inside a router or from the output (BullX shows 1 bps visible but 100 bps here), and token transfer taxes. Fillmark does not claim which of these it is.
 - The baseline keeps only swaps with no third-party transfer **and** Coingecko-confirmed off-pool value under 10 bps. Swaps with neither a transfer nor confirmation are excluded, and the count is stated.
 
@@ -129,6 +129,7 @@ The sample is small and not random: recent Jupiter, PumpSwap and Meteora traders
 - **Route-agnostic swap detection.** Fillmark nets the balance changes of every token account the wallet owns, plus its SOL balance, and merges wrapped SOL. A swap is exactly one asset out and one asset in, so Jupiter, Raydium, Orca, Meteora, Pump.fun and trading bots all work without per-DEX decoders.
 - **Fees are separated from cost.** The network fee (base plus priority) and Jito tips to the eight tip accounts are reported separately. Refundable account rent is detected and **never** counted as cost.
 - **Wallet connect.** Phantom, Solflare and Backpack can share their address read-only. Fillmark never asks for a signature and never moves funds.
+- **Seal: an onchain attestation the wallet signs.** On a live report, "Seal this score on Solana" asks the audited wallet to sign a Memo transaction recording the headline (cost, fees, execution, bps, window) and a SHA-256 digest of those fields. Only that wallet can sign it, and it moves no funds. `/seal/<signature>` reads it back from mainnet and checks that the signer is the audited wallet and that the digest matches the numbers. `npx tsx scripts/simulate-seal.ts` builds the seal for the demo report and simulates it on mainnet without a signature: the Memo program logs `Signed by 2S7e…` and the memo, and returns success. Also available as a Blink at `/seal` (`/api/actions/seal`, type `transaction`).
 - **Solana Action (Blink).** Share `https://<host>/audit` on X and it unfurls as an **Audit my fills** Blink. One tap passes the viewer's connected wallet address and opens their report through the Actions `external-link` response, with no transaction to sign. The Action is served from `/api/actions/audit` and mapped by `/actions.json`, with Actions CORS and `X-Action-Version` / `X-Blockchain-Ids` headers.
 
 ## Failure behaviour

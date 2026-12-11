@@ -30,6 +30,7 @@ type SwapAssessment = import("../src/lib/tca/compute").SwapAssessment;
 const PER_APP = Number(process.env.PER_APP ?? 40);
 /** Only real-size trades: micro trades are dominated by fixed minimum and priority fees and say little about cost. */
 const MIN_SOL = Number(process.env.MIN_SOL ?? 0.5);
+const MAX_PER_TRADER = Number(process.env.MAX_PER_TRADER ?? 3);
 const WSOL = "So11111111111111111111111111111111111111112";
 const bigEnough = (s: ParsedSwap) => (s.sold.mint === WSOL ? s.sold.amount : s.bought.mint === WSOL ? s.bought.amount : 0) >= MIN_SOL;
 const JUP = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4";
@@ -40,6 +41,8 @@ const log = (...a: unknown[]) => console.log(new Date().toISOString().slice(11, 
 async function sample(sources: string[], want: (s: ParsedSwap) => boolean, limit: number, scanPerSource = 150) {
   const out: ParsedSwap[] = [];
   const seen = new Set<string>();
+  // At most MAX_PER_TRADER swaps from any one wallet, so a single heavy trader (or bot) can't set an app's median.
+  const perTrader = new Map<string, number>();
   for (const src of sources) {
     if (out.length >= limit) break;
     let sigs: { signature: string; err: unknown }[] = [];
@@ -62,8 +65,10 @@ async function sample(sources: string[], want: (s: ParsedSwap) => boolean, limit
         }
       });
       for (const p of parsed) {
-        if (p && !seen.has(p.signature) && want(p) && out.length < limit) {
+        const trader = p?.accountKeys[0] ?? "";
+        if (p && !seen.has(p.signature) && want(p) && out.length < limit && (perTrader.get(trader) ?? 0) < MAX_PER_TRADER) {
           seen.add(p.signature);
+          perTrader.set(trader, (perTrader.get(trader) ?? 0) + 1);
           out.push(p);
         }
       }
@@ -224,6 +229,6 @@ const venues = [...venueMap.entries()]
   .sort((a, b) => b.n - a.n);
 writeFileSync(
   "study/app-index.json",
-  JSON.stringify({ startedAt, finishedAt: new Date().toISOString(), perApp: PER_APP, minSol: MIN_SOL, method: "see scripts/app-index.ts", apps, venues, rows }, null, 1),
+  JSON.stringify({ startedAt, finishedAt: new Date().toISOString(), perApp: PER_APP, minSol: MIN_SOL, maxPerTrader: MAX_PER_TRADER, method: "see scripts/app-index.ts", apps, venues, rows }, null, 1),
 );
 console.table(apps.map((a) => ({ app: a.name, n: a.priced, split: a.split, size: a.medianSizeUsd, fee: a.appFeeBps.median, inPool: a.inPoolBps.median, allIn: a.allInBps.median })));

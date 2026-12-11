@@ -86,32 +86,34 @@ Coingecko's token OHLCV picks a token's "most liquid pool" by *reported reserve*
 
 Coingecko's trade index can also miss a hop of a multi-hop route (for example token → X → cbBTC → SOL, where the final hop is absent). A naive reconciliation turns that into an impossible negative fee. Fillmark checks that the route closes (every intermediate token nets to zero) and that the fee share is plausible. Otherwise it marks the swap *partial*.
 
-### App cost index: 287 real swaps, measured 2026-12-11
+### App cost index: 288 real swaps, measured 2026-12-11
 
-`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps for the baseline. Every swap is measured with the report's method and reconciled against Coingecko's wallet trade index.
+`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps for the baseline, with at most 3 swaps per trader so one heavy wallet or bot can't set an app's median. Every swap is measured with the report's method and reconciled against Coingecko's wallet trade index. If a labelled router program executed the trade, the trade belongs to that app even when a fee wallet listed for another app is paid.
 
-- **Apps are ranked only on the fee they take**: SOL or token transfers from the wallet to the app's side inside the swap, at the top level or from the transaction's own entry program. Route legs inside aggregators and AMMs are excluded. Labelled apps: **100–169 bps** at the median.
-- **The rest that never reached a pool is mostly the venue's fee, so it is reported per venue.** Coingecko's index shows what each swap actually put into the pool. Beyond the app fee, the remainder tracks the venue, not the app: about 100–120 bps on PumpSwap and Pump.fun, consistent with the protocol and creator fees they take inside their own programs, and none on Raydium LaunchLab. An earlier version of this index charged that to the apps; an independent review caught it, and this is the corrected method.
-- **The baseline is chosen by route, not by result**: Jupiter swaps with no third-party transfer and no app program (39 swaps; 5 bps never reached a pool).
+- **Apps are ranked only on the fee they take**: SOL or token transfers from the wallet to third parties inside the swap, at the top level or from the transaction's own entry program. Route legs inside aggregators and AMMs are excluded. Labelled apps: **11–143 bps** at the median (BullX: almost nothing visible as a transfer). Medians move between snapshots as the mix of traders changes; the p25–p75 range is shown for that reason.
+- **The rest that never reached a pool is mostly the venue's fee, so it is reported per venue.** Coingecko's index shows what each swap actually put into the pool. Beyond the app fee, the remainder tracks the venue, not the app: about 94 bps on PumpSwap and 122 bps on Pump.fun, consistent with the protocol and creator fees they take inside their own programs, and none on Meteora. An earlier version of this index charged that to the apps; an independent review caught it, and this is the corrected method.
+- **The baseline is chosen by route, not by result**: Jupiter swaps with no third-party transfer and no app program (24 swaps; 0 bps never reached a pool).
 
-| App | Swaps | App fee (median, p25–p75) | Where it traded | In-pool, indicative | Label |
+| App | Swaps (traders) | App fee (median, p25–p75) | Where it traded | In-pool, indicative | Label |
 |---|---:|---|---|---:|---|
-| Direct route (no app) | 39 | 0 bps (0–0) | PumpSwap 36% · Raydium LaunchLab 18% | 238 bps | baseline: chosen by route |
-| Unlabelled · KfHb…zMFQ | 40 | 42 bps (40–45) | Raydium CLMM 10% · Raydium CLMM + meteora 10% | 180 bps | unlabelled, by fee wallet |
-| Axiom | 27 | 100 bps (100–100) | PumpSwap 56% · Pump.fun 44% | 806 bps | DefiLlama fee adapter |
-| Banana Gun | 31 | 100 bps (100–114) | PumpSwap 35% · Pump.fun 16% | 336 bps | DefiLlama fee adapter |
-| Telemetry | 40 | 100 bps (100–101) | Pump.fun 50% · PumpSwap 12% | 242 bps | DefiLlama fee adapter |
-| Photon | 34 | 109 bps (102–168) | PumpSwap 35% · Pump.fun 21% | 270 bps | DefiLlama fee adapter |
-| Bloom | 34 | 122 bps (108–156) | PumpSwap 41% · Pump.fun 15% | 595 bps | DefiLlama fee adapter |
-| Maestro | 34 | 169 bps (124–251) | PumpSwap 21% · Pump.fun 21% | 344 bps | DefiLlama fee adapter |
+| Direct route (no app) | 24 (20) | 0 bps (0–0) | PumpSwap 46% · Orca 12% | 100 bps | baseline: chosen by route |
+| BullX | 40 (31) | 1 bps (1–1) | PumpSwap 100% | 161 bps | DefiLlama fee adapter |
+| Bloom | 40 (33) | 11 bps (7–21) | PumpSwap 92% · Pump.fun 2% | 173 bps | DefiLlama fee adapter |
+| Unlabelled · KfHb…zMFQ | 23 (20) | 45 bps (40–45) | Pump.fun + Orca + Meteora DLMM 14% · Meteora DLMM + Orca + PumpSwap 14% | 200 bps | unlabelled, by fee wallet |
+| Axiom | 27 (26) | 100 bps (100–100) | PumpSwap 56% · Pump.fun 44% | 735 bps | DefiLlama fee adapter |
+| Telemetry | 38 (18) | 100 bps (99–100) | Pump.fun 26% · PumpSwap 16% | 550 bps | DefiLlama fee adapter |
+| Banana Gun | 22 (16) | 102 bps (100–115) | PumpSwap 45% · Meteora DLMM 9% | 305 bps | DefiLlama fee adapter |
+| Photon | 38 (20) | 120 bps (102–157) | Pump.fun 21% · Meteora DLMM 13% | 287 bps | DefiLlama fee adapter |
+| Maestro | 36 (26) | 143 bps (110–180) | Pump.fun 25% · PumpSwap 17% | 518 bps | DefiLlama fee adapter |
 
 | Venue (pool DEX) | Swaps confirmed | Never reached a pool (median) | Of which beyond the app fee |
 |---|---:|---:|---:|
-| PumpSwap | 83 | 198 bps | 98 bps |
-| Pump.fun | 56 | 222 bps | 122 bps |
-| Raydium LaunchLab | 16 | 51 bps | 0 bps |
+| PumpSwap | 121 | 95 bps | 94 bps |
+| Pump.fun | 40 | 222 bps | 122 bps |
+| Meteora DLMM | 9 | 100 bps | 0 bps |
+| Meteora DAMM v2 | 5 | 102 bps | 0 bps |
 
-Apps with fewer than 10 qualifying swaps are not ranked: BullX (8). Per-swap rows (with venue) are in `study/app-index.json`, and any row can be recomputed at `/api/verify`.
+Apps with fewer than 10 qualifying swaps are not ranked: none. Per-swap rows (with venue) are in `study/app-index.json`, and any row can be recomputed at `/api/verify`.
 
 ### Findings: 565 real swaps, 17 wallets (10 Dec 2026)
 

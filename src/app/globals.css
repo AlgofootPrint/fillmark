@@ -2074,3 +2074,12 @@ pre.calc {
   font-size: 13px;
   margin-top: 14px;
 }
+
+/* since your last check */
+.since { margin: 18px 0 0; }
+.since.panel { padding: 16px 20px; border-color: var(--mint-line, #bfe8cf); background: linear-gradient(180deg, #f3fcf6, #fff); }
+.since.panel p { margin: 6px 0 0; }
+.since-first { font-size: 13.5px; color: var(--ink-2); display: flex; gap: 8px; align-items: baseline; }
+.since-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green, #0b7a43); display: inline-block; flex: none; transform: translateY(-1px); }
+
+.judges-page li, .panel li { overflow-wrap: anywhere; }

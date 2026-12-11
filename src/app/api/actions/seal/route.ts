@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   if (!isWallet(account)) return Response.json({ message: "Connect a Solana wallet first." }, { status: 400, headers: ACTION_HEADERS });
   try {
     // Fast path for Blink clients: a cached report if the wallet was just audited, else a small recent window.
-    const report = await reportFor(account, 20);
+    const report = await reportFor(account, 15, true);
     const memo = memoText(payloadOf(report));
     const tx = buildSealTx(account, memo, await latestBlockhash());
     return Response.json(

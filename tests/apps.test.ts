@@ -85,3 +85,15 @@ describe("block-before mark robustness", () => {
     expect(m?.prints).toBe(3);
   });
 });
+
+describe("attribution precedence", () => {
+  it("a labelled router program wins over another app's (shared or stale) fee wallet", () => {
+    const a = attributeApp({
+      programs: ["FLASHX8DrLbgeR8FcfNV1F5krxYcYMUdBkrP1EPBtxB9"],
+      feeTransfers: [{ to: "9RYJ3qr5eU5xAooqVcbmdeusjcViL5Nkiq7Gske3tiKq", lamports: 1_000_000 } as never],
+    });
+    expect(a.id).toBe("axiom");
+    expect(a.matchedBy).toBe("program");
+    expect(a.ownCutLamports).toBe(0); // the BullX-listed wallet is not counted as Axiom's own cut
+  });
+});

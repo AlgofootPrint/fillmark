@@ -138,12 +138,13 @@ export function rememberReport(report: Report) {
   if (cache.size > 200) cache.delete(cache.keys().next().value!);
 }
 
-export async function reportFor(wallet: string, maxTx = 60): Promise<Report> {
+export async function reportFor(wallet: string, maxTx = 60, fast = false): Promise<Report> {
   const hit = cache.get(wallet);
   if (hit && Date.now() - hit.at < TTL_MS) return hit.report;
-  for await (const ev of runAudit({ wallet, maxTx })) {
+  // fast: skip the per-swap block-mark split (the slowest step); the sealed headline fields don't depend on it except exec.
+  for await (const ev of runAudit({ wallet, maxTx, ...(fast ? { maxDecompose: 0 } : {}) })) {
     if (ev.type === "result") {
-      rememberReport(ev.report);
+      if (!fast) rememberReport(ev.report);
       return ev.report;
     }
     if (ev.type === "error") throw new Error(ev.message);

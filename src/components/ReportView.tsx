@@ -10,6 +10,7 @@ import { Ledger } from "./Ledger";
 import { SizeGuardPanel, TokenTable } from "./Panels";
 import { HeadlineRuler } from "./Ruler";
 import { SealButton } from "./SealButton";
+import { SinceLast } from "./SinceLast";
 
 const STAGES = [
   { id: "signatures", label: "Reading transaction history from Solana" },
@@ -243,6 +244,7 @@ function ReportBody({ report }: { report: Report }) {
             </p>
           )}
           <HeadlineRuler atMarkUsd={s.volumeUsd} receivedUsd={s.volumeUsd - s.totalCostUsd} />
+          <SinceLast report={report} />
           <SealButton wallet={report.wallet} replay={report.mode === "replay"} />
           {s.unpriced > 0 && (
             <p className="muted" style={{ fontSize: 14, marginTop: 12 }}>

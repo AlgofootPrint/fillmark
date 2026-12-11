@@ -100,12 +100,14 @@ export function attributeApp(swap: Pick<ParsedSwap, "programs" | "feeTransfers" 
   const program = swap.programs.find((p) => !INFRA.has(p)) ?? null;
   const byWallet = APPS.find((a) => fees.some((f) => a.feeWallets.includes(f.to)) || tokenFees.some((f) => a.feeWallets.includes(f.to)));
   const byProgram = APPS.find((a) => a.programs.some((p) => swap.programs.includes(p)));
-  const label = byWallet ?? byProgram;
+  // A labelled router program is the app that executed the trade; a fee wallet can be shared or stale (e.g. a dead adapter's
+  // wallet paid inside another app's router), so the program wins when both match.
+  const label = byProgram ?? byWallet;
   const base = { recipients, program, tokenFees, feeLamports: total };
   if (label) {
     const own = new Set(label.feeWallets);
     const ownCutLamports = fees.filter((f) => own.has(f.to)).reduce((s, f) => s + f.lamports, 0);
-    return { ...base, id: label.id, name: label.name, labelled: true, source: label.source, matchedBy: byWallet ? "fee-wallet" : "program", ownCutLamports };
+    return { ...base, id: label.id, name: label.name, labelled: true, source: label.source, matchedBy: byProgram ? "program" : "fee-wallet", ownCutLamports };
   }
   if (!fees.length && !tokenFees.length) return { ...base, id: "none", name: "No app fee", labelled: false, source: null, matchedBy: null, ownCutLamports: 0 };
   const top = recipients[0]?.to ?? tokenFees[0].to;

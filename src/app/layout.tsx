@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Sora } from "next/font/google";
 import Link from "next/link";
 import { Brand } from "@/components/Logo";
 import { NavLinks } from "@/components/NavLinks";
+import { ThemeToggle, THEME_SCRIPT } from "@/components/ThemeToggle";
 import "./globals.css";
 
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap", weight: ["300", "400", "500"] });
@@ -28,14 +29,20 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sora.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${sora.variable} ${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <header className="site-head">
           <div className="wrap">
             <Link href="/" className="brand" aria-label="Fillmark home">
               <Brand />
             </Link>
-            <NavLinks />
+            <div className="head-right">
+              <NavLinks />
+              <ThemeToggle />
+            </div>
           </div>
         </header>
         <main>{children}</main>

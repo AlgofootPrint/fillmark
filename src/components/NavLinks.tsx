@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeToggle } from "./ThemeToggle";
 
 const MAIN = [
   { href: "/apps", label: "App costs", sm: true },
@@ -36,6 +37,7 @@ export function NavLinks() {
               {l.label}
             </Link>
           ))}
+          <ThemeToggle variant="menu" />
         </div>
       </details>
     </nav>

@@ -8,6 +8,14 @@ export function rpcUrl(): string {
   return process.env.SOLANA_RPC_URL?.trim() || DEFAULT_RPC;
 }
 
+/**
+ * The free default RPC keeps only ~2 days of history, so wallet history comes from Solana's archival public
+ * endpoint unless a custom (archival) SOLANA_RPC_URL is configured.
+ */
+function historyUrl(): string {
+  return process.env.SOLANA_RPC_URL?.trim() || ARCHIVE_RPC;
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export class RpcError extends Error {}
@@ -54,10 +62,12 @@ export async function recentSignatures(address: string, max: number, sinceUnix: 
   const out: SigInfo[] = [];
   let before: string | undefined;
   while (out.length < max) {
-    const page = await call<SigInfo[]>("getSignaturesForAddress", [
-      address,
-      { limit: Math.min(1000, max - out.length), ...(before ? { before } : {}) },
-    ]);
+    const page = await call<SigInfo[]>(
+      "getSignaturesForAddress",
+      [address, { limit: Math.min(1000, max - out.length), ...(before ? { before } : {}) }],
+      6,
+      historyUrl(),
+    );
     if (!page.length) break;
     for (const s of page) {
       if (s.blockTime && s.blockTime < sinceUnix) return out;
@@ -81,11 +91,12 @@ export async function blockOrder(slot: number): Promise<string[]> {
   }
 }
 
-export function getTransaction(signature: string): Promise<RpcTx | null> {
-  return call<RpcTx | null>("getTransaction", [
-    signature,
-    { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed" },
-  ]);
+export async function getTransaction(signature: string): Promise<RpcTx | null> {
+  const params = [signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed" }];
+  const tx = await call<RpcTx | null>("getTransaction", params);
+  // A pruning RPC answers null for older transactions; ask the archive before treating it as missing.
+  if (tx === null && rpcUrl() !== ARCHIVE_RPC) return call<RpcTx | null>("getTransaction", params, 6, ARCHIVE_RPC);
+  return tx;
 }
 
 /** Run `fn` over items with bounded concurrency, preserving order. */

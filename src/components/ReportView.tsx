@@ -31,18 +31,19 @@ export function ReportView() {
   const params = useSearchParams();
   const wallet = params.get("wallet") ?? "";
   const demo = params.get("demo") === "1";
+  const deep = params.get("deep") === "1";
   const [state, setState] = useState<State>({ phase: "idle" });
   const started = useRef("");
 
   useEffect(() => {
-    const key = demo ? "demo" : wallet;
+    const key = demo ? "demo" : `${wallet}:${deep ? 300 : 120}`;
     if (!key || started.current === key) return;
     started.current = key;
     const ctrl = new AbortController();
     setState({ phase: "running", stage: "signatures", seen: [] });
     (async () => {
       try {
-        const res = await fetch(demo ? "/api/audit?demo=1" : `/api/audit?wallet=${encodeURIComponent(wallet)}`, { signal: ctrl.signal });
+        const res = await fetch(demo ? "/api/audit?demo=1" : `/api/audit?wallet=${encodeURIComponent(wallet)}${deep ? "&max=300" : ""}`, { signal: ctrl.signal });
         if (!res.body) throw new Error("No response from the audit service.");
         const reader = res.body.getReader();
         const dec = new TextDecoder();
@@ -66,7 +67,7 @@ export function ReportView() {
       }
     })();
     return () => ctrl.abort();
-  }, [wallet, demo]);
+  }, [wallet, demo, deep]);
 
   if (!wallet && !demo) {
     return (
@@ -205,6 +206,11 @@ function ReportBody({ report }: { report: Report }) {
             <span className="badge badge-live">Live</span>
           )}
           <span className="badge badge-muted">{report.scanned} txs scanned</span>
+          {report.mode === "live" && report.scanned >= 120 && report.scanned < 300 && (
+            <a className="btn btn-ghost btn-small" href={`/report?wallet=${encodeURIComponent(report.wallet)}&deep=1`} title="Re-run over the latest 300 transactions (slower, more API calls). Coingecko's trade index still limits it to 30 days.">
+              Scan deeper · 300 txs
+            </a>
+          )}
           <a className="attribution" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by Coingecko API</a>
         </div>
       </header>
@@ -256,9 +262,9 @@ function ReportBody({ report }: { report: Report }) {
           <Kpi label="App fees" value={usd(s.byApp.reduce((x, b) => x + b.appFeeUsd, 0))} note={`${bps(s.byApp.reduce((x, b) => x + b.appFeeUsd, 0) / Math.max(1e-9, s.volumeUsd) * 1e4)} · measured from transfers`} tone="leak" />
           <Kpi label="In-pool execution" value={usd(s.inPoolUsd2)} note="vs the block before yours" />
           <Kpi label="Market drift" value={usd(s.driftUsd, { sign: true })} note="minute mark → block before yours" />
-          <Kpi label="Verified by Coingecko" value={`${s.reconciled}/${s.swaps}`} note={s.notIndexed ? `${s.notIndexed} not in index` : "matched by tx hash"} tone="gain" />
+          <Kpi label="Verified by Coingecko" value={`${s.reconciled}/${s.swaps}`} note={s.onchainSplit?.n ? `+ ${s.onchainSplit.n} split from onchain transfers` : s.notIndexed ? `${s.notIndexed} not in index` : "matched by tx hash"} tone="gain" />
           <Kpi label="Network + tips" value={usd(s.networkFeeUsd + s.tipUsd)} note={s.failedTxs ? `+ ${usd(s.failedFeeUsd)} on ${s.failedTxs} failed swaps` : "base + priority fees"} />
-          <Kpi label="Sandwich patterns" value={`${s.sandwichFlags} of ${s.swaps}`} note="swaps flagged · same block, same pool" tone={s.sandwichFlags ? "leak" : undefined} />
+          <Kpi label="Sandwich patterns" value={`${s.sandwichFlags} of ${s.swaps}`} note={s.sandwichFlags ? `${s.sandwichConfirmed ?? 0} confirmed by block order` : "same pool, checked against block order"} tone={s.sandwichFlags ? "leak" : undefined} />
         </div>
       </section>
 
@@ -387,9 +393,10 @@ function ReportBody({ report }: { report: Report }) {
           <details className="fold">
             <summary className="eyebrow">Notes and limits</summary>
           <ul style={{ paddingLeft: 18, color: "var(--ink-2)", fontSize: 14.5 }}>
-            <li>The arrival mark is the Coingecko close of the last full minute before each swap, taken from the token&apos;s highest-24h-volume pool (pool OHLCV), not Coingecko&apos;s default most-liquid pool, which can be inflated. Fast-moving tokens add noise in both directions, so look at totals and medians rather than single trades.</li>
+            <li>Totals use the Coingecko close of the last full minute before each swap, from the token&apos;s highest-24h-volume pool. Each ledger row is priced against the trades in the block before yours when Coingecko indexed one (marked &ldquo;block&rdquo;), which removes the minute-candle noise; otherwise against the minute close (&ldquo;min&rdquo;).</li>
             <li>Refundable account rent is shown per swap but never counted as a cost.</li>
-            <li>Sandwich flags are pattern matches on Coingecko-indexed trades (one address buying and selling in your block and pool), not proof of intent.</li>
+            <li>Sandwich flags start from Coingecko-indexed trades (one address buying and selling in your block and pool), then Solana&apos;s block order is checked: a flag is confirmed only if their trade lands before yours and the opposite trade after, and dropped if not. That shows the shape, not intent.</li>
+            <li>When Coingecko misses a hop or never indexed a swap, it is split from the transaction&apos;s own transfers instead (&ldquo;onchain split&rdquo;). That off-pool figure is a floor and is kept out of the Coingecko-verified totals.</li>
             {report.notes.map((n) => (
               <li key={n}>{n}</li>
             ))}

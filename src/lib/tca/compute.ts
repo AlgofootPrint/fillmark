@@ -31,7 +31,13 @@ export type Reconciliation =
   | { status: "matched"; hops: number; intermediates: number; pools: { address: string; dex: string }[]; poolIn: number; poolOut: number; offPoolUsd: number; inPoolUsd: number }
   | { status: "partial"; hops: number; pools: { address: string; dex: string }[]; note: string }
   | { status: "not-indexed" }
-  | { status: "unavailable"; note: string };
+  | { status: "unavailable"; note: string }
+  /**
+   * Coingecko could not close the route (a hop is missing, or the tx is not indexed), so the split comes from the
+   * transaction itself: transfers to third parties are off-pool, the rest of the market cost is in-pool. Off-pool is a
+   * lower bound — fees taken inside a program are not visible as transfers.
+   */
+  | { status: "onchain"; why: string; pools: { address: string; dex: string }[]; offPoolUsd: number; inPoolUsd: number };
 
 export interface PricedLeg {
   mint: string;
@@ -59,7 +65,7 @@ export interface SwapAssessment {
   totalCostBps: number | null;
   rentSol: number;
   reconciliation: Reconciliation;
-  sandwich?: { attacker: string; block: number; pool: string } | null;
+  sandwich?: Sandwich | null;
   /** Which app executed this swap (DefiLlama label or onchain fingerprint), with the fee it took. */
   app: AppAttribution;
   appFeeUsd: number | null;
@@ -71,10 +77,31 @@ export interface SwapAssessment {
   /** Market move between the minute mark and the block before yours. marketCost = drift + execution. */
   driftUsd?: number | null;
   /**
+   * The per-swap cost to show: execution + network + tip at the block-before price when there is one (tight, no
+   * minute-candle noise), otherwise the minute-mark total. Totals still use the minute mark for every swap.
+   */
+  swapCostUsd?: number | null;
+  swapCostBps?: number | null;
+  costBasis?: "block" | "minute";
+  /**
    * Off-pool value Coingecko's index confirms beyond the wallet's own fee transfers — taken inside a program (usually the venue's own fee; sometimes a router fee) or on
    * the output side, recipient not visible in the wallet's transfers. Null unless the swap is reconciled.
    */
   hiddenFeeUsd: number | null;
+}
+
+export interface Sandwich {
+  attacker: string;
+  block: number;
+  pool: string;
+  /** The attacker's trade in your direction (front-run candidate) and the opposite one (back-run candidate). */
+  frontTx?: string;
+  backTx?: string;
+  /**
+   * "confirmed": Solana's block order puts the attacker's front-run before your transaction and the back-run after it.
+   * "unverified": the block order could not be read, so this is the same-block, same-pool pattern only.
+   */
+  order?: "confirmed" | "unverified";
 }
 
 export interface BlockMark {
@@ -125,6 +152,9 @@ export function blockBeforeMark(mint: string, signature: string, slot: number, b
 /** Split market cost into drift (before your block) and execution (at the block-before price). */
 export function applyBlockMark(a: SwapAssessment, mark: BlockMark | null): void {
   a.blockMark = mark;
+  a.swapCostUsd = a.totalCostUsd;
+  a.swapCostBps = a.totalCostBps;
+  a.costBasis = "minute";
   if (!mark || !a.priced || a.side === "swap" || a.marketCostUsd === null) {
     a.executionUsd = null;
     a.driftUsd = null;
@@ -134,6 +164,23 @@ export function applyBlockMark(a: SwapAssessment, mark: BlockMark | null): void 
   const boughtP = a.bought.mint === mark.mint ? mark.priceUsd : a.bought.arrival!.priceUsd;
   a.executionUsd = a.sold.amount * soldP - a.bought.amount * boughtP;
   a.driftUsd = a.marketCostUsd - a.executionUsd;
+  if (a.networkFeeUsd !== null) {
+    a.swapCostUsd = a.executionUsd + a.networkFeeUsd + (a.tipUsd ?? 0);
+    a.swapCostBps = (a.swapCostUsd / a.sold.valueUsd!) * 1e4;
+    a.costBasis = "block";
+  }
+}
+
+/**
+ * Is the flagged pattern a real sandwich shape? `order` is the block's transaction signatures in execution order.
+ * Bracketed = the attacker's same-direction trade lands before yours and the opposite trade after it.
+ */
+export function sandwichOrder(s: Sandwich, signature: string, order: string[]): "bracketed" | "not-bracketed" | "unknown" {
+  const me = order.indexOf(signature);
+  const f = s.frontTx ? order.indexOf(s.frontTx) : -1;
+  const b = s.backTx ? order.indexOf(s.backTx) : -1;
+  if (me < 0 || f < 0 || b < 0) return "unknown";
+  return f < me && me < b ? "bracketed" : "not-bracketed";
 }
 
 export const STABLES = new Set([
@@ -233,7 +280,18 @@ export function assess(
     return p === undefined ? null : sum + f.amount * p;
   }, 0);
   const appFeeUsd = okSol && tokenFeeUsd !== null ? (app.feeLamports / 1e9) * okSol.priceUsd + tokenFeeUsd : null;
-  const recon = reconcile(swap, indexed, okS?.priceUsd ?? null, okB?.priceUsd ?? null);
+  let recon = reconcile(swap, indexed, okS?.priceUsd ?? null, okB?.priceUsd ?? null);
+  // Route Coingecko can't close: split from the transaction's own transfers instead of leaving it unsplit.
+  // An amount mismatch stays "partial" on purpose: that is a disagreement between sources, not a gap.
+  if (priced && appFeeUsd !== null && (recon.status === "not-indexed" || (recon.status === "partial" && /missing from Coingecko|do not cover both legs/.test(recon.note)))) {
+    recon = {
+      status: "onchain",
+      why: recon.status === "partial" ? recon.note : "Coingecko has no indexed trade for this transaction",
+      pools: recon.status === "partial" ? recon.pools : [],
+      offPoolUsd: appFeeUsd,
+      inPoolUsd: marketCostUsd! - appFeeUsd,
+    };
+  }
   const hiddenFeeUsd =
     recon.status === "matched" && appFeeUsd !== null ? Math.max(0, recon.offPoolUsd - appFeeUsd > Math.max(0.01, 0.05 * Math.max(appFeeUsd, 0)) ? recon.offPoolUsd - appFeeUsd : 0) : null;
   return {
@@ -288,6 +346,10 @@ export interface Summary {
   executionUsd: number;
   appFeeUsd: number;
   inPoolUsd2: number;
+  /** Swaps Coingecko could not close, split from onchain transfers instead (off-pool is a lower bound). */
+  onchainSplit: { n: number; offPoolUsd: number; inPoolUsd: number };
+  /** Sandwich flags whose front-run and back-run Solana's block order confirms land either side of your transaction. */
+  sandwichConfirmed: number;
   /** Off-pool value beyond the wallet's own fee transfers (router / output-side fees), reconciled swaps only. */
   hiddenFeeUsd: number;
   /** Fee transfers vs Coingecko-reconciled off-pool value, on swaps that have both. */
@@ -365,6 +427,12 @@ export function summarize(rows: SwapAssessment[], failed: { feeLamports: number 
     failedTxs: failed.length,
     failedFeeUsd,
     sandwichFlags: rows.filter((r) => r.sandwich).length,
+    sandwichConfirmed: rows.filter((r) => r.sandwich?.order === "confirmed").length,
+    onchainSplit: (() => {
+      const o = priced.filter((r) => r.reconciliation.status === "onchain");
+      const v = (k: "offPoolUsd" | "inPoolUsd") => o.reduce((s, r) => s + (r.reconciliation.status === "onchain" ? r.reconciliation[k] : 0), 0);
+      return { n: o.length, offPoolUsd: v("offPoolUsd"), inPoolUsd: v("inPoolUsd") };
+    })(),
     decomposed: dec.length,
     driftUsd,
     executionUsd,

@@ -2083,3 +2083,11 @@ pre.calc {
 .since-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green, #0b7a43); display: inline-block; flex: none; transform: translateY(-1px); }
 
 .judges-page li, .panel li { overflow-wrap: anywhere; }
+
+/* Which price a ledger row's cost is measured against (block-before trades or minute close). */
+.basis {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}

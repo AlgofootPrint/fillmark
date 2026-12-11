@@ -1,8 +1,8 @@
-import { getTransaction, mapLimit, recentSignatures } from "./solana/rpc";
+import { blockOrder, getTransaction, mapLimit, recentSignatures } from "./solana/rpc";
 import { parseSwap } from "./solana/parse";
 import { tokensMulti, tokenTradesAround, walletTrades, CoingeckoError } from "./coingecko/client";
 import { DefaultPoolBook, PriceBook } from "./tca/prices";
-import { applyBlockMark, assess, blockBeforeMark, IndexedTrade, SOL_MINT, STABLES, summarize, Summary, SwapAssessment, TokenMeta } from "./tca/compute";
+import { applyBlockMark, assess, blockBeforeMark, IndexedTrade, Sandwich, sandwichOrder, SOL_MINT, STABLES, summarize, Summary, SwapAssessment, TokenMeta } from "./tca/compute";
 import { attributeApp } from "./apps";
 import type { ParsedSwap, SkippedTx } from "./types";
 import { mode, ReplayMiss } from "./http";
@@ -173,28 +173,51 @@ export async function* runAudit(opts: AuditOptions): AsyncGenerator<AuditEvent> 
     );
     const slotOf = new Map(swaps.map((s) => [s.signature, s.slot]));
 
-    // 6. Block-before mark + sandwich scan from Coingecko's token trades around each swap (largest first)
+    // 6. Block-before mark + sandwich scan from Coingecko's token trades around each swap (every priced swap, largest first)
     const candidates = rows
       .filter((r) => r.priced && r.side !== "swap")
       .sort((a, b) => b.sold.valueUsd! - a.sold.valueUsd!)
-      .slice(0, opts.maxDecompose ?? 80);
+      .slice(0, opts.maxDecompose ?? Infinity);
     for (const r of rows) applyBlockMark(r, null);
+    let cleared = 0;
     if (candidates.length) {
       yield { type: "stage", stage: "mev", detail: `Pricing ${candidates.length} swaps against the block before them` };
       let sdone = 0;
-      for (const r of candidates) {
-        const token = r.side === "sell" ? r.sold.mint : r.bought.mint;
-        try {
-          const around = (await tokenTradesAround(token, r.blockTime)).map((t) => t.attributes);
-          count("coingecko:/onchain/networks/solana/tokens/{mint}/trades/range");
-          applyBlockMark(r, blockBeforeMark(token, r.signature, slotOf.get(r.signature) ?? 0, r.blockTime, around));
-          const rec = r.reconciliation;
-          r.sandwich = rec.status === "matched" ? findSandwich(r.signature, wallet, rec.pools.map((p) => p.address), around) : null;
-        } catch {
-          r.sandwich = null;
-        }
-        yield { type: "progress", stage: "mev", done: ++sdone, total: candidates.length };
+      const BATCH = 4;
+      for (let i = 0; i < candidates.length; i += BATCH) {
+        await mapLimit(candidates.slice(i, i + BATCH), BATCH, async (r) => {
+          const token = r.side === "sell" ? r.sold.mint : r.bought.mint;
+          try {
+            const around = (await tokenTradesAround(token, r.blockTime)).map((t) => t.attributes);
+            count("coingecko:/onchain/networks/solana/tokens/{mint}/trades/range");
+            applyBlockMark(r, blockBeforeMark(token, r.signature, slotOf.get(r.signature) ?? 0, r.blockTime, around));
+            const rec = r.reconciliation;
+            const s: Sandwich | null = rec.status === "matched" ? findSandwich(r.signature, wallet, rec.pools.map((p) => p.address), around) : null;
+            if (s) {
+              // Check the shape against Solana's own transaction order in that block.
+              try {
+                const order = await blockOrder(slotOf.get(r.signature) ?? s.block);
+                count("solana:getBlock");
+                const o = sandwichOrder(s, r.signature, order);
+                if (o === "bracketed") s.order = "confirmed";
+                if (o === "not-bracketed") {
+                  cleared++;
+                  r.sandwich = null;
+                  return;
+                }
+              } catch {
+                /* order unreadable: keep as an unverified pattern */
+              }
+            }
+            r.sandwich = s;
+          } catch {
+            r.sandwich = null;
+          }
+        });
+        sdone = Math.min(candidates.length, i + BATCH);
+        yield { type: "progress", stage: "mev", done: sdone, total: candidates.length };
       }
+      if (cleared) notes.push(`${cleared} same-block pattern(s) dropped: Solana's block order shows the other trader did not trade either side of you.`);
     }
 
     // 7. Summary and forward-looking size guard
@@ -264,7 +287,7 @@ export function findSandwich(
   wallet: string,
   pools: string[],
   trades: { tx_hash: string; tx_from_address: string; pool_address: string; block_number: number; kind: string }[],
-): { attacker: string; block: number; pool: string } | null {
+): Sandwich | null {
   const mine = trades.find((t) => t.tx_hash === signature);
   if (!mine) return null;
   const peers = trades.filter(
@@ -274,8 +297,10 @@ export function findSandwich(
   for (const t of peers) byAddr.set(t.tx_from_address, (byAddr.get(t.tx_from_address) ?? new Set()).add(t.kind));
   for (const [addr, kinds] of byAddr) {
     if (kinds.has("buy") && kinds.has("sell")) {
-      const pool = peers.find((p) => p.tx_from_address === addr)!.pool_address;
-      return { attacker: addr, block: mine.block_number, pool };
+      const theirs = peers.filter((p) => p.tx_from_address === addr);
+      const front = theirs.find((p) => p.kind === mine.kind);
+      const back = theirs.find((p) => p.kind !== mine.kind);
+      return { attacker: addr, block: mine.block_number, pool: (front ?? theirs[0]).pool_address, frontTx: front?.tx_hash, backTx: back?.tx_hash, order: "unverified" };
     }
   }
   return null;

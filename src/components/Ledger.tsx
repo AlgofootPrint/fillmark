@@ -26,7 +26,7 @@ export function Ledger({
         : filter === "buy" || filter === "sell"
           ? r.side === filter
           : filter === "flagged"
-            ? Boolean(r.sandwich) || (r.totalCostBps ?? 0) > 300
+            ? Boolean(r.sandwich) || (cost(r).bps ?? 0) > 300
             : !r.priced,
     );
     return f;
@@ -47,7 +47,7 @@ export function Ledger({
     all: rows.length,
     buy: rows.filter((r) => r.side === "buy").length,
     sell: rows.filter((r) => r.side === "sell").length,
-    flagged: rows.filter((r) => r.sandwich || (r.totalCostBps ?? 0) > 300).length,
+    flagged: rows.filter((r) => r.sandwich || (cost(r).bps ?? 0) > 300).length,
     unpriced: rows.filter((r) => !r.priced).length,
   };
 
@@ -102,11 +102,13 @@ export function Ledger({
                     <td className="hide-sm muted" style={{ whiteSpace: "nowrap" }}>{when(r.blockTime)}</td>
                     <td className="r num hide-sm">{usd(r.sold.valueUsd)}</td>
                     <td className="c-gap">
-                      <Gap bpsValue={r.totalCostBps} />
+                      <Gap bpsValue={cost(r).bps} />
                     </td>
                     <td className="r c-cost">
-                      <div className={`num ${r.priced ? ((r.totalCostUsd ?? 0) > 0 ? "leak" : "gain") : "muted"}`}>{r.priced ? usd(r.totalCostUsd, { sign: true }) : "unpriced"}</div>
-                      <div className="num muted" style={{ fontSize: 12 }}>{bps(r.totalCostBps, true)}</div>
+                      <div className={`num ${r.priced ? ((cost(r).usd ?? 0) > 0 ? "leak" : "gain") : "muted"}`}>{r.priced ? usd(cost(r).usd, { sign: true }) : "unpriced"}</div>
+                      <div className="num muted" style={{ fontSize: 12 }} title={cost(r).basis === "block" ? "Priced against the trades in the block before yours" : "Priced against the minute candle close (no earlier-block trade indexed)"}>
+                        {bps(cost(r).bps, true)}{r.priced ? <span className="basis"> · {cost(r).basis === "block" ? "block" : "min"}</span> : null}
+                      </div>
                       <div className="show-sm" style={{ marginTop: 4 }}>
                         <RecBadge r={r} />
                       </div>
@@ -140,8 +142,14 @@ export function Ledger({
   );
 }
 
+/** Per-swap cost: at the block-before price when there is one, else at the minute close. */
+function cost(r: SwapAssessment): { usd: number | null; bps: number | null; basis: "block" | "minute" } {
+  if (r.swapCostBps !== undefined && r.swapCostBps !== null) return { usd: r.swapCostUsd ?? null, bps: r.swapCostBps, basis: r.costBasis ?? "minute" };
+  return { usd: r.totalCostUsd, bps: r.totalCostBps, basis: "minute" };
+}
+
 function RecBadge({ r }: { r: SwapAssessment }) {
-  if (r.sandwich) return <span className="badge badge-leak">sandwich pattern</span>;
+  if (r.sandwich) return <span className="badge badge-leak">{r.sandwich.order === "confirmed" ? "sandwiched · block order" : "sandwich pattern"}</span>;
   switch (r.reconciliation.status) {
     case "matched":
       return <span className="badge badge-ok">matched · {r.reconciliation.hops} hop{r.reconciliation.hops > 1 ? "s" : ""}</span>;
@@ -149,6 +157,8 @@ function RecBadge({ r }: { r: SwapAssessment }) {
       return <span className="badge badge-muted">partial</span>;
     case "not-indexed":
       return <span className="badge badge-muted">not indexed</span>;
+    case "onchain":
+      return <span className="badge badge-muted">onchain split</span>;
     default:
       return <span className="badge badge-muted">unavailable</span>;
   }
@@ -190,6 +200,7 @@ function Proof({ r }: { r: SwapAssessment }) {
                   <div><span className="k">execution    </span><strong>{usd(r.executionUsd, { precise: true, sign: true })}</strong> <span className="k">at the block-before price</span></div>
                   <div><span className="k">  app fee    </span>{usd(r.appFeeUsd, { precise: true })} <span className="k">({bps(r.appFeeBps)})</span></div>
                   <div><span className="k">  in-pool    </span>{usd((r.executionUsd ?? 0) - (r.appFeeUsd ?? 0), { precise: true, sign: true })}</div>
+                  <div><span className="k">this swap    </span><strong className={(r.swapCostUsd ?? 0) > 0 ? "leak" : "gain"}>{usd(r.swapCostUsd, { precise: true, sign: true })}</strong> <span className="k">({bps(r.swapCostBps, true)}) execution + network, shown in the ledger</span></div>
                 </>
               )}
               {rec.status === "matched" && (
@@ -207,6 +218,14 @@ function Proof({ r }: { r: SwapAssessment }) {
                           : `your fee transfers exceed Coingecko's off-pool estimate by ${usd(r.appFeeUsd - rec.offPoolUsd, { precise: true })}`}
                     </div>
                   )}
+                </>
+              )}
+              {rec.status === "onchain" && (
+                <>
+                  <hr />
+                  <div className="k">Split from the transaction itself ({rec.why.toLowerCase()})</div>
+                  <div><span className="k">off-pool     </span><strong>{usd(rec.offPoolUsd, { precise: true })}</strong> <span className="k">transfers to third parties: a floor, fees inside a program are not visible</span></div>
+                  <div><span className="k">in-pool      </span>{usd(rec.inPoolUsd, { precise: true, sign: true })} <span className="k">the rest of the market cost</span></div>
                 </>
               )}
               {r.rentSol !== 0 && (
@@ -297,6 +316,11 @@ function Proof({ r }: { r: SwapAssessment }) {
               </>
             ) : rec.status === "not-indexed" ? (
               "Coingecko has no indexed trade for this transaction (route or pool not tracked)."
+            ) : rec.status === "onchain" ? (
+              <>
+                {rec.why}. Split from this transaction&apos;s own transfers instead
+                {rec.pools.length ? <> (indexed hops: {rec.pools.map((p) => p.dex).join(", ")})</> : null}.
+              </>
             ) : (
               rec.note
             )}
@@ -306,7 +330,16 @@ function Proof({ r }: { r: SwapAssessment }) {
               <dt className="leak">Sandwich</dt>
               <dd>
                 <a href={`https://solscan.io/account/${r.sandwich.attacker}`} target="_blank" rel="noreferrer" className="num">{short(r.sandwich.attacker, 6)}</a> bought and sold in
-                the same pool in block <span className="num">{r.sandwich.block}</span>. Pattern match, not proof of intent.
+                the same pool in block <span className="num">{r.sandwich.block}</span>.{" "}
+                {r.sandwich.order === "confirmed" ? (
+                  <>
+                    Solana&apos;s block order puts their{" "}
+                    <a href={`https://solscan.io/tx/${r.sandwich.frontTx}`} target="_blank" rel="noreferrer">first trade</a> before yours and the{" "}
+                    <a href={`https://solscan.io/tx/${r.sandwich.backTx}`} target="_blank" rel="noreferrer">opposite trade</a> after it: a sandwich shape. It shows the shape, not intent.
+                  </>
+                ) : (
+                  "The block order could not be read, so this is the same-block pattern only, not proof."
+                )}
               </dd>
             </>
           )}

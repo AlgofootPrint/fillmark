@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assess, median, reconcile, summarize, type IndexedTrade, type TokenMeta } from "../src/lib/tca/compute";
+import { applyBlockMark, assess, median, reconcile, sandwichOrder, summarize, type IndexedTrade, type TokenMeta } from "../src/lib/tca/compute";
 import { findSandwich } from "../src/lib/audit";
 import type { ParsedSwap } from "../src/lib/types";
 
@@ -120,6 +120,66 @@ describe("sandwich pattern", () => {
     expect(findSandwich("me", "W", ["P"], [t("a", "X", "buy"), t("me", "W", "buy"), t("b", "Y", "sell")])).toBeNull();
     expect(findSandwich("me", "W", ["P"], [t("a", "BOT", "buy", 99), t("me", "W", "buy"), t("b", "BOT", "sell", 101)])).toBeNull();
     expect(findSandwich("me", "W", ["P"], [t("a", "BOT", "buy", 100, "Q"), t("me", "W", "buy"), t("b", "BOT", "sell", 100, "Q")])).toBeNull();
+  });
+});
+
+describe("sandwich order in the block", () => {
+  const t = (hash: string, from: string, kind: string) => ({ tx_hash: hash, tx_from_address: from, kind, block_number: 100, pool_address: "P" });
+  const flag = findSandwich("me", "W", ["P"], [t("a", "BOT", "buy"), t("me", "W", "buy"), t("b", "BOT", "sell")])!;
+  it("keeps the attacker's same-direction trade as the front-run and the opposite one as the back-run", () => {
+    expect(flag.frontTx).toBe("a");
+    expect(flag.backTx).toBe("b");
+    expect(flag.order).toBe("unverified");
+  });
+  it("is a sandwich only when Solana's block order brackets our transaction", () => {
+    expect(sandwichOrder(flag, "me", ["x", "a", "me", "y", "b"])).toBe("bracketed");
+    expect(sandwichOrder(flag, "me", ["me", "a", "b"])).toBe("not-bracketed");
+    expect(sandwichOrder(flag, "me", ["b", "me", "a"])).toBe("not-bracketed");
+    expect(sandwichOrder(flag, "me", ["a", "b"])).toBe("unknown");
+  });
+});
+
+describe("routes Coingecko can't close fall back to the transaction's own transfers", () => {
+  const app = { id: "axiom", name: "Axiom", labelled: true, source: null, feeLamports: 20_200_000, recipients: [], program: null, tokenFees: [], matchedBy: "fee-wallet" as const, ownCutLamports: 20_200_000 };
+  const idx = (o: Partial<IndexedTrade>): IndexedTrade => ({
+    tx_hash: "sigA", pool_address: "POOL1", pool_dex: "pumpswap", from_token_address: SOL, to_token_address: MEME,
+    from_token_amount: "2.0", to_token_amount: "1000", price_from_in_usd: "200", price_to_in_usd: "0.39", block_number: 10, ...o,
+  });
+  it("a missing hop is split onchain: off-pool = fee transfers, in-pool = the rest, kept out of the verified totals", () => {
+    const X = "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh";
+    const a = assess({ ...swap(), app }, meta, arrival(200), arrival(0.39), arrival(200), [idx({ to_token_address: X, to_token_amount: "5" })]);
+    expect(a.reconciliation.status).toBe("onchain");
+    if (a.reconciliation.status !== "onchain") return;
+    expect(a.reconciliation.why).toMatch(/missing from Coingecko|do not cover both legs/);
+    expect(a.reconciliation.offPoolUsd).toBeCloseTo(4.04, 6); // 0.0202 SOL × $200
+    expect(a.reconciliation.offPoolUsd + a.reconciliation.inPoolUsd).toBeCloseTo(a.marketCostUsd!, 9);
+    const s = summarize([a], [], 200);
+    expect(s.reconciled).toBe(0);
+    expect(s.offPoolUsd).toBe(0);
+    expect(s.onchainSplit.n).toBe(1);
+  });
+  it("an amount disagreement stays partial: it is a conflict between sources, not a gap", () => {
+    const a = assess({ ...swap(), app }, meta, arrival(200), arrival(0.39), arrival(200), [idx({ to_token_amount: "1500" })]);
+    expect(a.reconciliation.status).toBe("partial");
+  });
+  it("a swap Coingecko never indexed is split onchain too", () => {
+    const a = assess({ ...swap(), app }, meta, arrival(200), arrival(0.39), arrival(200), [idx({ tx_hash: "other" })]);
+    expect(a.reconciliation.status).toBe("onchain");
+  });
+});
+
+describe("per-swap cost uses the block-before price when there is one", () => {
+  it("falls back to the minute mark without a block mark, switches to execution with one", () => {
+    const a = assess(swap(), meta, arrival(200), arrival(0.39), arrival(200), null);
+    applyBlockMark(a, null);
+    expect(a.costBasis).toBe("minute");
+    expect(a.swapCostUsd).toBeCloseTo(a.totalCostUsd!, 9);
+    // The meme traded at $0.395 in the block before: 2.02 × 200 − 1000 × 0.395 = $9 execution + $0.01 network.
+    applyBlockMark(a, { mint: MEME, priceUsd: 0.395, block: 9, ageSec: 1, tx: "t", pool: "P", prints: 3 });
+    expect(a.costBasis).toBe("block");
+    expect(a.swapCostUsd).toBeCloseTo(9.01, 6);
+    expect(a.swapCostBps).toBeCloseTo((9.01 / 404) * 1e4, 6);
+    expect(a.totalCostUsd).toBeCloseTo(14.01, 6); // totals keep the minute mark
   });
 });
 

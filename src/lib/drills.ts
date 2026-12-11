@@ -50,7 +50,13 @@ interface DrillDef {
 }
 
 const recLabel = (r?: SwapAssessment) =>
-  !r ? "missing" : r.reconciliation.status === "partial" ? `partial — ${r.reconciliation.note}` : r.reconciliation.status;
+  !r
+    ? "missing"
+    : r.reconciliation.status === "partial"
+      ? `partial — ${r.reconciliation.note}`
+      : r.reconciliation.status === "onchain"
+        ? `onchain split — ${r.reconciliation.why}`
+        : r.reconciliation.status;
 
 /** The first reconciled multi-hop swap in the healthy run (for the hop/tamper drills). */
 const multiHop = (h: Report) =>
@@ -89,7 +95,8 @@ export const DRILLS: DrillDef[] = [
     id: "missing-hop",
     title: "Index is missing one hop of a route",
     fault: "For one multi-hop swap, the final hop is deleted from Coingecko's trade index response.",
-    expected: "That swap becomes 'partial' and drops out of the off-pool split. Nothing else changes, and no negative fee is reported.",
+    expected:
+      "That swap leaves the Coingecko-verified split and is split from its own onchain transfers instead, labelled as such. Its off-pool figure is only what the transaction shows going to third parties. Nothing else changes, and no negative fee is reported.",
     faults: ({ healthy }) => {
       const target = multiHop(healthy);
       return [
@@ -114,7 +121,19 @@ export const DRILLS: DrillDef[] = [
       const others = d ? d.rows.filter((r) => r.signature !== t?.signature) : [];
       const othersSame = others.every((r) => r.reconciliation.status === h.rows.find((x) => x.signature === r.signature)?.reconciliation.status);
       return [
-        { label: "Target swap is partial for the right reason (route can't be closed)", pass: after?.reconciliation.status === "partial" && /missing from Coingecko's index|do not cover both legs/.test(after.reconciliation.note), detail: recLabel(after) },
+        {
+          label: "Target swap falls back for the right reason (route can't be closed)",
+          pass:
+            (after?.reconciliation.status === "onchain" && /missing from Coingecko's index|do not cover both legs/.test(after.reconciliation.why)) ||
+            (after?.reconciliation.status === "partial" && /missing from Coingecko's index|do not cover both legs/.test(after.reconciliation.note)),
+          detail: recLabel(after),
+        },
+        {
+          label: "Fallback off-pool is only the visible transfers",
+          pass: after?.reconciliation.status !== "onchain" || Math.abs(after.reconciliation.offPoolUsd - (after.appFeeUsd ?? NaN)) < 1e-9,
+          detail: after?.reconciliation.status === "onchain" ? `$${after.reconciliation.offPoolUsd.toFixed(4)} = fee transfers` : "n/a",
+        },
+        { label: "Dropped from the Coingecko-verified count", pass: Boolean(d && d.summary.reconciled === h.summary.reconciled - 1), detail: d ? `${d.summary.reconciled} vs ${h.summary.reconciled}` : "—" },
         { label: "No negative off-pool fee anywhere", pass: Boolean(d && d.rows.every((r) => r.reconciliation.status !== "matched" || r.reconciliation.offPoolUsd > -0.01 * (r.sold.valueUsd ?? 0))), detail: "checked all matched rows" },
         { label: "Every other swap unchanged", pass: Boolean(d) && othersSame, detail: `${others.length} other swaps compared` },
       ];

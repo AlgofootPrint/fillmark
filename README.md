@@ -168,11 +168,11 @@ Stack: Next.js 15 (App Router), React 19 and TypeScript, with no UI framework. F
 
 ## Limitations
 
-- The mark is a minute close. On very fast tokens, a single swap's cost is noisy in both directions, so use totals and medians.
-- Off-pool and in-pool cost are split only for swaps whose route Coingecko fully indexed.
-- Sandwich flags are pattern matches, not proof of intent.
+- Totals use a minute-close mark. Each ledger row is priced against the trades in the block before it when Coingecko indexed one, and falls back to the minute close (labelled "min") only when it didn't.
+- When Coingecko misses a hop or never indexed a swap, the off-pool/in-pool split comes from the transaction's own transfers ("onchain split"). That off-pool figure is a floor and is kept out of the verified totals. Amount conflicts between the sources are left unsplit on purpose.
+- Sandwich flags are checked against Solana's block order (`getBlock`): confirmed only when the other trader's trades land either side of yours, dropped otherwise. That proves the shape, not intent.
 - The size guard's ~1% figure is a constant-product estimate.
-- Live audits cover the most recent 120 transactions within 30 days, the window of Coingecko's trade index.
+- Live audits read the latest 120 transactions, or 300 with "Scan deeper". The 30-day window is the limit of Coingecko's trade index.
 
 ## Built during the hackathon
 

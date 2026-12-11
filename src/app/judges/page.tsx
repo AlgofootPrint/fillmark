@@ -189,11 +189,11 @@ export default function Judges() {
         <div>
           <div className="eyebrow">Limitations</div>
           <ul style={{ paddingLeft: 18, color: "var(--ink-2)", fontSize: 15 }}>
-            <li>The arrival mark is a minute close. For very fast tokens, single-swap costs are noisy in both directions, so judge totals and medians.</li>
-            <li>Swaps with three or more assets, and routes where Coingecko misses a hop, are shown but not split into off-pool and in-pool cost.</li>
-            <li>Sandwich flags are pattern matches (one address trading both ways in your block and pool), not proof of intent.</li>
+            <li>Totals use a minute-close mark. Each swap in the ledger is priced against the trades in the block before it when Coingecko indexed one; only swaps without one fall back to the noisier minute close, and are labelled &ldquo;min&rdquo;.</li>
+            <li>When Coingecko misses a hop or never indexed a swap, the split comes from the transaction&apos;s own transfers. That off-pool figure is a floor (fees taken inside a program are invisible) and stays out of the verified totals. Amount conflicts between the two sources are left unsplit on purpose.</li>
+            <li>Sandwich flags are checked against Solana&apos;s block order: confirmed only when the other trader&apos;s trades land either side of yours, dropped otherwise. That proves the shape, not intent.</li>
             <li>The ~1% size guard is a constant-product estimate. Concentrated-liquidity pools are usually deeper near the price.</li>
-            <li>Live audits read the most recent 120 transactions within 30 days, the limit of Coingecko&apos;s trade index window.</li>
+            <li>Live audits read the latest 120 transactions (300 with &ldquo;Scan deeper&rdquo;). The 30-day window is the limit of Coingecko&apos;s trade index.</li>
           </ul>
         </div>
         <div>

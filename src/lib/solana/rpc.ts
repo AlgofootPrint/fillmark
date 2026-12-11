@@ -2,6 +2,7 @@ import type { RpcTx } from "./parse";
 import { fetchJson, ReplayMiss } from "../http";
 
 const DEFAULT_RPC = "https://solana-rpc.publicnode.com";
+const ARCHIVE_RPC = "https://api.mainnet-beta.solana.com";
 
 export function rpcUrl(): string {
   return process.env.SOLANA_RPC_URL?.trim() || DEFAULT_RPC;
@@ -11,13 +12,13 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export class RpcError extends Error {}
 
-async function call<T>(method: string, params: unknown[], attempts = 6): Promise<T> {
+async function call<T>(method: string, params: unknown[], attempts = 6, url = rpcUrl()): Promise<T> {
   let lastErr = "";
   for (let i = 0; i < attempts; i++) {
     try {
       const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
       // fixtureKey excludes the RPC URL so provider keys embedded in it never reach fixtures.
-      const res = await fetchJson<{ result?: T; error?: { message: string } }>("rpc", rpcUrl(), {
+      const res = await fetchJson<{ result?: T; error?: { message: string } }>("rpc", url, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body,
@@ -66,6 +67,18 @@ export async function recentSignatures(address: string, max: number, sinceUnix: 
     if (page.length < 1000) break;
   }
   return out;
+}
+
+/** Signatures of a block in execution order (used to check a sandwich's front-run lands before you and back-run after). */
+export async function blockOrder(slot: number): Promise<string[]> {
+  const params = [slot, { encoding: "json", transactionDetails: "signatures", rewards: false, maxSupportedTransactionVersion: 0, commitment: "confirmed" }];
+  try {
+    return (await call<{ signatures?: string[] } | null>("getBlock", params, 3))?.signatures ?? [];
+  } catch (e) {
+    // Many RPCs keep only a few days of blocks; Solana's public endpoint serves the full history.
+    if (!(e instanceof RpcError) || !/cleaned up|not available|does not exist|skipped/i.test(e.message) || rpcUrl() === ARCHIVE_RPC) throw e;
+    return (await call<{ signatures?: string[] } | null>("getBlock", params, 3, ARCHIVE_RPC))?.signatures ?? [];
+  }
 }
 
 export function getTransaction(signature: string): Promise<RpcTx | null> {

@@ -1,154 +1,160 @@
 {
- "swaps": 32,
- "priced": 32,
- "unpriced": 0,
- "volumeUsd": 13717.070842739042,
- "marketCostUsd": 743.6673885690025,
- "networkFeeUsd": 0.05747812989678858,
- "tipUsd": 0,
- "totalCostUsd": 743.7248666988993,
- "weightedBps": 542.1892729325523,
- "medianBps": 357.2493767932183,
- "offPoolUsd": 91.89079058106347,
- "inPoolUsd": 201.6637703257099,
- "reconciled": 21,
- "notIndexed": 0,
- "failedTxs": 0,
- "failedFeeUsd": 0,
- "sandwichFlags": 0,
- "decomposed": 32,
- "driftUsd": 227.71993137661732,
- "executionUsd": 515.9474571923852,
- "appFeeUsd": 133.80889749142688,
- "inPoolUsd2": 382.1385597009583,
- "hiddenFeeUsd": 21.720359250260067,
- "feeCheck": {
-  "n": 21,
-  "transfersUsd": 70.17043133080362,
-  "offPoolUsd": 91.89079058106347
- },
- "byApp": [
-  {
-   "id": "unlabelled:HR6xhpJYYiTvmAtUZvpLMN7qbr6TxCw1Sgq3fab8vCoa",
-   "name": "Unlabelled · HR6x…vCoa",
-   "labelled": false,
-   "source": null,
-   "swaps": 32,
-   "volumeUsd": 13717.070842739042,
-   "appFeeUsd": 133.80889749142688,
-   "appFeeBps": 97.54917724454046,
-   "medianExecBps": 314.17930370853196
-  }
- ],
- "byToken": [
-  {
-   "mint": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
-   "symbol": "QEPE",
-   "swaps": 6,
-   "volumeUsd": 5885.142710772182,
-   "costUsd": 495.12633054254013,
-   "bps": 841.3157588111831
+  "swaps": 32,
+  "priced": 32,
+  "unpriced": 0,
+  "volumeUsd": 13717.070842739042,
+  "marketCostUsd": 743.6673885690025,
+  "networkFeeUsd": 0.05747812989678858,
+  "tipUsd": 0,
+  "totalCostUsd": 743.7248666988993,
+  "weightedBps": 542.1892729325523,
+  "medianBps": 357.2493767932183,
+  "offPoolUsd": 91.89079058106347,
+  "inPoolUsd": 201.6637703257099,
+  "reconciled": 21,
+  "notIndexed": 0,
+  "failedTxs": 0,
+  "failedFeeUsd": 0,
+  "sandwichFlags": 0,
+  "sandwichConfirmed": 0,
+  "onchainSplit": {
+    "n": 11,
+    "offPoolUsd": 63.638466160623246,
+    "inPoolUsd": 386.47436150160587
   },
-  {
-   "mint": "63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump",
-   "symbol": "LDR",
-   "swaps": 5,
-   "volumeUsd": 2347.0751339205826,
-   "costUsd": 172.02000669865734,
-   "bps": 732.9122285544947
+  "decomposed": 32,
+  "driftUsd": 227.71993137661732,
+  "executionUsd": 515.9474571923852,
+  "appFeeUsd": 133.80889749142688,
+  "inPoolUsd2": 382.1385597009583,
+  "hiddenFeeUsd": 21.720359250260067,
+  "feeCheck": {
+    "n": 21,
+    "transfersUsd": 70.17043133080362,
+    "offPoolUsd": 91.89079058106347
   },
-  {
-   "mint": "D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump",
-   "symbol": "DEADFRESH",
-   "swaps": 2,
-   "volumeUsd": 347.3626880445937,
-   "costUsd": 32.0994527187379,
-   "bps": 924.0904053177134
-  },
-  {
-   "mint": "4r4ohWwRwi4hnb69BbKuE3yH7P63RtVCywA6CrARpump",
-   "symbol": "SHRINCS",
-   "swaps": 2,
-   "volumeUsd": 600.8264100837916,
-   "costUsd": 27.142708999073328,
-   "bps": 451.7562567745314
-  },
-  {
-   "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
-   "symbol": "TWO",
-   "swaps": 7,
-   "volumeUsd": 3456.138251814035,
-   "costUsd": 17.287535040735264,
-   "bps": 50.019801816844264
-  },
-  {
-   "mint": "EqFSGHMqYmgzMzNMJbWsjH3qzXMW2KzhT4HuviAZpump",
-   "symbol": "NEURABOOK",
-   "swaps": 3,
-   "volumeUsd": 282.11422818793926,
-   "costUsd": 9.485310099928682,
-   "bps": 336.2223224561983
-  },
-  {
-   "mint": "3VsZXp18rvAABqcgzeY6R3YQEoHKg62obMMVXT9bpump",
-   "symbol": "satoshipad",
-   "swaps": 2,
-   "volumeUsd": 229.46201916379835,
-   "costUsd": 1.226340788139725,
-   "bps": 53.44417314066771
-  },
-  {
-   "mint": "FtkoCAwCNfoMmy6AEJJznuywZcRSUJ3Rth3pawcfwnCv",
-   "symbol": "QFART",
-   "swaps": 2,
-   "volumeUsd": 130.79790211614016,
-   "costUsd": -0.5924551142352676,
-   "bps": -45.295459992103346
-  },
-  {
-   "mint": "4mA5oUPfrvReModg6Bvf3AhPZgKTEbbkaNzxv1S9K8G1",
-   "symbol": "QUANTICULAR",
-   "swaps": 3,
-   "volumeUsd": 438.1514986359794,
-   "costUsd": -10.070363074677925,
-   "bps": -229.8374673150321
-  }
- ],
- "bySize": [
-  {
-   "label": "< $100",
-   "min": 0,
-   "max": 100,
-   "swaps": 7,
-   "medianBps": 413.75168035069174
-  },
-  {
-   "label": "$100–1k",
-   "min": 100,
-   "max": 1000,
-   "swaps": 20,
-   "medianBps": 258.2366486875395
-  },
-  {
-   "label": "$1k–10k",
-   "min": 1000,
-   "max": 10000,
-   "swaps": 5,
-   "medianBps": 569.2657040596328
-  },
-  {
-   "label": "$10k +",
-   "min": 10000,
-   "max": -1,
-   "swaps": 0,
-   "medianBps": null
-  }
- ],
- "worst": [
-  "5v67pAbrtHcgbV8BajQzbdg8jGX5mTzT6tkjMQqfehWv1WA6ZMxuQ4KcwxAVr3LQirU3SgcVkkMiYDtpnnq8Nw9p",
-  "5RnQPFa8814jkmyrHHMkkWWpAcQ7wkTgTbj6aFkWBDHQPS9sfAkVaNzd94fGzuskedPYts4BTzyLDVXu4JGdVUeK",
-  "2ihiCfJdb9Non1VcpaGKKuMQEXSvzT22BEmtV9TbJEzQmnsmwvRf7HUz3PDNbZiTrZPwrpRjiywgKkvYaujr5ovZ",
-  "4aEpmQUhM7JgZHMiaon6z2XXH8XjJ6eo9QurHUTzxZJp5xLoHy165TfV5BrqQuG8YHhFPDDEW35ExJzyRUzQhDQE",
-  "4dYSyE6grpY7Q6NPdDHeaGbu1wfjPYkg75hRqDqSsd2oLJp5YkT9SWoMuYTCnxcXP4iFLpHXgzE4AZjcEUjzmHNG"
- ]
+  "byApp": [
+    {
+      "id": "unlabelled:HR6xhpJYYiTvmAtUZvpLMN7qbr6TxCw1Sgq3fab8vCoa",
+      "name": "Unlabelled · HR6x…vCoa",
+      "labelled": false,
+      "source": null,
+      "swaps": 32,
+      "volumeUsd": 13717.070842739042,
+      "appFeeUsd": 133.80889749142688,
+      "appFeeBps": 97.54917724454046,
+      "medianExecBps": 314.17930370853196
+    }
+  ],
+  "byToken": [
+    {
+      "mint": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
+      "symbol": "QEPE",
+      "swaps": 6,
+      "volumeUsd": 5885.142710772182,
+      "costUsd": 495.12633054254013,
+      "bps": 841.3157588111831
+    },
+    {
+      "mint": "63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump",
+      "symbol": "LDR",
+      "swaps": 5,
+      "volumeUsd": 2347.0751339205826,
+      "costUsd": 172.02000669865734,
+      "bps": 732.9122285544947
+    },
+    {
+      "mint": "D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump",
+      "symbol": "DEADFRESH",
+      "swaps": 2,
+      "volumeUsd": 347.3626880445937,
+      "costUsd": 32.0994527187379,
+      "bps": 924.0904053177134
+    },
+    {
+      "mint": "4r4ohWwRwi4hnb69BbKuE3yH7P63RtVCywA6CrARpump",
+      "symbol": "SHRINCS",
+      "swaps": 2,
+      "volumeUsd": 600.8264100837916,
+      "costUsd": 27.142708999073328,
+      "bps": 451.7562567745314
+    },
+    {
+      "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+      "symbol": "TWO",
+      "swaps": 7,
+      "volumeUsd": 3456.138251814035,
+      "costUsd": 17.287535040735264,
+      "bps": 50.019801816844264
+    },
+    {
+      "mint": "EqFSGHMqYmgzMzNMJbWsjH3qzXMW2KzhT4HuviAZpump",
+      "symbol": "NEURABOOK",
+      "swaps": 3,
+      "volumeUsd": 282.11422818793926,
+      "costUsd": 9.485310099928682,
+      "bps": 336.2223224561983
+    },
+    {
+      "mint": "3VsZXp18rvAABqcgzeY6R3YQEoHKg62obMMVXT9bpump",
+      "symbol": "satoshipad",
+      "swaps": 2,
+      "volumeUsd": 229.46201916379835,
+      "costUsd": 1.226340788139725,
+      "bps": 53.44417314066771
+    },
+    {
+      "mint": "FtkoCAwCNfoMmy6AEJJznuywZcRSUJ3Rth3pawcfwnCv",
+      "symbol": "QFART",
+      "swaps": 2,
+      "volumeUsd": 130.79790211614016,
+      "costUsd": -0.5924551142352676,
+      "bps": -45.295459992103346
+    },
+    {
+      "mint": "4mA5oUPfrvReModg6Bvf3AhPZgKTEbbkaNzxv1S9K8G1",
+      "symbol": "QUANTICULAR",
+      "swaps": 3,
+      "volumeUsd": 438.1514986359794,
+      "costUsd": -10.070363074677925,
+      "bps": -229.8374673150321
+    }
+  ],
+  "bySize": [
+    {
+      "label": "< $100",
+      "min": 0,
+      "max": 100,
+      "swaps": 7,
+      "medianBps": 413.75168035069174
+    },
+    {
+      "label": "$100–1k",
+      "min": 100,
+      "max": 1000,
+      "swaps": 20,
+      "medianBps": 258.2366486875395
+    },
+    {
+      "label": "$1k–10k",
+      "min": 1000,
+      "max": 10000,
+      "swaps": 5,
+      "medianBps": 569.2657040596328
+    },
+    {
+      "label": "$10k +",
+      "min": 10000,
+      "max": -1,
+      "swaps": 0,
+      "medianBps": null
+    }
+  ],
+  "worst": [
+    "5v67pAbrtHcgbV8BajQzbdg8jGX5mTzT6tkjMQqfehWv1WA6ZMxuQ4KcwxAVr3LQirU3SgcVkkMiYDtpnnq8Nw9p",
+    "5RnQPFa8814jkmyrHHMkkWWpAcQ7wkTgTbj6aFkWBDHQPS9sfAkVaNzd94fGzuskedPYts4BTzyLDVXu4JGdVUeK",
+    "2ihiCfJdb9Non1VcpaGKKuMQEXSvzT22BEmtV9TbJEzQmnsmwvRf7HUz3PDNbZiTrZPwrpRjiywgKkvYaujr5ovZ",
+    "4aEpmQUhM7JgZHMiaon6z2XXH8XjJ6eo9QurHUTzxZJp5xLoHy165TfV5BrqQuG8YHhFPDDEW35ExJzyRUzQhDQE",
+    "4dYSyE6grpY7Q6NPdDHeaGbu1wfjPYkg75hRqDqSsd2oLJp5YkT9SWoMuYTCnxcXP4iFLpHXgzE4AZjcEUjzmHNG"
+  ]
 }

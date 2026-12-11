@@ -2,7 +2,7 @@
 
 **You saw one price. You got another.** Fillmark measures what Solana trading apps really cost. That means fees as they actually leave your wallet, not the advertised rate, plus price impact and network cost, from real swaps and Coingecko data. Two surfaces:
 
-- **App cost index (`/apps`):** every major trading app measured with the same method on recent real swaps, ranked by what Coingecko confirms never reached a pool, next to the fees visible in each transaction, with each app's fee split.
+- **App cost index (`/apps`):** every major trading app measured with the same method on recent real swaps, ranked by the fee each app takes, with what never reached a pool measured per venue from Coingecko's trade index.
 - **Wallet report (`/report`):** any wallet's swaps, labelled by the app that executed them, with a per-swap receipt.
 
 Fillmark began as an execution-quality report for any Solana wallet. It measures what every swap actually cost against the Coingecko market price the minute before it executed. It then reconciles each fill with Coingecko's own trade index, which reveals how much of that cost went to bots and front-ends before your trade ever reached a pool.
@@ -86,27 +86,32 @@ Coingecko's token OHLCV picks a token's "most liquid pool" by *reported reserve*
 
 Coingecko's trade index can also miss a hop of a multi-hop route (for example token → X → cbBTC → SOL, where the final hop is absent). A naive reconciliation turns that into an impossible negative fee. Fillmark checks that the route closes (every intermediate token nets to zero) and that the fee share is plausible. Otherwise it marks the swap *partial*.
 
-### App cost index: 251 real swaps, measured 2026-12-10
+### App cost index: 287 real swaps, measured 2026-12-11
 
-`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps for the baseline. Every swap is measured with the report's method and also reconciled against Coingecko's wallet trade index.
+`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps for the baseline. Every swap is measured with the report's method and reconciled against Coingecko's wallet trade index.
 
-- **Fees you can see**: SOL or token transfers the wallet made to third parties inside the swap, at the top level or from the transaction's own entry program. Route legs inside aggregators and AMMs are excluded. Labelled apps: **94–154 bps** at the median (BullX's fee does not appear as a wallet transfer; see the next line).
-- **Never reached a pool**: what Coingecko's index confirms left the wallet but never hit the market. Labelled apps: **100–231 bps** at the median. This also catches fees taken inside a router or from the output (BullX shows 1 bps visible but 100 bps here), and token transfer taxes. Fillmark does not claim which of these it is.
-- The baseline keeps only swaps with no third-party transfer **and** Coingecko-confirmed off-pool value under 10 bps. Swaps with neither a transfer nor confirmation are excluded, and the count is stated.
+- **Apps are ranked only on the fee they take**: SOL or token transfers from the wallet to the app's side inside the swap, at the top level or from the transaction's own entry program. Route legs inside aggregators and AMMs are excluded. Labelled apps: **100–169 bps** at the median.
+- **The rest that never reached a pool is mostly the venue's fee, so it is reported per venue.** Coingecko's index shows what each swap actually put into the pool. Beyond the app fee, the remainder tracks the venue, not the app: about 100–120 bps on PumpSwap and Pump.fun, consistent with the protocol and creator fees they take inside their own programs, and none on Raydium LaunchLab. An earlier version of this index charged that to the apps; an independent review caught it, and this is the corrected method.
+- **The baseline is chosen by route, not by result**: Jupiter swaps with no third-party transfer and no app program (39 swaps; 5 bps never reached a pool).
 
-| App | Swaps (confirmed) | Fees you can see (median, p25–p75) | Never reached a pool, Coingecko-confirmed (median) | In-pool, indicative | Label |
-|---|---:|---|---:|---:|---|
-| No fee (confirmed by Coingecko) | 11 (11) | 0 bps (0–0) | 0 bps | 120 bps | baseline |
-| BullX | 40 (40) | 1 bps (1–2) | 100 bps | 221 bps | DefiLlama fee adapter |
-| Banana Gun | 17 (15) | 104 bps (100–114) | 195 bps | 376 bps | DefiLlama fee adapter |
-| Maestro | 38 (32) | 154 bps (126–204) | 195 bps | 286 bps | DefiLlama fee adapter |
-| Telemetry | 36 (36) | 94 bps (76–100) | 197 bps | 1109 bps | DefiLlama fee adapter |
-| Photon | 29 (20) | 113 bps (105–120) | 214 bps | 323 bps | DefiLlama fee adapter |
-| Axiom | 19 (19) | 100 bps (100–100) | 220 bps | 875 bps | DefiLlama fee adapter |
-| Bloom | 35 (27) | 109 bps (104–119) | 231 bps | 517 bps | DefiLlama fee adapter |
-| Unlabelled · KfHb…zMFQ | 14 (6) | 41 bps (38–45) | — (<10 confirmed) | 189 bps | unlabelled, by fee wallet |
+| App | Swaps | App fee (median, p25–p75) | Where it traded | In-pool, indicative | Label |
+|---|---:|---|---|---:|---|
+| Direct route (no app) | 39 | 0 bps (0–0) | PumpSwap 36% · Raydium LaunchLab 18% | 238 bps | baseline: chosen by route |
+| Unlabelled · KfHb…zMFQ | 40 | 42 bps (40–45) | Raydium CLMM 10% · Raydium CLMM + meteora 10% | 180 bps | unlabelled, by fee wallet |
+| Axiom | 27 | 100 bps (100–100) | PumpSwap 56% · Pump.fun 44% | 806 bps | DefiLlama fee adapter |
+| Banana Gun | 31 | 100 bps (100–114) | PumpSwap 35% · Pump.fun 16% | 336 bps | DefiLlama fee adapter |
+| Telemetry | 40 | 100 bps (100–101) | Pump.fun 50% · PumpSwap 12% | 242 bps | DefiLlama fee adapter |
+| Photon | 34 | 109 bps (102–168) | PumpSwap 35% · Pump.fun 21% | 270 bps | DefiLlama fee adapter |
+| Bloom | 34 | 122 bps (108–156) | PumpSwap 41% · Pump.fun 15% | 595 bps | DefiLlama fee adapter |
+| Maestro | 34 | 169 bps (124–251) | PumpSwap 21% · Pump.fun 21% | 344 bps | DefiLlama fee adapter |
 
-Apps are ranked by "never reached a pool" where at least 10 swaps reconcile, otherwise listed after them by visible fees. Apps with fewer than 10 qualifying swaps are not ranked: Unlabelled · HR6x…vCoa (9), Fee inside router (no wallet transfer) (3). Per-swap rows are in `study/app-index.json`, and any row can be recomputed at `/api/verify`.
+| Venue (pool DEX) | Swaps confirmed | Never reached a pool (median) | Of which beyond the app fee |
+|---|---:|---:|---:|
+| PumpSwap | 83 | 198 bps | 98 bps |
+| Pump.fun | 56 | 222 bps | 122 bps |
+| Raydium LaunchLab | 16 | 51 bps | 0 bps |
+
+Apps with fewer than 10 qualifying swaps are not ranked: BullX (8). Per-swap rows (with venue) are in `study/app-index.json`, and any row can be recomputed at `/api/verify`.
 
 ### Findings: 565 real swaps, 17 wallets (10 Dec 2026)
 
@@ -129,7 +134,7 @@ The sample is small and not random: recent Jupiter, PumpSwap and Meteora traders
 - **Route-agnostic swap detection.** Fillmark nets the balance changes of every token account the wallet owns, plus its SOL balance, and merges wrapped SOL. A swap is exactly one asset out and one asset in, so Jupiter, Raydium, Orca, Meteora, Pump.fun and trading bots all work without per-DEX decoders.
 - **Fees are separated from cost.** The network fee (base plus priority) and Jito tips to the eight tip accounts are reported separately. Refundable account rent is detected and **never** counted as cost.
 - **Wallet connect.** Phantom, Solflare and Backpack can share their address read-only. Fillmark never asks for a signature and never moves funds.
-- **Seal: an onchain attestation the wallet signs.** On a live report, "Seal this score on Solana" asks the audited wallet to sign a Memo transaction recording the headline (cost, fees, execution, bps, window) and a SHA-256 digest of those fields. Only that wallet can sign it, and it moves no funds. `/seal/<signature>` reads it back from mainnet and checks that the signer is the audited wallet and that the digest matches the numbers. `npx tsx scripts/simulate-seal.ts` builds the seal for the demo report and simulates it on mainnet without a signature: the Memo program logs `Signed by 2S7e…` and the memo, and returns success. Also available as a Blink at `/seal` (`/api/actions/seal`, type `transaction`).
+- **Seal: an onchain attestation the wallet signs.** On a live report, "Seal this score on Solana" asks the audited wallet to sign a Memo transaction recording the headline (cost, fees, execution, bps, window) plus Fillmark's Ed25519 attestation over exactly those numbers (`a=`). Fillmark only attests numbers it computed itself, so a wallet cannot seal made-up figures; only that wallet can sign the transaction, and it moves no funds. `/seal/<signature>` reads it back from mainnet and checks that the signer is the audited wallet and that the attestation verifies against Fillmark's published public key (`FILLMARK_ATTESTOR_PUBKEY`, also shown on the page). A hand-written memo with a recomputed digest is rejected (`tests/seal.test.ts`). Endpoints that start live audits are rate-limited per IP. `npx tsx scripts/simulate-seal.ts` builds the seal for the demo report and simulates it on mainnet without a signature: the Memo program logs `Signed by 2S7e…` and the memo, and returns success. Also available as a Blink at `/seal` (`/api/actions/seal`, type `transaction`).
 - **Solana Action (Blink).** Share `https://<host>/audit` on X and it unfurls as an **Audit my fills** Blink. One tap passes the viewer's connected wallet address and opens their report through the Actions `external-link` response, with no transaction to sign. The Action is served from `/api/actions/audit` and mapped by `/actions.json`, with Actions CORS and `X-Action-Version` / `X-Blockchain-Ids` headers.
 
 ## Failure behaviour

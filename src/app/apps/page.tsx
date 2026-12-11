@@ -10,6 +10,8 @@ export const metadata = {
 };
 export const dynamic = "force-dynamic";
 
+const VENUE_NAMES: Record<string, string> = { pumpswap: "PumpSwap", "pump-fun": "Pump.fun", "raydium-launchlab": "Raydium LaunchLab", "raydium-clmm": "Raydium CLMM", raydium: "Raydium AMM", "raydium-cp": "Raydium CPMM", meteora: "Meteora DLMM", "meteora-damm-v2": "Meteora DAMM v2", orca: "Orca" };
+const venueName = (v: string) => v.split(" + ").map((x) => VENUE_NAMES[x] ?? x).join(" + ");
 const fmt = (x: number | null) => (x === null ? "—" : `${Math.round(x)} bps`);
 
 export default function AppsPage() {
@@ -25,16 +27,21 @@ export default function AppsPage() {
   }
   const apps = idx.apps.filter((a) => a.priced >= 10);
   const missing = idx.apps.filter((a) => a.priced < 10);
-  // "Never reached a pool" is Coingecko-confirmed (reconciled swaps): it catches fees a wallet transfer can't show.
-  // Rank by it where at least 10 swaps reconcile; otherwise by the fees visible as wallet transfers.
-  const confirmed = (a: (typeof apps)[number]) => ((a.reconciled ?? 0) >= 10 && a.offPoolBps !== null && a.offPoolBps !== undefined ? a.offPoolBps : null);
-  const rankKey = (a: (typeof apps)[number]) => confirmed(a) ?? 1e6 + (a.appFeeBps.median ?? 1e5); // unconfirmed rows sort after confirmed ones
-  const ranked = [...apps].sort((a, b) => rankKey(a) - rankKey(b));
+  // Apps are ranked ONLY on what they visibly take: transfers from the trader's wallet to the app's side, exact from the transaction.
+  // Value that never reached a pool beyond those transfers is mostly the venue's own fee (e.g. launchpad protocol/creator fees),
+  // so it is reported per venue below, not charged to the app.
+  const ranked = [...apps].sort((a, b) => (a.appFeeBps.median ?? 1e9) - (b.appFeeBps.median ?? 1e9));
   const ownWallets = (id: string) => new Set(APPS.find((x) => x.id === id)?.feeWallets ?? []);
   const labelledFees = apps.filter((a) => a.source && (a.appFeeBps.median ?? 0) >= 10).map((a) => a.appFeeBps.median ?? 0);
   const inProgram = apps.filter((a) => a.source && (a.appFeeBps.median ?? 0) < 10).map((a) => a.name);
-  const labelledOff = apps.filter((a) => a.source).map(confirmed).filter((x): x is number => x !== null);
-  const scaleMax = Math.max(200, ...ranked.map((a) => Math.max(a.appFeeBps.median ?? 0, confirmed(a) ?? 0))) * 1.1;
+  const scaleMax = Math.max(200, ...ranked.map((a) => a.appFeeBps.median ?? 0)) * 1.1;
+  const venueMix = (id: string) => {
+    const rs = idx.rows.filter((r) => r.cohort === id && r.priced && r.venue && r.venue !== "unknown");
+    const m = new Map<string, number>();
+    for (const r of rs) m.set(r.venue!, (m.get(r.venue!) ?? 0) + 1);
+    return [...m.entries()].sort((x, y) => y[1] - x[1]).slice(0, 2).map(([v, n]) => `${venueName(v)} ${Math.round((n / rs.length) * 100)}%`).join(" · ");
+  };
+  const venues = (idx.venues ?? []).filter((v) => v.n >= 5);
   const total = idx.apps.reduce((s, a) => s + a.priced, 0);
   const baseline = apps.find((a) => a.id === "none");
 
@@ -48,13 +55,11 @@ export default function AppsPage() {
           </h1>
         </div>
         <p>
-          Measured, not advertised. {total} recent real swaps, each measured the same way. <strong>Fees you can see</strong> are the lamports the
-          trader&apos;s wallet sent to someone other than the market inside the swap
-          {labelledFees.length > 0 && `: ${Math.round(Math.min(...labelledFees))}–${Math.round(Math.max(...labelledFees))} bps at the median for labelled apps`}
-          {inProgram.length > 0 && ` (${inProgram.join(", ")} : its fee does not appear as a wallet transfer)`}.{" "}
-          <strong>Never reached a pool</strong> is what Coingecko&apos;s own trade index confirms left the wallet but never hit the market
-          {labelledOff.length > 0 && `: ${Math.round(Math.min(...labelledOff))}–${Math.round(Math.max(...labelledOff))} bps`}. It also catches fees taken
-          inside a router or from the output, and token transfer taxes.
+          Measured, not advertised. {total} recent real swaps, each measured the same way. Apps are ranked on <strong>the fee they take</strong>: what
+          the trader&apos;s wallet sent to the app&apos;s side inside the swap, read exactly from the transaction
+          {labelledFees.length > 0 && ` — ${Math.round(Math.min(...labelledFees))}–${Math.round(Math.max(...labelledFees))} bps at the median for labelled apps`}
+          {inProgram.length > 0 && ` (${inProgram.join(", ")}: no fee appears as a wallet transfer, so it is not ranked on this)`}. What else never reached a
+          pool is mostly <strong>the venue&apos;s</strong> fee, so it is measured per venue below.
         </p>
       </section>
 
@@ -67,48 +72,36 @@ export default function AppsPage() {
                 <th scope="col" className="r">Swaps</th>
                 <th scope="col" className="r hide-sm">Median size</th>
                 <th scope="col">Cost meter</th>
-                <th scope="col" className="r">Fees you can see</th>
-                <th scope="col" className="r">Never reached a pool</th>
+                <th scope="col" className="r">App fee</th>
+                <th scope="col" className="hide-sm">Where it traded</th>
                 <th scope="col" className="r">In-pool (indicative)</th>
               </tr>
             </thead>
             <tbody>
               {ranked.map((a) => {
                 const fee = Math.max(0, a.appFeeBps.median ?? 0);
-                const off = confirmed(a);
+                const noTransfer = !!a.source && fee < 10;
                 return (
                   <tr key={a.id} className={`row app-row ${a.id === "none" ? "is-baseline" : ""}`}>
                     <td className="c-pair">
                       <div className="pair">{a.name}</div>
                       <div className="side">
-                        {a.source ? "DefiLlama label" : a.id === "none" ? "baseline" : a.id === "router-fee" ? "fee inside a router" : "unlabelled · by fee wallet"}
+                        {a.source ? "DefiLlama label" : a.id === "none" ? "baseline" : "unlabelled · by fee wallet"}
                         {a.note ? ` · ${a.note}` : ""}
                       </div>
                     </td>
-                    <td className="r num" data-label="Swaps">
-                      {a.priced}
-                      <div className="muted" style={{ fontSize: 12 }}>{a.reconciled ?? 0} confirmed</div>
-                    </td>
+                    <td className="r num" data-label="Swaps">{a.priced}</td>
                     <td className="r num hide-sm" data-label="Median size">{compactUsd(a.medianSizeUsd)}</td>
                     <td className="c-gap">
-                      <StackMeter
-                        cells={20}
-                        fee={fee}
-                        pool={Math.max(0, (off ?? fee) - fee)}
-                        max={scaleMax}
-                        label={`Fees you can see ${fmt(a.appFeeBps.median)}; never reached a pool ${off === null ? "not confirmed" : fmt(off)}`}
-                      />
+                      <StackMeter cells={20} fee={fee} pool={0} max={scaleMax} label={`App fee ${fmt(a.appFeeBps.median)} at the median`} />
                     </td>
-                    <td className="r num c-fee" data-label="Visible fees">
-                      <span>{fmt(a.appFeeBps.median)}</span>
+                    <td className="r num c-all" data-label="App fee">
+                      <strong>{fmt(a.appFeeBps.median)}</strong>
                       <div className="muted" style={{ fontSize: 12 }}>
-                        {a.appFeeBps.p25 !== null ? `${Math.round(a.appFeeBps.p25)}–${Math.round(a.appFeeBps.p75 ?? 0)}` : ""}
+                        {noTransfer ? "not visible as a transfer" : a.appFeeBps.p25 !== null ? `${Math.round(a.appFeeBps.p25)}–${Math.round(a.appFeeBps.p75 ?? 0)}` : ""}
                       </div>
                     </td>
-                    <td className="r num c-all" data-label="Never reached a pool">
-                      <strong>{off === null ? "—" : fmt(off)}</strong>
-                      <div className="muted" style={{ fontSize: 12 }}>{off === null ? `${a.reconciled ?? 0} confirmed (<10)` : "Coingecko-confirmed"}</div>
-                    </td>
+                    <td className="muted hide-sm" style={{ fontSize: 13 }} data-label="Venues">{venueMix(a.id) || "—"}</td>
                     <td className="r num c-pool" data-label="In-pool">{fmt(a.inPoolBps.median)}</td>
                   </tr>
                 );
@@ -117,18 +110,51 @@ export default function AppsPage() {
           </table>
         </div>
         <div style={{ padding: "12px 24px 20px", display: "flex", gap: 18, flexWrap: "wrap", fontSize: 13 }} className="muted">
-          <span><span className="legend-sw" style={{ background: "var(--ink)" }} /> fees you can see (median)</span>
-          <span><span className="legend-sw sw-pool" /> more that never reached a pool, Coingecko-confirmed (median)</span>
+          <span><span className="legend-sw" style={{ background: "var(--ink)" }} /> app fee: transfers to the app&apos;s side (median)</span>
           <span>
             &ldquo;DefiLlama label&rdquo; = recipient wallets or router program listed in{" "}
             <a href="https://github.com/DefiLlama/dimension-adapters/tree/master/fees" target="_blank" rel="noreferrer">DefiLlama&apos;s public fee adapters</a>.
           </span>
           <span>
-            Ranked by what never reached a pool where at least 10 swaps reconcile with Coingecko&apos;s index, otherwise by visible fees. In-pool
-            cost depends on which tokens each app&apos;s users trade, so read it as context.
+            Ranked by app fee, which is exact. In-pool cost depends on which tokens and venues each app&apos;s users trade, so read it as context.
           </span>
         </div>
       </section>
+
+      {venues.length > 0 && (
+        <section className="panel bracket" style={{ marginBottom: 16 }}>
+          <div className="eyebrow">By venue · Coingecko-confirmed</div>
+          <h3>What never reached a pool, by venue</h3>
+          <p className="panel-sub">
+            Coingecko&apos;s wallet trade index shows what each swap actually put into the pool. The rest left the wallet but never reached the market.
+            Beyond the app fee, this is mostly the venue&apos;s own fee (launchpad protocol and creator fees are taken inside their program), plus any
+            token transfer tax. It depends on where you trade, not which app you use, so it is not charged to the apps above.
+          </p>
+          <div className="table-scroll">
+            <table className="ledger venue-table">
+              <thead>
+                <tr>
+                  <th scope="col">Venue (pool DEX)</th>
+                  <th scope="col" className="r">Swaps confirmed</th>
+                  <th scope="col" className="r">Never reached a pool</th>
+                  <th scope="col" className="r">Of which beyond app fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                {venues.map((v) => (
+                  <tr key={v.venue} className="row">
+                    <td className="c-pair"><div className="pair">{venueName(v.venue)}</div></td>
+                    <td className="r num" data-label="Swaps">{v.n}</td>
+                    <td className="r num" data-label="Never reached a pool">{fmt(v.offPoolBps)}</td>
+                    <td className="r num c-all" data-label="Beyond app fee"><strong>{fmt(v.beyondTransfersBps)}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>Medians across all sampled swaps on each venue (n ≥ 5). Venue = the pool Coingecko matched for the swap.</p>
+        </section>
+      )}
 
       <section className="grid-2" style={{ marginBottom: 16 }}>
         <div className="panel">
@@ -171,8 +197,8 @@ export default function AppsPage() {
             </li>
             {baseline && (
               <li>
-                The &ldquo;No app fee&rdquo; baseline is the newest Jupiter swaps with no third-party SOL transfer. Its traders and tokens differ from the
-                apps&apos; users.
+                The baseline is chosen by route, not by result: the newest Jupiter swaps with no third-party transfer and no app program. Its
+                traders and tokens differ from the apps&apos; users.
               </li>
             )}
             <li>Labels come only from DefiLlama&apos;s public fee adapters. Anything else is shown by its top fee wallet, never guessed.</li>

@@ -2,6 +2,7 @@ import { runAudit } from "@/lib/audit";
 import { demoConfig } from "@/lib/demo";
 import { modeScope } from "@/lib/http";
 import { rememberReport } from "@/lib/seal";
+import { clientIp, limited, tooMany } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +15,10 @@ export async function GET(req: Request) {
   const cfg = demo ? demoConfig() : null;
   if (demo && !cfg) {
     return Response.json({ type: "error", code: "no-demo", message: "No recorded demo is bundled with this deployment." }, { status: 404 });
+  }
+  if (!cfg) {
+    const wait = limited(`audit:${clientIp(req)}`, 10);
+    if (wait) return tooMany(wait);
   }
   const wallet = cfg?.wallet ?? url.searchParams.get("wallet") ?? "";
   const maxTx = cfg?.maxTx ?? Number(url.searchParams.get("max") ?? 120);

@@ -2,6 +2,7 @@ import { ACTION_HEADERS } from "@/lib/actions";
 import { isWallet } from "@/lib/audit";
 import { buildSealTx, memoText, payloadOf, reportFor, serializeUnsigned } from "@/lib/seal";
 import { latestBlockhash } from "@/lib/solana/rpc";
+import { clientIp, limited, tooMany } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,6 +27,8 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   const origin = new URL(req.url).origin;
+  const wait = limited(`blink-seal:${clientIp(req)}`, 5);
+  if (wait) return tooMany(wait, ACTION_HEADERS);
   let account = "";
   try {
     account = String(((await req.json()) as { account?: string }).account ?? "");
@@ -34,7 +37,8 @@ export async function POST(req: Request) {
   }
   if (!isWallet(account)) return Response.json({ message: "Connect a Solana wallet first." }, { status: 400, headers: ACTION_HEADERS });
   try {
-    const report = await reportFor(account, 40);
+    // Fast path for Blink clients: a cached report if the wallet was just audited, else a small recent window.
+    const report = await reportFor(account, 20);
     const memo = memoText(payloadOf(report));
     const tx = buildSealTx(account, memo, await latestBlockhash());
     return Response.json(

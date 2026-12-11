@@ -81,8 +81,9 @@ for (const app of APPS) {
 }
 log("sampling Jupiter (no-app baseline + unlabelled apps)");
 const jup = await sample([JUP], bigEnough, PER_APP * 6, 3000);
-const none = jup.filter((s) => attributeApp(s).id === "none").slice(0, PER_APP * 2);
-cohorts.push({ id: "none", name: "No app fee (direct)", source: null, swaps: none });
+// Baseline chosen by ROUTE, not outcome: no third-party transfer and no app program in the transaction.
+const none = jup.filter((s) => { const a = attributeApp(s); return a.id === "none" && a.program === null; }).slice(0, PER_APP * 2);
+cohorts.push({ id: "none", name: "Direct route (no app)", source: null, note: "no third-party transfer and no app program", swaps: none });
 const unl = new Map<string, ParsedSwap[]>();
 for (const s of jup) {
   const a = attributeApp(s);
@@ -141,27 +142,6 @@ await mapLimit(all, 3, async (s) => {
   assessed.set(s.signature, a);
 });
 
-/* ---------- baseline purity: "no app fee" must be confirmed by Coingecko's index ---------- */
-{
-  const base = cohorts.find((c) => c.id === "none");
-  if (base) {
-    const keep: ParsedSwap[] = [];
-    const router: ParsedSwap[] = [];
-    let unverified = 0;
-    for (const s of base.swaps) {
-      const a = assessed.get(s.signature)!;
-      const v = a.sold.valueUsd ?? 0;
-      if (a.reconciliation.status !== "matched" || !v) unverified++;
-      else if ((a.reconciliation.offPoolUsd / v) * 1e4 <= 10) keep.push(s);
-      else router.push(s);
-    }
-    base.swaps = keep;
-    base.name = "No fee (confirmed by Coingecko)";
-    base.note = `${unverified} unreconciled swaps excluded from the baseline`;
-    if (router.length) cohorts.push({ id: "router-fee", name: "Fee inside router (no wallet transfer)", source: null, note: "off-pool value confirmed by Coingecko's index; recipient not visible", swaps: router });
-  }
-}
-
 /* ---------- aggregate ---------- */
 const q = (xs: number[], p: number) => {
   if (!xs.length) return null;
@@ -189,6 +169,8 @@ const rows = cohorts.flatMap((c) =>
       networkBps: bps((a.networkFeeUsd ?? 0) + (a.tipUsd ?? 0)),
       driftBps: bps(a.driftUsd),
       reconciled: a.reconciliation.status,
+      // Venue = the pool DEX Coingecko matched for this swap (falls back to the programs seen in the transaction).
+      venue: a.reconciliation.status === "matched" || a.reconciliation.status === "partial" ? [...new Set(a.reconciliation.pools.map((x) => x.dex))].join(" + ") : a.venues.filter((v) => v !== "Jupiter").join(" + ") || "unknown",
       offPoolBps: a.reconciliation.status === "matched" ? bps(a.reconciliation.offPoolUsd) : null,
       hiddenFeeBps: bps(a.hiddenFeeUsd),
       blockMarkAgeSec: a.blockMark?.ageSec ?? null,
@@ -227,8 +209,21 @@ const apps = cohorts.map((c) => {
     })(),
   };
 });
+const venueMap = new Map<string, { off: number[]; hidden: number[]; n: number }>();
+for (const r of rows) {
+  if (!r.priced || r.offPoolBps === null) continue;
+  const v = venueMap.get(r.venue) ?? { off: [], hidden: [], n: 0 };
+  v.n++;
+  v.off.push(r.offPoolBps);
+  if (r.hiddenFeeBps !== null) v.hidden.push(r.hiddenFeeBps);
+  venueMap.set(r.venue, v);
+}
+const venues = [...venueMap.entries()]
+  .map(([venue, v]) => ({ venue, n: v.n, offPoolBps: r2(median(v.off)), beyondTransfersBps: r2(median(v.hidden)) }))
+  .filter((v) => v.n >= 5)
+  .sort((a, b) => b.n - a.n);
 writeFileSync(
   "study/app-index.json",
-  JSON.stringify({ startedAt, finishedAt: new Date().toISOString(), perApp: PER_APP, minSol: MIN_SOL, method: "see scripts/app-index.ts", apps, rows }, null, 1),
+  JSON.stringify({ startedAt, finishedAt: new Date().toISOString(), perApp: PER_APP, minSol: MIN_SOL, method: "see scripts/app-index.ts", apps, venues, rows }, null, 1),
 );
 console.table(apps.map((a) => ({ app: a.name, n: a.priced, split: a.split, size: a.medianSizeUsd, fee: a.appFeeBps.median, inPool: a.inPoolBps.median, allIn: a.allInBps.median })));

@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, createPrivateKey, createPublicKey, sign as edSign, verify as edVerify, type KeyObject } from "node:crypto";
 import { PublicKey, Transaction, TransactionInstruction } from "@solana/web3.js";
 import type { Report } from "./audit";
 import { runAudit } from "./audit";
@@ -47,14 +47,55 @@ export function digestOf(p: SealPayload): string {
   return createHash("sha256").update(canonical).digest("hex").slice(0, 16);
 }
 
-export function memoText(p: SealPayload): string {
-  return `fillmark:v1 w=${p.w} from=${p.from} to=${p.to} n=${p.n} vol=${p.vol} cost=${p.cost} fee=${p.fee} exec=${p.exec ?? "na"} bps=${p.bps ?? "na"} d=${digestOf(p)}`;
+/* ---- Fillmark attestor: an Ed25519 key that signs only numbers the server computed itself ---- */
+function attestorKey(): KeyObject | null {
+  const pem = process.env.FILLMARK_ATTESTOR_SECRET?.trim();
+  if (!pem) return null;
+  try {
+    return createPrivateKey(Buffer.from(pem, "base64").toString("utf8"));
+  } catch {
+    return null;
+  }
+}
+
+/** Public key (base64, SPKI DER) that verifies Fillmark attestations. Published on /seal pages and in the README. */
+export function attestorPublicKey(): string | null {
+  const fromEnv = process.env.FILLMARK_ATTESTOR_PUBKEY?.trim();
+  if (fromEnv) return fromEnv;
+  const k = attestorKey();
+  return k ? createPublicKey(k).export({ type: "spki", format: "der" }).toString("base64") : null;
+}
+
+const canonicalBytes = (p: SealPayload) => Buffer.from(JSON.stringify(Object.fromEntries(Object.entries(p).sort(([a], [b]) => a.localeCompare(b)))));
+
+export function attest(p: SealPayload): string {
+  const k = attestorKey();
+  if (!k) throw new Error("This deployment has no attestor key configured (FILLMARK_ATTESTOR_SECRET), so it cannot issue seals.");
+  return edSign(null, canonicalBytes(p), k).toString("base64url");
+}
+
+export function verifyAttestation(p: SealPayload, sig: string, publicKeyB64: string | null = attestorPublicKey()): boolean {
+  if (!publicKeyB64 || !sig) return false;
+  try {
+    const pub = createPublicKey({ key: Buffer.from(publicKeyB64, "base64"), format: "der", type: "spki" });
+    return edVerify(null, canonicalBytes(p), pub, Buffer.from(sig, "base64url"));
+  } catch {
+    return false;
+  }
+}
+
+/** Memo = payload fields, self-check digest, and Fillmark's Ed25519 attestation over the payload (`a=`). */
+export function memoText(p: SealPayload, attestation = attest(p)): string {
+  return `fillmark:v1 w=${p.w} from=${p.from} to=${p.to} n=${p.n} vol=${p.vol} cost=${p.cost} fee=${p.fee} exec=${p.exec ?? "na"} bps=${p.bps ?? "na"} d=${digestOf(p)} a=${attestation}`;
 }
 
 export interface ParsedSeal {
   payload: SealPayload;
   digest: string;
+  /** Fields and digest agree (anyone can produce this — not proof on its own). */
   digestValid: boolean;
+  /** Fillmark's attestor signed exactly these numbers (cannot be forged without the attestor key). */
+  attested: boolean;
 }
 
 export function parseMemo(text: string): ParsedSeal | null {
@@ -75,7 +116,7 @@ export function parseMemo(text: string): ParsedSeal | null {
     exec: num("exec"),
     bps: num("bps"),
   };
-  return { payload, digest: f.d, digestValid: digestOf(payload) === f.d };
+  return { payload, digest: f.d, digestValid: digestOf(payload) === f.d, attested: verifyAttestation(payload, f.a ?? "") };
 }
 
 /** Unsigned legacy transaction: one Memo instruction signed by (and paid for by) the audited wallet. */

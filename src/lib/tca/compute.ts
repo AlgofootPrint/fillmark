@@ -71,7 +71,7 @@ export interface SwapAssessment {
   /** Market move between the minute mark and the block before yours. marketCost = drift + execution. */
   driftUsd?: number | null;
   /**
-   * Off-pool value Coingecko's index confirms beyond the wallet's own fee transfers — taken inside a router or on
+   * Off-pool value Coingecko's index confirms beyond the wallet's own fee transfers — taken inside a program (usually the venue's own fee; sometimes a router fee) or on
    * the output side, recipient not visible in the wallet's transfers. Null unless the swap is reconciled.
    */
   hiddenFeeUsd: number | null;

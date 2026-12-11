@@ -270,7 +270,7 @@ function ReportBody({ report }: { report: Report }) {
             {s.feeCheck.n > 0 &&
               ` Cross-check: on the ${s.feeCheck.n} swaps Coingecko also indexed, your transfers account for ${usd(s.feeCheck.transfersUsd)} of ${usd(s.feeCheck.offPoolUsd)} that never reached a pool.`}
             {s.hiddenFeeUsd > 0.005 &&
-              ` The other ${usd(s.hiddenFeeUsd)} was taken outside your own transfers (inside a router or from the output); its recipient isn't visible, so it stays inside the in-pool figure.`}
+              ` The other ${usd(s.hiddenFeeUsd)} was taken inside a program, usually the venue's own fee (launchpads charge protocol and creator fees), sometimes a router fee or token tax. Its recipient isn't visible, so it stays inside the in-pool figure.`}
           </p>
           {partsTotal > 0 ? (
             <>

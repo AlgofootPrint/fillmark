@@ -48,8 +48,8 @@ function ProofStrip() {
   const idx = appIndex();
   if (!s) return null;
   const labelled = idx?.apps.filter((a) => a.priced >= 10 && a.source) ?? [];
-  // Coingecko-confirmed value that never reached a pool, for labelled apps with ≥10 reconciled swaps.
-  const fees = labelled.filter((a) => (a.reconciled ?? 0) >= 10 && a.offPoolBps != null).map((a) => a.offPoolBps as number);
+  // What labelled apps take, exact from transfers (apps whose fee isn't a visible transfer are left out).
+  const fees = labelled.map((a) => a.appFeeBps.median ?? 0).filter((x) => x >= 10);
   const total = idx?.apps.reduce((t, a) => t + a.priced, 0) ?? 0;
   const offShare = s.offPoolFeeRate.n ? (s.offPoolFeeRate.over0_5pct / s.offPoolFeeRate.n) * 100 : 0;
   return (
@@ -60,9 +60,9 @@ function ProofStrip() {
             {Math.round(Math.min(...fees))}–{Math.round(Math.max(...fees))}
             <small> bps</small>
           </span>
-          <Meter from={Math.min(...fees)} value={Math.max(...fees)} max={300} cells={20} label={`${Math.round(Math.min(...fees))} to ${Math.round(Math.max(...fees))} bps never reached a pool, on a 300 bps scale`} />
+          <Meter from={Math.min(...fees)} value={Math.max(...fees)} max={200} cells={20} label={`Labelled apps take ${Math.round(Math.min(...fees))} to ${Math.round(Math.max(...fees))} bps, on a 200 bps scale`} />
           <span className="proof-small">
-            of each swap never reached a pool through {fees.length} labelled trading apps, confirmed by Coingecko&apos;s trade index ({total} real swaps).
+            what {fees.length} labelled trading apps take per swap, measured on {total} real swaps.
           </span>
           <span className="proof-cta">What apps really cost →</span>
         </Link>

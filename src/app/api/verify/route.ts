@@ -1,5 +1,6 @@
 import { verifySwap } from "@/lib/verify";
 import { ReplayMiss } from "@/lib/http";
+import { clientIp, limited, tooMany } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -7,6 +8,8 @@ export const dynamic = "force-dynamic";
 /** GET /api/verify?sig=<tx signature>&wallet=<address> — recompute one swap live with every input attached. */
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const wait = limited(`verify:${clientIp(req)}`, 20);
+  if (wait) return tooMany(wait);
   try {
     const { status, body } = await verifySwap(url.searchParams.get("sig") ?? "", url.searchParams.get("wallet") ?? "");
     return Response.json(body, { status, headers: { "cache-control": "no-store" } });

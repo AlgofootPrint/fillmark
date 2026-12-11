@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTransaction } from "@/lib/solana/rpc";
-import { parseMemo } from "@/lib/seal";
+import { attestorPublicKey, parseMemo } from "@/lib/seal";
 import { bps, day, short, usd } from "@/lib/format";
 import { Meter } from "@/components/Meter";
 
@@ -45,7 +45,8 @@ export default async function SealPage({ params }: { params: Promise<{ sig: stri
           <div className="panel bracket" style={{ marginBottom: 16 }}>
             <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginBottom: 12 }}>
               <span className={`badge ${signedByWallet ? "badge-ok" : "badge-leak"}`}>{signedByWallet ? "signed by the audited wallet" : "not signed by this wallet"}</span>
-              <span className={`badge ${seal.digestValid ? "badge-ok" : "badge-leak"}`}>{seal.digestValid ? "digest matches the numbers" : "digest mismatch"}</span>
+              <span className={`badge ${seal.attested ? "badge-ok" : "badge-leak"}`}>{seal.attested ? "attested by Fillmark" : "not attested by Fillmark"}</span>
+              <span className={`badge ${seal.digestValid ? "badge-muted" : "badge-leak"}`}>{seal.digestValid ? "digest self-consistent" : "digest mismatch"}</span>
             </div>
             {seal.payload.bps !== null && <Meter value={seal.payload.bps} max={1000} cells={20} size="md" label={`${seal.payload.bps} bps of a 1000 bps scale`} />}
             <dl className="seal-dl">
@@ -76,8 +77,10 @@ export default async function SealPage({ params }: { params: Promise<{ sig: stri
             </dl>
           </div>
           <p className="muted" style={{ fontSize: 14 }}>
-            Only the wallet above could have signed this memo, so it published these numbers itself. The digest is a SHA-256 of the fields shown; anyone
-            can recompute it. Re-run the audit for the same window to compare.
+            Two signatures make this a proof. The wallet&apos;s transaction signature shows it published the memo. Fillmark&apos;s Ed25519 attestation (
+            <code>a=</code> in the memo) shows Fillmark computed exactly these numbers; it verifies against the attestor public key{" "}
+            <code style={{ wordBreak: "break-all" }}>{attestorPublicKey() ?? "not configured"}</code>. The digest alone is only a self-check anyone could
+            compute.
           </p>
         </>
       )}

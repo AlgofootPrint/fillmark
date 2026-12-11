@@ -21,6 +21,7 @@
  "executionUsd": 515.9474571923852,
  "appFeeUsd": 133.80889749142688,
  "inPoolUsd2": 382.1385597009583,
+ "hiddenFeeUsd": 21.720359250260067,
  "feeCheck": {
   "n": 21,
   "transfersUsd": 70.17043133080362,

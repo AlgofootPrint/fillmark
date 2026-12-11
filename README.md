@@ -1,5 +1,7 @@
 # Fillmark
 
+**Live: [fillmark.vercel.app](https://fillmark.vercel.app)** · [recorded demo](https://fillmark.vercel.app/report?demo=1) · [for judges](https://fillmark.vercel.app/judges) · [app cost index](https://fillmark.vercel.app/apps)
+
 **You saw one price. You got another.** Fillmark measures what Solana trading apps really cost. That means fees as they actually leave your wallet, not the advertised rate, plus price impact and network cost, from real swaps and Coingecko data. Two surfaces:
 
 - **App cost index (`/apps`):** every major trading app measured with the same method on recent real swaps, ranked by the fee each app takes, with what never reached a pool measured per venue from Coingecko's trade index.

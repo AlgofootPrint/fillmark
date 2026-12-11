@@ -25,7 +25,9 @@ export default function AppsPage() {
       </div>
     );
   }
-  const apps = idx.apps.filter((a) => a.priced >= 10);
+  // Adapters DefiLlama marks dead aren't ranked: their listed wallets may no longer be the app's fee wallets.
+  const dead = idx.apps.filter((a) => a.priced >= 10 && /dead/i.test(a.note ?? ""));
+  const apps = idx.apps.filter((a) => a.priced >= 10 && !dead.includes(a));
   const missing = idx.apps.filter((a) => a.priced < 10);
   // Apps are ranked ONLY on what they visibly take: transfers from the trader's wallet to the app's side, exact from the transaction.
   // Value that never reached a pool beyond those transfers is mostly the venue's own fee (e.g. launchpad protocol/creator fees),
@@ -42,6 +44,7 @@ export default function AppsPage() {
     return [...m.entries()].sort((x, y) => y[1] - x[1]).slice(0, 2).map(([v, n]) => `${venueName(v)} ${Math.round((n / rs.length) * 100)}%`).join(" · ");
   };
   const venues = (idx.venues ?? []).filter((v) => v.n >= 5);
+  const traders = (id: string) => new Set(idx.rows.filter((r) => r.cohort === id && r.priced).map((r) => r.wallet)).size;
   const total = idx.apps.reduce((s, a) => s + a.priced, 0);
   const baseline = apps.find((a) => a.id === "none");
 
@@ -90,7 +93,10 @@ export default function AppsPage() {
                         {a.note ? ` · ${a.note}` : ""}
                       </div>
                     </td>
-                    <td className="r num" data-label="Swaps">{a.priced}</td>
+                    <td className="r num" data-label="Swaps">
+                      {a.priced}
+                      <div className="muted" style={{ fontSize: 12 }}>{traders(a.id)} traders</div>
+                    </td>
                     <td className="r num hide-sm" data-label="Median size">{compactUsd(a.medianSizeUsd)}</td>
                     <td className="c-gap">
                       <StackMeter cells={20} fee={fee} pool={0} max={scaleMax} label={`App fee ${fmt(a.appFeeBps.median)} at the median`} />
@@ -202,6 +208,12 @@ export default function AppsPage() {
               </li>
             )}
             <li>Labels come only from DefiLlama&apos;s public fee adapters. Anything else is shown by its top fee wallet, never guessed.</li>
+            {dead.map((d) => (
+              <li key={d.id}>
+                {d.name} is not ranked: DefiLlama marks its fee adapter dead, and its listed wallet now receives about {fmt(d.appFeeBps.median)} on{" "}
+                {d.priced} swaps, so it may no longer be {d.name}&apos;s fee wallet.
+              </li>
+            ))}
             {missing.length > 0 && <li>Too few qualifying swaps to rank: {missing.map((m) => `${m.name} (${m.priced})`).join(", ")}.</li>}
             <li>
               Re-run with <code>npm run app-index</code>. Each row can be recomputed at <code>/api/verify</code>.

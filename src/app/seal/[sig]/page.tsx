@@ -54,7 +54,7 @@ export default async function SealPage({ params }: { params: Promise<{ sig: stri
               <dd className="num">
                 <Link href={`/report?wallet=${seal.payload.w}`}>{short(seal.payload.w, 8)}</Link>
               </dd>
-              <dt>Window</dt>
+              <dt>Swaps covered</dt>
               <dd>{day(seal.payload.from)} – {day(seal.payload.to)}</dd>
               <dt>Priced swaps</dt>
               <dd className="num">{seal.payload.n}</dd>

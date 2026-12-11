@@ -27,11 +27,13 @@ const cents = (x: number) => Math.round(x * 100) / 100;
 
 export function payloadOf(report: Report): SealPayload {
   const s = report.summary;
+  // from/to = the first and last priced swap actually covered, not the requested window, so a quick seal can't look like a month.
+  const times = report.rows.filter((r) => r.priced).map((r) => r.blockTime);
   return {
     v: 1,
     w: report.wallet,
-    from: report.window.from,
-    to: report.window.to,
+    from: times.length ? Math.min(...times) : report.window.from,
+    to: times.length ? Math.max(...times) : report.window.to,
     n: s.priced,
     vol: cents(s.volumeUsd),
     cost: cents(s.totalCostUsd),

@@ -98,7 +98,14 @@ export function attributeApp(swap: Pick<ParsedSwap, "programs" | "feeTransfers" 
   const total = fees.reduce((s, f) => s + f.lamports, 0);
   const recipients = [...fees].sort((a, b) => b.lamports - a.lamports).map((f) => ({ ...f, share: total ? f.lamports / total : 0 }));
   const program = swap.programs.find((p) => !INFRA.has(p)) ?? null;
-  const byWallet = APPS.find((a) => fees.some((f) => a.feeWallets.includes(f.to)) || tokenFees.some((f) => a.feeWallets.includes(f.to)));
+  // A fee wallet identifies the app only if it receives the majority of the fee: tools and bots that send a token amount to a
+  // well-known app wallet must not be counted as that app's trades.
+  const ownShare = (a: (typeof APPS)[number]) => {
+    const sol = total ? fees.filter((f) => a.feeWallets.includes(f.to)).reduce((s, f) => s + f.lamports, 0) / total : 0;
+    const tok = tokenFees.length ? tokenFees.filter((f) => a.feeWallets.includes(f.to)).length / tokenFees.length : 0;
+    return Math.max(sol, tok);
+  };
+  const byWallet = APPS.find((a) => ownShare(a) >= 0.5);
   const byProgram = APPS.find((a) => a.programs.some((p) => swap.programs.includes(p)));
   // A labelled router program is the app that executed the trade; a fee wallet can be shared or stale (e.g. a dead adapter's
   // wallet paid inside another app's router), so the program wins when both match.

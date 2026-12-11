@@ -86,32 +86,33 @@ Coingecko's token OHLCV picks a token's "most liquid pool" by *reported reserve*
 
 Coingecko's trade index can also miss a hop of a multi-hop route (for example token → X → cbBTC → SOL, where the final hop is absent). A naive reconciliation turns that into an impossible negative fee. Fillmark checks that the route closes (every intermediate token nets to zero) and that the fee share is plausible. Otherwise it marks the swap *partial*.
 
-### App cost index: 288 real swaps, measured 2026-12-11
+### App cost index: 316 real swaps, measured 2026-12-11
 
-`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps for the baseline, with at most 3 swaps per trader so one heavy wallet or bot can't set an app's median. Every swap is measured with the report's method and reconciled against Coingecko's wallet trade index. If a labelled router program executed the trade, the trade belongs to that app even when a fee wallet listed for another app is paid.
+`npm run app-index` samples recent swaps of at least 0.5 SOL through each labelled app's fee wallets, plus recent Jupiter swaps for the baseline, with at most 3 swaps per trader so one heavy wallet or bot can't set an app's median. Every swap is measured with the report's method and reconciled against Coingecko's wallet trade index. If a labelled router program executed the trade, the trade belongs to that app; otherwise an app's listed fee wallet must receive the majority of the fee (a tool sending a token amount to a well-known app wallet is not that app).
 
-- **Apps are ranked only on the fee they take**: SOL or token transfers from the wallet to third parties inside the swap, at the top level or from the transaction's own entry program. Route legs inside aggregators and AMMs are excluded. Labelled apps: **11–143 bps** at the median (BullX: almost nothing visible as a transfer). Medians move between snapshots as the mix of traders changes; the p25–p75 range is shown for that reason.
+- **Apps are ranked only on the fee they take**: SOL or token transfers from the wallet to third parties inside the swap, at the top level or from the transaction's own entry program. Route legs inside aggregators and AMMs are excluded. Labelled apps: **100–129 bps** at the median. BullX is not ranked: DefiLlama marks its adapter dead and its listed wallet now receives about 1 bps, so it may no longer be BullX's fee wallet. Medians move between snapshots as the mix of traders changes; the p25–p75 range is shown for that reason.
 - **The rest that never reached a pool is mostly the venue's fee, so it is reported per venue.** Coingecko's index shows what each swap actually put into the pool. Beyond the app fee, the remainder tracks the venue, not the app: about 94 bps on PumpSwap and 122 bps on Pump.fun, consistent with the protocol and creator fees they take inside their own programs, and none on Meteora. An earlier version of this index charged that to the apps; an independent review caught it, and this is the corrected method.
-- **The baseline is chosen by route, not by result**: Jupiter swaps with no third-party transfer and no app program (24 swaps; 0 bps never reached a pool).
+- **The baseline is chosen by route, not by result**: Jupiter swaps with no third-party transfer and no app program (39 swaps; 5 bps never reached a pool).
 
 | App | Swaps (traders) | App fee (median, p25–p75) | Where it traded | In-pool, indicative | Label |
 |---|---:|---|---|---:|---|
-| Direct route (no app) | 24 (20) | 0 bps (0–0) | PumpSwap 46% · Orca 12% | 100 bps | baseline: chosen by route |
-| BullX | 40 (31) | 1 bps (1–1) | PumpSwap 100% | 161 bps | DefiLlama fee adapter |
-| Bloom | 40 (33) | 11 bps (7–21) | PumpSwap 92% · Pump.fun 2% | 173 bps | DefiLlama fee adapter |
-| Unlabelled · KfHb…zMFQ | 23 (20) | 45 bps (40–45) | Pump.fun + Orca + Meteora DLMM 14% · Meteora DLMM + Orca + PumpSwap 14% | 200 bps | unlabelled, by fee wallet |
+| Direct route (no app) | 39 (36) | 0 bps (0–0) | PumpSwap 64% · Meteora DLMM 13% | 100 bps | baseline: chosen by route |
+| Unlabelled · KfHb…zMFQ | 44 (37) | 45 bps (40–45) | Orca + Pump.fun 14% · PumpSwap + meteora-dlmm-pro + Orca 10% | 214 bps | unlabelled, by fee wallet |
 | Axiom | 27 (26) | 100 bps (100–100) | PumpSwap 56% · Pump.fun 44% | 735 bps | DefiLlama fee adapter |
-| Telemetry | 38 (18) | 100 bps (99–100) | Pump.fun 26% · PumpSwap 16% | 550 bps | DefiLlama fee adapter |
+| Telemetry | 39 (19) | 100 bps (92–100) | Pump.fun 23% · PumpSwap 13% | 226 bps | DefiLlama fee adapter |
 | Banana Gun | 22 (16) | 102 bps (100–115) | PumpSwap 45% · Meteora DLMM 9% | 305 bps | DefiLlama fee adapter |
-| Photon | 38 (20) | 120 bps (102–157) | Pump.fun 21% · Meteora DLMM 13% | 287 bps | DefiLlama fee adapter |
-| Maestro | 36 (26) | 143 bps (110–180) | Pump.fun 25% · PumpSwap 17% | 518 bps | DefiLlama fee adapter |
+| Photon | 31 (14) | 102 bps (101–120) | Pump.fun 29% · Meteora DLMM 13% | 262 bps | DefiLlama fee adapter |
+| Bloom | 37 (22) | 119 bps (105–148) | Pump.fun 27% · PumpSwap 22% | 498 bps | DefiLlama fee adapter |
+| Maestro | 37 (25) | 129 bps (108–155) | PumpSwap 27% · Pump.fun 24% | 494 bps | DefiLlama fee adapter |
 
 | Venue (pool DEX) | Swaps confirmed | Never reached a pool (median) | Of which beyond the app fee |
 |---|---:|---:|---:|
-| PumpSwap | 121 | 95 bps | 94 bps |
-| Pump.fun | 40 | 222 bps | 122 bps |
-| Meteora DLMM | 9 | 100 bps | 0 bps |
-| Meteora DAMM v2 | 5 | 102 bps | 0 bps |
+| PumpSwap | 114 | 95 bps | 94 bps |
+| Pump.fun | 49 | 222 bps | 122 bps |
+| Raydium AMM | 13 | 111 bps | 0 bps |
+| Meteora DLMM | 12 | 100 bps | 0 bps |
+| Meteora DLMM + PumpSwap | 6 | 102 bps | 0 bps |
+| Raydium LaunchLab | 5 | 106 bps | 0 bps |
 
 Apps with fewer than 10 qualifying swaps are not ranked: none. Per-swap rows (with venue) are in `study/app-index.json`, and any row can be recomputed at `/api/verify`.
 

@@ -97,3 +97,15 @@ describe("attribution precedence", () => {
     expect(a.ownCutLamports).toBe(0); // the BullX-listed wallet is not counted as Axiom's own cut
   });
 });
+
+describe("fee-wallet attribution needs the majority of the fee", () => {
+  const BLOOM = "7HeD6sLLqAnKVRuSfc1Ko3BSPMNKWgGTiWLKXJF31vKM";
+  it("a token amount to an app's wallet does not make the trade that app's", () => {
+    const a = attributeApp({ programs: [], feeTransfers: [{ to: "2nyhqdwKcJZR2vcqCyrYsaPVdAnFoJjiksCXJ7hfEYgD", lamports: 1_000_000 }, { to: BLOOM, lamports: 100_000 }] as never });
+    expect(a.id).not.toBe("bloom");
+  });
+  it("the app's wallet taking most of the fee does", () => {
+    const a = attributeApp({ programs: [], feeTransfers: [{ to: BLOOM, lamports: 900_000 }, { to: "2nyhqdwKcJZR2vcqCyrYsaPVdAnFoJjiksCXJ7hfEYgD", lamports: 100_000 }] as never });
+    expect(a.id).toBe("bloom");
+  });
+});

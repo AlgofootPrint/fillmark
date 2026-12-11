@@ -64,6 +64,6 @@ export interface AppIndex {
   minSol?: number;
   apps: AppIndexApp[];
   venues?: { venue: string; n: number; offPoolBps: number | null; beyondTransfersBps: number | null }[];
-  rows: { cohort: string; priced: boolean; venue?: string; offPoolBps: number | null; hiddenFeeBps: number | null }[];
+  rows: { cohort: string; priced: boolean; wallet?: string; venue?: string; offPoolBps: number | null; hiddenFeeBps: number | null }[];
 }
 export const appIndex = () => read<AppIndex>("study/app-index.json");

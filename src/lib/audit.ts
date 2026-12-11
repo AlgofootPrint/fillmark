@@ -86,7 +86,14 @@ export async function* runAudit(opts: AuditOptions): AsyncGenerator<AuditEvent> 
     const skipped: SkippedTx[] = [];
     let done = 0;
     const parsed = await mapLimit(sigs, 4, async (s) => {
-      const r = parseSwap(await getTransaction(s.signature), wallet, s.signature);
+      let r: ReturnType<typeof parseSwap>;
+      try {
+        r = parseSwap(await getTransaction(s.signature), wallet, s.signature);
+      } catch (e) {
+        // One unreadable transaction must not sink the report; it is listed, never counted.
+        if (e instanceof ReplayMiss) throw e;
+        r = { skipped: { signature: s.signature, blockTime: s.blockTime, reason: "unavailable" } } as ReturnType<typeof parseSwap>;
+      }
       done++;
       return r;
     });
@@ -95,6 +102,12 @@ export async function* runAudit(opts: AuditOptions): AsyncGenerator<AuditEvent> 
     for (const r of parsed) r.swap ? swaps.push(r.swap) : skipped.push(r.skipped!);
     const failed = skipped.filter((s) => s.reason === "failed" && (s.venues?.length ?? 0) > 0);
 
+    const unavailable = skipped.filter((s) => s.reason === "unavailable").length;
+    if (unavailable) notes.push(`${unavailable} transaction(s) could not be read from Solana RPC (rate limit) and are not included. Re-run to include them.`);
+    if (!swaps.length && unavailable > sigs.length / 2) {
+      yield { type: "error", code: "rpc-busy", message: "Solana's public RPC is rate-limiting us right now, so this wallet's history could not be read. Please try again in a minute." };
+      return;
+    }
     if (!swaps.length) {
       yield { type: "error", code: "no-swaps", message: `Found ${sigs.length} transactions but no token swaps in the last ${windowDays} days.` };
       return;

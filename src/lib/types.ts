@@ -42,7 +42,9 @@ export type SkipReason =
   | "failed"
   | "not-a-swap"
   | "multi-asset"
-  | "not-found";
+  | "not-found"
+  /** The RPC could not return it (rate-limited or pruned). Not counted as a swap or as a cost. */
+  | "unavailable";
 
 export interface SkippedTx {
   signature: string;

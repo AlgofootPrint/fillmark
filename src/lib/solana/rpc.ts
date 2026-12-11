@@ -18,6 +18,15 @@ function historyUrl(): string {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// Solana's public archive allows ~40 calls per method per 10 s per IP: space our calls to it ~280 ms apart.
+let archiveNext = 0;
+async function archiveSlot(): Promise<void> {
+  const now = Date.now();
+  const at = Math.max(now, archiveNext);
+  archiveNext = at + 280;
+  if (at > now) await sleep(at - now);
+}
+
 export class RpcError extends Error {}
 
 async function call<T>(method: string, params: unknown[], attempts = 6, url = rpcUrl()): Promise<T> {
@@ -25,6 +34,7 @@ async function call<T>(method: string, params: unknown[], attempts = 6, url = rp
   for (let i = 0; i < attempts; i++) {
     try {
       const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
+      if (url === ARCHIVE_RPC) await archiveSlot();
       // fixtureKey excludes the RPC URL so provider keys embedded in it never reach fixtures.
       const res = await fetchJson<{ result?: T; error?: { message: string } }>("rpc", url, {
         method: "POST",

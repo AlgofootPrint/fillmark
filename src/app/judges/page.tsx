@@ -107,6 +107,10 @@ export default function Judges() {
       quote: "It works end to end, and a judge can run it from the README.",
       evidence: [
         "Live mode audits any wallet. Replay mode serves the recorded demo with no keys.",
+        <>
+          A real seal on Solana mainnet, signed by the audited wallet and attested by Fillmark: 
+          <a href="/seal/5tAeRqaiyW7TugMYpWKJEZtwNicBUjtd4SfPwUT243U5xYWibwm3KDnossZoMNXiNgZFz95yAfZpXE97g6KE2epp">open the seal</a> (10 priced swaps, $1.65 · 88 bps).
+        </>,
         `${DRILLS.length} failure drills plus unit tests run offline. Missing data is never zero-filled.`,
         "Every number in the UI links to its source: Solscan, the Coingecko pool and the candle timestamp.",
       ],
@@ -118,7 +122,7 @@ export default function Judges() {
         "Decodes raw mainnet transactions (v0 and v1, lookup tables) through RPC and nets every token account the wallet owns, independent of route or DEX.",
         "Separates network fees, Jito tips and refundable rent, and merges wrapped SOL. Read-only wallet connect via injected Solana wallets.",
         "A Solana Action (Blink) at /audit: shared on X, one tap passes the viewer's wallet and opens their report, with no transaction to sign (spec headers, actions.json, tested).",
-        "Seal: the audited wallet signs a Memo transaction recording its execution score, co-signed by Fillmark's Ed25519 attestor over exactly those numbers; /seal/<tx> reads it back from mainnet and checks the wallet signer and the attestation (forged memos fail, tested). Attestor public key (Ed25519, SPKI DER, base64): MCowBQYDK2VwAyEAXVNjHjdOdZblQhQEMUqzZ60UjIsRRDq5SFkPUn/xQl8=. Simulated on mainnet (scripts/simulate-seal.ts): Memo program success, “Signed by” the wallet. Also a transaction-type Blink at /seal.",
+        "Seal: the audited wallet signs a Memo transaction recording its execution score, co-signed by Fillmark's Ed25519 attestor over exactly those numbers; /seal/<tx> reads it back from mainnet and checks the wallet signer and the attestation (forged memos fail, tested). Attestor public key (Ed25519, SPKI DER, base64): MCowBQYDK2VwAyEAXVNjHjdOdZblQhQEMUqzZ60UjIsRRDq5SFkPUn/xQl8=. Live on mainnet: a real seal (10 priced swaps, $1.65 · 88 bps) at fillmark.vercel.app/seal/5tAeRqaiyW…, verified as signed by the audited wallet and attested by Fillmark. Also a transaction-type Blink at /seal.",
       ],
     },
     {

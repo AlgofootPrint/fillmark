@@ -2177,3 +2177,24 @@ pre.calc {
 .demo-video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-2); overflow: hidden; border: 1px solid var(--rule); background: #000; }
 .demo-video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; object-fit: contain; }
 @media (max-width: 720px) { .demo-video { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+
+/* home link: icon + label on desktop, icon only on phones */
+.head-nav a.nav-home { display: inline-flex; align-items: center; gap: 6px; }
+.nav-home svg { flex: none; }
+@media (max-width: 640px) {
+  .head-nav a.nav-home { width: 32px; height: 32px; justify-content: center; border: 1px solid var(--rule); border-radius: 50%; }
+  .head-nav a.nav-home[aria-current="page"] { text-decoration: none; border-color: var(--green); color: var(--green-ink); }
+  .nav-home-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 430px) {
+  .site-head .head-nav { gap: 8px; }
+  .head-nav a.nav-home { width: 28px; height: 28px; }
+}
+.label-short { display: none; }
+@media (max-width: 430px) {
+  .head-nav .label-long { display: none; }
+  .head-nav .label-short { display: inline; }
+}
+@media (max-width: 380px) {
+  .brand .brand-word { display: none; }
+}

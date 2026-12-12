@@ -48,7 +48,7 @@ export function WalletForm({ compact = false }: { compact?: boolean }) {
     setError(null);
     const found = findWallet();
     if (!found) {
-      setError("No Solana wallet extension found. Paste an address instead — Fillmark only reads public onchain data.");
+      setError("No Solana wallet extension found. Paste an address instead — Slipmark only reads public onchain data.");
       return;
     }
     try {

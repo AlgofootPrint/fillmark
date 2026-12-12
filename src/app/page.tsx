@@ -29,7 +29,7 @@ function WorkedExample() {
       <figcaption id="ex-cap" style={{ marginTop: 12, fontSize: 14.5, color: "var(--ink-2)" }}>
         <span className="num">2.02 SOL</span> in, <span className="num">1,000</span> tokens out. At the mark that is{" "}
         <span className="num">$404.00</span> for <span className="num">$390.00</span> of tokens — a{" "}
-        <strong className="num">$14.00</strong> gap, <span className="num">347 bps</span>. Fillmark does this for every swap, then
+        <strong className="num">$14.00</strong> gap, <span className="num">347 bps</span>. Slipmark does this for every swap, then
         asks Coingecko&apos;s trade index how much of the gap ever reached a pool.
       </figcaption>
     </figure>
@@ -68,10 +68,10 @@ function ProofStrip() {
         </Link>
       )}
       <Link href="/findings" className="proof-item">
-        <span className="proof-big display">{s.coverage.fillmark.pct}%</span>
+        <span className="proof-big display">{s.coverage.slipmark.pct}%</span>
         <span className="pm-row">
-          <Meter value={s.coverage.fillmark.pct ?? 0} max={100} cells={20} tone="green" label={`Fillmark priced ${s.coverage.fillmark.pct}%`} />
-          <span className="pm-cap">Fillmark</span>
+          <Meter value={s.coverage.slipmark.pct ?? 0} max={100} cells={20} tone="green" label={`Slipmark priced ${s.coverage.slipmark.pct}%`} />
+          <span className="pm-cap">Slipmark</span>
         </span>
         <span className="pm-row">
           <Meter value={s.coverage.baseline.pct ?? 0} max={100} cells={20} label={`Coingecko default pool priced ${s.coverage.baseline.pct}%`} />
@@ -112,7 +112,7 @@ export default function Home() {
             What your trading app <em>really costs.</em>
           </h1>
           <p className="hero-lede">
-            Fillmark reads your onchain swaps, finds the fees your app took inside each transaction, and measures what the trade cost against the
+            Slipmark reads your onchain swaps, finds the fees your app took inside each transaction, and measures what the trade cost against the
             Coingecko price just before it landed. Every number links to its source. <Link href="/apps">Compare 9 apps measured on real swaps →</Link>
           </p>
           <WalletForm />
@@ -130,7 +130,7 @@ export default function Home() {
             <h2 className="display">The mark, the fill, the proof.</h2>
           </div>
           <p>
-            Transaction cost analysis is standard on trading desks: benchmark every execution against the arrival price. Fillmark brings it to
+            Transaction cost analysis is standard on trading desks: benchmark every execution against the arrival price. Slipmark brings it to
             any Solana wallet — no sign-up, no signing, nothing to trust blindly.
           </p>
         </div>
@@ -180,7 +180,7 @@ export default function Home() {
             <thead>
               <tr>
                 <th scope="col">Coingecko API endpoint</th>
-                <th scope="col">What Fillmark uses it for</th>
+                <th scope="col">What Slipmark uses it for</th>
               </tr>
             </thead>
             <tbody>

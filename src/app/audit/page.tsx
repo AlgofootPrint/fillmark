@@ -7,7 +7,7 @@ import { bps, usd } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Audit my fills — Fillmark",
+  title: "Audit my fills — Slipmark",
   description: "Shareable Blink: audit any Solana wallet's execution quality against Coingecko arrival prices.",
 };
 

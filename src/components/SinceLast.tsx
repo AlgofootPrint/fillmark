@@ -6,7 +6,7 @@ import { bps, day, usd } from "@/lib/format";
 
 /**
  * "Since your last check": each live report is remembered in this browser (per wallet, nothing leaves the device).
- * On the next check, Fillmark shows what changed: new swaps, what they cost, and which app took fees on them.
+ * On the next check, Slipmark shows what changed: new swaps, what they cost, and which app took fees on them.
  */
 interface Snapshot {
   at: number;
@@ -14,7 +14,7 @@ interface Snapshot {
   weightedBps: number | null;
   sigs: string[];
 }
-const KEY = (w: string) => `fillmark:last:${w}`;
+const KEY = (w: string) => `slipmark:last:${w}`;
 
 export function SinceLast({ report }: { report: Report }) {
   const [prev, setPrev] = useState<Snapshot | null>(null);
@@ -42,7 +42,7 @@ export function SinceLast({ report }: { report: Report }) {
   if (!prev)
     return (
       <p className="since since-first">
-        <span className="since-dot" aria-hidden /> Saved on this device. Check this wallet again later and Fillmark shows what your new trades cost and
+        <span className="since-dot" aria-hidden /> Saved on this device. Check this wallet again later and Slipmark shows what your new trades cost and
         which apps took fees on them.
       </p>
     );

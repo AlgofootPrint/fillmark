@@ -5,7 +5,7 @@ import { bps, day, short, usd } from "@/lib/format";
 import { Meter } from "@/components/Meter";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Sealed execution score — Fillmark" };
+export const metadata = { title: "Sealed execution score — Slipmark" };
 
 /** Reads a seal straight from Solana: the memo, who signed it, and whether its digest matches its numbers. */
 export default async function SealPage({ params }: { params: Promise<{ sig: string }> }) {
@@ -34,8 +34,8 @@ export default async function SealPage({ params }: { params: Promise<{ sig: stri
       <div className="eyebrow">Sealed on Solana</div>
       {!seal ? (
         <>
-          <h1 className="display" style={{ fontSize: 44, margin: "12px 0 16px" }}>No Fillmark seal here.</h1>
-          <p className="notice err">{error ?? "The memo is not a Fillmark seal."}</p>
+          <h1 className="display" style={{ fontSize: 44, margin: "12px 0 16px" }}>No Slipmark seal here.</h1>
+          <p className="notice err">{error ?? "The memo is not a Slipmark seal."}</p>
         </>
       ) : (
         <>
@@ -45,7 +45,7 @@ export default async function SealPage({ params }: { params: Promise<{ sig: stri
           <div className="panel bracket" style={{ marginBottom: 16 }}>
             <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginBottom: 12 }}>
               <span className={`badge ${signedByWallet ? "badge-ok" : "badge-leak"}`}>{signedByWallet ? "signed by the audited wallet" : "not signed by this wallet"}</span>
-              <span className={`badge ${seal.attested ? "badge-ok" : "badge-leak"}`}>{seal.attested ? "attested by Fillmark" : "not attested by Fillmark"}</span>
+              <span className={`badge ${seal.attested ? "badge-ok" : "badge-leak"}`}>{seal.attested ? "attested by Slipmark" : "not attested by Slipmark"}</span>
               <span className={`badge ${seal.digestValid ? "badge-muted" : "badge-leak"}`}>{seal.digestValid ? "digest self-consistent" : "digest mismatch"}</span>
             </div>
             {seal.payload.bps !== null && <Meter value={seal.payload.bps} max={1000} cells={20} size="md" label={`${seal.payload.bps} bps of a 1000 bps scale`} />}
@@ -77,8 +77,8 @@ export default async function SealPage({ params }: { params: Promise<{ sig: stri
             </dl>
           </div>
           <p className="muted" style={{ fontSize: 14 }}>
-            Two signatures make this a proof. The wallet&apos;s transaction signature shows it published the memo. Fillmark&apos;s Ed25519 attestation (
-            <code>a=</code> in the memo) shows Fillmark computed exactly these numbers; it verifies against the attestor public key{" "}
+            Two signatures make this a proof. The wallet&apos;s transaction signature shows it published the memo. Slipmark&apos;s Ed25519 attestation (
+            <code>a=</code> in the memo) shows Slipmark computed exactly these numbers; it verifies against the attestor public key{" "}
             <code style={{ wordBreak: "break-all" }}>{attestorPublicKey() ?? "not configured"}</code>. The digest alone is only a self-check anyone could
             compute.
           </p>

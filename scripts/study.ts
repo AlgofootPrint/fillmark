@@ -1,7 +1,7 @@
 /**
- * Baseline study: Fillmark vs. the obvious benchmark, over real wallets.
+ * Baseline study: Slipmark vs. the obvious benchmark, over real wallets.
  *   baseline = Coingecko token OHLCV (Coingecko picks the "most liquid pool")
- *   fillmark = pool OHLCV from the token's highest-24h-volume pools, with fallback
+ *   slipmark = pool OHLCV from the token's highest-24h-volume pools, with fallback
  * Same swaps, same arrival rule (close of the minute before the trade), same 30-min staleness limit.
  * Writes study/results.json — every swap row can be re-checked at /api/verify.
  */
@@ -11,7 +11,7 @@ if (existsSync(".env.local"))
     const m = line.match(/^([A-Z_]+)=(.*)$/);
     if (m && m[2].trim() && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
   }
-process.env.FILLMARK_MODE ??= "live";
+process.env.SLIPMARK_MODE ??= "live";
 
 const { runAudit } = await import("../src/lib/audit");
 const { DefaultPoolBook } = await import("../src/lib/tca/prices");
@@ -57,7 +57,7 @@ for (const wallet of list) {
       sold: { mint: r.sold.mint, symbol: r.sold.symbol, amount: r.sold.amount },
       bought: { mint: r.bought.mint, symbol: r.bought.symbol, amount: r.bought.amount },
       valueInUsd: r.sold.valueUsd,
-      fillmark: {
+      slipmark: {
         priced: r.priced,
         reason: r.unpricedReason ?? null,
         markSold: r.sold.arrival?.priceUsd ?? null,
@@ -88,14 +88,14 @@ type Row = (typeof swapRows)[number] & Record<string, any>; // eslint-disable-li
 const rows = swapRows as Row[];
 const n = rows.length;
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 1000) / 10 : null);
-const fmPriced = rows.filter((r) => r.fillmark.priced);
+const fmPriced = rows.filter((r) => r.slipmark.priced);
 const basePriced = rows.filter((r) => r.baseline.priced);
-const both = rows.filter((r) => r.fillmark.priced && r.baseline.priced);
+const both = rows.filter((r) => r.slipmark.priced && r.baseline.priced);
 const legDiffs = both.flatMap((r) => [
-  Math.abs(r.baseline.markSold - r.fillmark.markSold) / r.fillmark.markSold,
-  Math.abs(r.baseline.markBought - r.fillmark.markBought) / r.fillmark.markBought,
+  Math.abs(r.baseline.markSold - r.slipmark.markSold) / r.slipmark.markSold,
+  Math.abs(r.baseline.markBought - r.slipmark.markBought) / r.slipmark.markBought,
 ]);
-const matched = rows.filter((r) => r.reconciliation === "matched" && r.fillmark.priced && r.valueInUsd > 0);
+const matched = rows.filter((r) => r.reconciliation === "matched" && r.slipmark.priced && r.valueInUsd > 0);
 const offRates = matched.map((r) => r.offPoolUsd / r.valueInUsd);
 const q = (xs: number[], p: number) => {
   if (!xs.length) return null;
@@ -103,16 +103,16 @@ const q = (xs: number[], p: number) => {
   return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1)))];
 };
 const vol = fmPriced.reduce((s, r) => s + r.valueInUsd, 0);
-const cost = fmPriced.reduce((s, r) => s + r.fillmark.totalCostUsd, 0);
+const cost = fmPriced.reduce((s, r) => s + r.slipmark.totalCostUsd, 0);
 
 const summary = {
   wallets: { sampled: list.length, withSwaps: walletRows.filter((w) => (w as Row).swaps).length },
   swaps: n,
   coverage: {
-    fillmark: { priced: fmPriced.length, of: n, pct: pct(fmPriced.length, n) },
+    slipmark: { priced: fmPriced.length, of: n, pct: pct(fmPriced.length, n) },
     baseline: { priced: basePriced.length, of: n, pct: pct(basePriced.length, n) },
-    rescuedByPoolChoice: rows.filter((r) => r.fillmark.priced && !r.baseline.priced).length,
-    lostByPoolChoice: rows.filter((r) => !r.fillmark.priced && r.baseline.priced).length,
+    rescuedByPoolChoice: rows.filter((r) => r.slipmark.priced && !r.baseline.priced).length,
+    lostByPoolChoice: rows.filter((r) => !r.slipmark.priced && r.baseline.priced).length,
   },
   markAgreement: {
     legsCompared: legDiffs.length,

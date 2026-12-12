@@ -43,7 +43,7 @@ await caption(page, "A real Solana wallet. One day of trading. $743.72 lost to e
 await wait(8000);
 // 2. Landing
 await page.goto(`${BASE}/`);
-await caption(page, "Fillmark: paste any Solana wallet. Read-only — no sign-up, no signing.");
+await caption(page, "Slipmark: paste any Solana wallet. Read-only — no sign-up, no signing.");
 await wait(4000);
 await page.locator("#wallet").pressSequentially("2S7eDcZAXrXscNMzKQCP7xMLT1KqDAvyWkuVb3r22Fc9", { delay: 18 });
 await wait(2500);
@@ -93,7 +93,7 @@ await page.mouse.wheel(0, 900);
 await wait(6000);
 // 9. Close
 await page.goto(`${BASE}/`);
-await caption(page, "Fillmark — you saw one price, you got another. Now you know the difference. · Data by Coingecko API");
+await caption(page, "Slipmark — you saw one price, you got another. Now you know the difference. · Data by Coingecko API");
 await wait(6000);
 await ctx.close();
 await browser.close();

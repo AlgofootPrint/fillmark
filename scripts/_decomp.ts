@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 for (const line of readFileSync(".env.local", "utf8").split(/\r?\n/)) { const m = line.match(/^([A-Z_]+)=(.*)$/); if (m && m[2].trim()) process.env[m[1]] = m[2].trim(); }
-process.env.FILLMARK_MODE = "live";
+process.env.SLIPMARK_MODE = "live";
 const { runAudit } = await import("../src/lib/audit");
 const { tokenTradesAround } = await import("../src/lib/coingecko/client");
 for await (const ev of runAudit({ wallet: process.argv[2], maxTx: 60 })) {

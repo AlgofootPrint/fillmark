@@ -1,5 +1,5 @@
 /**
- * Fillmark mark: a vertical tick (the market mark) and a filled dot that lands off it (your fill).
+ * Slipmark mark: a vertical tick (the market mark) and a filled dot that lands off it (your fill).
  * The gap between them is the whole product.
  */
 export function LogoMark({ size = 28, title }: { size?: number; title?: string }) {
@@ -17,7 +17,7 @@ export function Brand() {
     <>
       <LogoMark size={28} />
       <span className="brand-word">
-        fillmark<span className="fill-dot" aria-hidden />
+        slipmark<span className="fill-dot" aria-hidden />
       </span>
     </>
   );

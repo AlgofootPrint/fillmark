@@ -5,7 +5,7 @@ if (existsSync(".env.local"))
     const m = line.match(/^([A-Z_]+)=(.*)$/);
     if (m && m[2].trim() && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
   }
-process.env.FILLMARK_MODE = "record";
+process.env.SLIPMARK_MODE = "record";
 const { runAudit } = await import("../src/lib/audit");
 const prev = existsSync("fixtures/demo.json") ? JSON.parse(readFileSync("fixtures/demo.json", "utf8")) : null;
 const wallet = process.argv[2] ?? prev?.wallet;

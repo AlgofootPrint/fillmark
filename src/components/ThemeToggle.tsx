@@ -1,7 +1,7 @@
 "use client";
 
 /** Runs before paint (inlined in <head>) so a saved theme never flashes the wrong one. */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("fillmark-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`;
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("slipmark-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`;
 
 function current(): "dark" | "light" {
   const set = document.documentElement.dataset.theme;
@@ -15,7 +15,7 @@ export function ThemeToggle({ variant = "icon" }: { variant?: "icon" | "menu" })
     const next = current() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("fillmark-theme", next);
+      localStorage.setItem("slipmark-theme", next);
     } catch {}
   };
   if (variant === "menu")

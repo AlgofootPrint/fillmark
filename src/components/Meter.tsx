@@ -1,5 +1,5 @@
 /**
- * Segmented level meter — Fillmark's measurement primitive. Cells light up in proportion to a value,
+ * Segmented level meter — Slipmark's measurement primitive. Cells light up in proportion to a value,
  * like an instrument readout. Used instead of slider-like bars so it can never be mistaken for a control.
  */
 type Tone = "ink" | "green" | "danger";

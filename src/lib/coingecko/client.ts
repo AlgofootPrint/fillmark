@@ -1,7 +1,7 @@
 import { fetchJson, mode } from "../http";
 
 /**
- * Thin, typed client for the Coingecko API endpoints Fillmark depends on.
+ * Thin, typed client for the Coingecko API endpoints Slipmark depends on.
  * The key is read server-side only and sent as a header — never in URLs, logs or fixtures.
  */
 const PRO = "https://pro-api.coingecko.com/api/v3";

@@ -10,7 +10,7 @@
   },
   "swaps": 565,
   "coverage": {
-   "fillmark": {
+   "slipmark": {
     "priced": 561,
     "of": 565,
     "pct": 99.3
@@ -186,7 +186,7 @@
     "amount": 44.745556508
    },
    "valueInUsd": 3278.219616157486,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0019301982499787239,
@@ -227,7 +227,7 @@
     "amount": 1.622444695
    },
    "valueInUsd": 100.3384211699302,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00008536168406618507,
@@ -264,7 +264,7 @@
     "amount": 407692.017896
    },
    "valueInUsd": 60.09728190730285,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.502259314161236,
@@ -301,7 +301,7 @@
     "amount": 30357.82364
    },
    "valueInUsd": 30.107665690715336,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.61913998161452,
@@ -338,7 +338,7 @@
     "amount": 307630.438562
    },
    "valueInUsd": 301.07665690715334,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.61913998161452,
@@ -375,7 +375,7 @@
     "amount": 767758.329266
    },
    "valueInUsd": 121.67852511070622,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.23689361916149,
@@ -412,7 +412,7 @@
     "amount": 0.700509094
    },
    "valueInUsd": 45.62652798698871,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003491916401357417,
@@ -449,7 +449,7 @@
     "amount": 1306632.884145
    },
    "valueInUsd": 183.83549117680963,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.67177926627381,
@@ -486,7 +486,7 @@
     "amount": 1.092463535
    },
    "valueInUsd": 69.2235931681661,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000015493088890597054,
@@ -523,7 +523,7 @@
     "amount": 693848.322481
    },
    "valueInUsd": 614.0608929278474,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.79810821067796,
@@ -560,7 +560,7 @@
     "amount": 4468030.465518
    },
    "valueInUsd": 61.57430894797406,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.964662324726795,
@@ -597,7 +597,7 @@
     "amount": 4.60695375
    },
    "valueInUsd": 292.59239685615756,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000279741840993935,
@@ -634,7 +634,7 @@
     "amount": 24.007718122
    },
    "valueInUsd": 1549.5956150423167,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.001030764952408094,
@@ -671,7 +671,7 @@
     "amount": 1045937.196297
    },
    "valueInUsd": 308.234013227634,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.03643826289783,
@@ -708,7 +708,7 @@
     "amount": 7.501508241
    },
    "valueInUsd": 471.4466443584152,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0007072955007091079,
@@ -745,7 +745,7 @@
     "amount": 1503345.269377
    },
    "valueInUsd": 1542.8451577512806,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.10277852480319,
@@ -782,7 +782,7 @@
     "amount": 26.038829478
    },
    "valueInUsd": 1682.6750497541645,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000809477717112763,
@@ -819,7 +819,7 @@
     "amount": 259130.470522
    },
    "valueInUsd": 123.1754615472098,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.977951260994956,
@@ -856,7 +856,7 @@
     "amount": 1154542.94943
    },
    "valueInUsd": 617.3222752614275,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.12101735261659,
@@ -893,7 +893,7 @@
     "amount": 12.042572887
    },
    "valueInUsd": 742.0688339663243,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0005566504224412349,
@@ -930,7 +930,7 @@
     "amount": 665043.52825
    },
    "valueInUsd": 369.5291514157821,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.978407824386494,
@@ -967,7 +967,7 @@
     "amount": 2.687396275
    },
    "valueInUsd": 162.4371323401241,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00006526434838115969,
@@ -1004,7 +1004,7 @@
     "amount": 3.037202629
    },
    "valueInUsd": 192.2052518377297,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00007877258058415563,
@@ -1041,7 +1041,7 @@
     "amount": 2488910.659024
    },
    "valueInUsd": 184.92555570446962,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.03153653612859,
@@ -1078,7 +1078,7 @@
     "amount": 669822.264497
    },
    "valueInUsd": 61.490685748054936,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.881867077282116,
@@ -1115,7 +1115,7 @@
     "amount": 1770179.705889
    },
    "valueInUsd": 184.45556105019477,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.876422788843165,
@@ -1152,7 +1152,7 @@
     "amount": 4.279694942
    },
    "valueInUsd": 283.51107319417724,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00010633552538299194,
@@ -1189,7 +1189,7 @@
     "amount": 5332386.747949
    },
    "valueInUsd": 1013.8664847694021,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.739262671373886,
@@ -1226,7 +1226,7 @@
     "amount": 15.94887097
    },
    "valueInUsd": 1107.9197475057458,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00016605557898756248,
@@ -1263,7 +1263,7 @@
     "amount": 2071006.445494
    },
    "valueInUsd": 318.1984842280612,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 63.009600837239844,
@@ -1300,7 +1300,7 @@
     "amount": 1533568.341114
    },
    "valueInUsd": 249.08264390526708,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.65411977853145,
@@ -1337,7 +1337,7 @@
     "amount": 289406.058009
    },
    "valueInUsd": 61.40252496172357,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.79457917002334,
@@ -1374,7 +1374,7 @@
     "amount": 2778000.63448
    },
    "valueInUsd": 610.471733319785,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.44274587324604,
@@ -1411,7 +1411,7 @@
     "amount": 0.911041102
    },
    "valueInUsd": 55.924423017233245,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0001296414852481712,
@@ -1448,7 +1448,7 @@
     "amount": 431377.524796
    },
    "valueInUsd": 55.05411147720813,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.0830309455894,
@@ -1485,7 +1485,7 @@
     "amount": 0.277585467
    },
    "valueInUsd": 17.099465870403872,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00007783263424865313,
@@ -1522,7 +1522,7 @@
     "amount": 0.253237418
    },
    "valueInUsd": 15.281319743407517,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000028646038558047786,
@@ -1559,7 +1559,7 @@
     "amount": 528677.328572
    },
    "valueInUsd": 10.249691246441595,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.00455244216369,
@@ -1596,7 +1596,7 @@
     "amount": 0.208040338
    },
    "valueInUsd": 12.724964346976895,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00007141508907690595,
@@ -1633,7 +1633,7 @@
     "amount": 0.29020961
    },
    "valueInUsd": 14.912678981608803,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003341249202603023,
@@ -1670,7 +1670,7 @@
     "amount": 0.244272037
    },
    "valueInUsd": 14.553665040072339,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0003169031809380653,
@@ -1707,7 +1707,7 @@
     "amount": 0.232778207
    },
    "valueInUsd": 14.070339136665364,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0001598598520904682,
@@ -1744,7 +1744,7 @@
     "amount": 88016.715596
    },
    "valueInUsd": 13.75330404977834,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.13491930314618,
@@ -1781,7 +1781,7 @@
     "amount": 0.119621397
    },
    "valueInUsd": 7.286574247799064,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00011647829522942949,
@@ -1818,7 +1818,7 @@
     "amount": 178183.133445
    },
    "valueInUsd": 12.454497682836298,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.067997703888594,
@@ -1855,7 +1855,7 @@
     "amount": 219695.324917
    },
    "valueInUsd": 16.732822618692456,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.067997703888594,
@@ -1892,7 +1892,7 @@
     "amount": 45924.641706
    },
    "valueInUsd": 14.227417523370534,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.069548689663,
@@ -1929,7 +1929,7 @@
     "amount": 62557.356574
    },
    "valueInUsd": 7.22187632839326,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.069548689663,
@@ -1966,7 +1966,7 @@
     "amount": 533453.158364
    },
    "valueInUsd": 15.314555254443277,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.069548689663,
@@ -2003,7 +2003,7 @@
     "amount": 80014.866948
    },
    "valueInUsd": 11.155547432631876,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.058301623012646,
@@ -2040,7 +2040,7 @@
     "amount": 446320.465112
    },
    "valueInUsd": 17.363125670640517,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.94812048082732,
@@ -2077,7 +2077,7 @@
     "amount": 0.406486527
    },
    "valueInUsd": 24.794187462548667,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0004396522766520018,
@@ -2114,7 +2114,7 @@
     "amount": 0.110308176
    },
    "valueInUsd": 6.6689981181500935,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000021647127888437593,
@@ -2151,7 +2151,7 @@
     "amount": 0.050939504
    },
    "valueInUsd": 3.079654773708209,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00008122094186359222,
@@ -2188,7 +2188,7 @@
     "amount": 0.675976263
    },
    "valueInUsd": 41.00071142185542,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.001777678175632764,
@@ -2225,7 +2225,7 @@
     "amount": 0.358344859
    },
    "valueInUsd": 21.9432811922285,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000014332690048380698,
@@ -2262,7 +2262,7 @@
     "amount": 0.432760654
    },
    "valueInUsd": 26.33429167672376,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000030243138452538966,
@@ -2299,7 +2299,7 @@
     "amount": 37917.003953
    },
    "valueInUsd": 3.0149185554534554,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.2983711090691,
@@ -2336,7 +2336,7 @@
     "amount": 1.10564069
    },
    "valueInUsd": 58.32004282788736,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00006830077814356492,
@@ -2373,7 +2373,7 @@
     "amount": 308077.734493
    },
    "valueInUsd": 6.386479621827003,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.12952431229481,
@@ -2410,7 +2410,7 @@
     "amount": 23064.192374
    },
    "valueInUsd": 38.09283678547495,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.10203136328905,
@@ -2447,7 +2447,7 @@
     "amount": 1530995.306405
    },
    "valueInUsd": 21.367658633545172,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.0665251147449,
@@ -2484,7 +2484,7 @@
     "amount": 870752.607837
    },
    "valueInUsd": 29.064035435603092,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.218537903727814,
@@ -2521,7 +2521,7 @@
     "amount": 853870.840319
    },
    "valueInUsd": 49.61536402676224,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.21693753469547,
@@ -2558,7 +2558,7 @@
     "amount": 0.247131656
    },
    "valueInUsd": 14.879765096256039,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00031493569578257583,
@@ -2595,7 +2595,7 @@
     "amount": 47246.994531
    },
    "valueInUsd": 15.03728222933953,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.3555785537135,
@@ -2632,7 +2632,7 @@
     "amount": 0.101900011
    },
    "valueInUsd": 6.130550222890866,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000030496659377805934,
@@ -2669,7 +2669,7 @@
     "amount": 56394.993906
    },
    "valueInUsd": 25.20366514159216,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.20837721975453,
@@ -2706,7 +2706,7 @@
     "amount": 201023.664492
    },
    "valueInUsd": 6.284315187364072,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.10455686053101,
@@ -2743,7 +2743,7 @@
     "amount": 0.350915512
    },
    "valueInUsd": 19.888267600749302,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00011665415698955471,
@@ -2780,7 +2780,7 @@
     "amount": 0.195185245
    },
    "valueInUsd": 11.854866768797459,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00011756293879079628,
@@ -2817,7 +2817,7 @@
     "amount": 170489.145985
    },
    "valueInUsd": 20.13134665620938,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.1867440624872,
@@ -2854,7 +2854,7 @@
     "amount": 100838.469085
    },
    "valueInUsd": 11.412957807015552,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.1867440624872,
@@ -2891,7 +2891,7 @@
     "amount": 1.203493452
    },
    "valueInUsd": 71.01617953488609,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0017605028327388782,
@@ -2928,7 +2928,7 @@
     "amount": 40338.57726
    },
    "valueInUsd": 70.13665255187503,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.1171307415737,
@@ -2965,7 +2965,7 @@
     "amount": 0.280268517
    },
    "valueInUsd": 17.138112721954904,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0000067815016090733975,
@@ -3002,7 +3002,7 @@
     "amount": 2527185.527616
    },
    "valueInUsd": 22.547295940303886,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.09513681392099,
@@ -3039,7 +3039,7 @@
     "amount": 0.496303935
    },
    "valueInUsd": 29.27776184484519,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00011482698694329768,
@@ -3076,7 +3076,7 @@
     "amount": 0.194980983
    },
    "valueInUsd": 11.845936243949913,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001985256004897733,
@@ -3113,7 +3113,7 @@
     "amount": 0.399634406
    },
    "valueInUsd": 24.032546272788935,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0005112398034150958,
@@ -3150,7 +3150,7 @@
     "amount": 596695.651076
    },
    "valueInUsd": 11.09380360941865,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.02949835656274,
@@ -3187,7 +3187,7 @@
     "amount": 0.9245437
    },
    "valueInUsd": 56.23631857968714,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0012342084591562652,
@@ -3224,7 +3224,7 @@
     "amount": 254972.830205
    },
    "valueInUsd": 30.434354456009157,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.02022140815892,
@@ -3261,7 +3261,7 @@
     "amount": 0.20867266
    },
    "valueInUsd": 12.92797137503953,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0000073602514391820835,
@@ -3298,7 +3298,7 @@
     "amount": 45564.68412
    },
    "valueInUsd": 55.71568285100454,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.85929872382961,
@@ -3335,7 +3335,7 @@
     "amount": 0.353859
    },
    "valueInUsd": 20.40394621022992,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00012338148180850468,
@@ -3372,7 +3372,7 @@
     "amount": 0.284931705
    },
    "valueInUsd": 16.6819966826372,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000016508166546305757,
@@ -3409,7 +3409,7 @@
     "amount": 0.170141335
    },
    "valueInUsd": 10.326786516413927,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0036300432073511596,
@@ -3446,7 +3446,7 @@
     "amount": 1010529.948062
    },
    "valueInUsd": 14.98438240718881,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.865218909755896,
@@ -3483,7 +3483,7 @@
     "amount": 1756457.844119
    },
    "valueInUsd": 13.022490049222037,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.865218909755896,
@@ -3520,7 +3520,7 @@
     "amount": 165372.841298
    },
    "valueInUsd": 19.31269182995764,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.87505507662145,
@@ -3557,7 +3557,7 @@
     "amount": 47008.363027
    },
    "valueInUsd": 23.712676082049946,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.0379908775389,
@@ -3594,7 +3594,7 @@
     "amount": 299.069465
    },
    "valueInUsd": 13.86330885690207,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 728.8039563085937,
@@ -3631,7 +3631,7 @@
     "amount": 0.019022
    },
    "valueInUsd": 13.844924932434841,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.011738379902290774,
@@ -3668,7 +3668,7 @@
     "amount": 1179.457902
    },
    "valueInUsd": 13.836616446490702,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.046612832635391614,
@@ -3705,7 +3705,7 @@
     "amount": 296.841356
    },
    "valueInUsd": 13.908183332127066,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.019700887068805323,
@@ -3742,7 +3742,7 @@
     "amount": 705.967365
    },
    "valueInUsd": 13.85150031743555,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0459270397967499,
@@ -3779,7 +3779,7 @@
     "amount": 301.597934
    },
    "valueInUsd": 13.989594983466022,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.048065807628966874,
@@ -3816,7 +3816,7 @@
     "amount": 291.050867
    },
    "valueInUsd": 13.914053930782472,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 721.4213683197218,
@@ -3853,7 +3853,7 @@
     "amount": 0.019287
    },
    "valueInUsd": 13.870187075902892,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.012279133765401296,
@@ -3890,7 +3890,7 @@
     "amount": 1129.573742
    },
    "valueInUsd": 14.070672818949266,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00040947647739920495,
@@ -3927,7 +3927,7 @@
     "amount": 34362.591249
    },
    "valueInUsd": 14.051243296805819,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 132.91853143037784,
@@ -3964,7 +3964,7 @@
     "amount": 0.1057132
    },
    "valueInUsd": 14.12655654102154,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 719.9712828612986,
@@ -4001,7 +4001,7 @@
     "amount": 0.019621
    },
    "valueInUsd": 14.122956637088093,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.046037762722311706,
@@ -4038,7 +4038,7 @@
     "amount": 306.768961
    },
    "valueInUsd": 14.242688485964637,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.03063826577342485,
@@ -4075,7 +4075,7 @@
     "amount": 464.866014
    },
    "valueInUsd": 14.241761915511407,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.022929705543254807,
@@ -4112,7 +4112,7 @@
     "amount": 621.105312
    },
    "valueInUsd": 14.364131605894107,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0024954998094985676,
@@ -4149,7 +4149,7 @@
     "amount": 5756.013906
    },
    "valueInUsd": 14.417222864156138,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 721.4021948539473,
@@ -4186,7 +4186,7 @@
     "amount": 0.019985
    },
    "valueInUsd": 14.319446543677184,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.005792923593179758,
@@ -4223,7 +4223,7 @@
     "amount": 2471.885968
    },
    "valueInUsd": 14.420219326071487,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 788.8522607260113,
@@ -4260,7 +4260,7 @@
     "amount": 0.01828
    },
    "valueInUsd": 14.491713869906967,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.047548122170897614,
@@ -4297,7 +4297,7 @@
     "amount": 304.779941
    },
    "valueInUsd": 14.480900906624804,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.012680260065572851,
@@ -4334,7 +4334,7 @@
     "amount": 1142.003463
    },
    "valueInUsd": 14.926458772205976,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0025168167069503167,
@@ -4371,7 +4371,7 @@
     "amount": 5930.689641
    },
    "valueInUsd": 14.99683632300632,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.013041639494409155,
@@ -4408,7 +4408,7 @@
     "amount": 1149.919558
    },
    "valueInUsd": 14.951668739209492,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 47.893225528082375,
@@ -4445,7 +4445,7 @@
     "amount": 0.31218755
    },
    "valueInUsd": 15.032681694194768,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.02012367123822773,
@@ -4482,7 +4482,7 @@
     "amount": 747.014872
    },
    "valueInUsd": 15.106188594730959,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.05773708763758232,
@@ -4519,7 +4519,7 @@
     "amount": 261.637523
    },
    "valueInUsd": 15.152317540304498,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.059519933715480186,
@@ -4556,7 +4556,7 @@
     "amount": 254.575511
    },
    "valueInUsd": 15.088009584747736,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 47.73372389483824,
@@ -4593,7 +4593,7 @@
     "amount": 0.316087
    },
    "valueInUsd": 15.210146499946262,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.013103459961248147,
@@ -4630,7 +4630,7 @@
     "amount": 1160.773303
    },
    "valueInUsd": 15.270137794159595,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0469018520771001,
@@ -4667,7 +4667,7 @@
     "amount": 325.576435
    },
    "valueInUsd": 15.32930597737475,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 722.773632767917,
@@ -4704,7 +4704,7 @@
     "amount": 0.021209
    },
    "valueInUsd": 15.476174740129556,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00041742885340875405,
@@ -4741,7 +4741,7 @@
     "amount": 37075
    },
    "valueInUsd": 15.541582012411522,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.013306105225737459,
@@ -4778,7 +4778,7 @@
     "amount": 1168.003841
    },
    "valueInUsd": 15.706882893869674,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0025097382631381914,
@@ -4815,7 +4815,7 @@
     "amount": 6258.374877
    },
    "valueInUsd": 15.697703558951156,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.13517530072896974,
@@ -4852,7 +4852,7 @@
     "amount": 116.12849
    },
    "valueInUsd": 15.581845192742277,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 137.33579996776143,
@@ -4889,7 +4889,7 @@
     "amount": 0.113458
    },
    "valueInUsd": 15.693136041129724,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 134.41082644109224,
@@ -4926,7 +4926,7 @@
     "amount": 0.116755
    },
    "valueInUsd": 15.61743530654142,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0024848787649623606,
@@ -4963,7 +4963,7 @@
     "amount": 6284.98884
    },
    "valueInUsd": 15.71755381819516,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.04695190029363892,
@@ -5000,7 +5000,7 @@
     "amount": 334.75863
    },
    "valueInUsd": 15.610335753031285,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.013401907895465038,
@@ -5037,7 +5037,7 @@
     "amount": 1164.784587
    },
    "valueInUsd": 15.547652334901246,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0033589958871440596,
@@ -5074,7 +5074,7 @@
     "amount": 4628.660724
    },
    "valueInUsd": 15.57310750226403,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0024976510113272343,
@@ -5111,7 +5111,7 @@
     "amount": 6235.101474
    },
    "valueInUsd": 15.644838001342258,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.05785844966352349,
@@ -5148,7 +5148,7 @@
     "amount": 270.3985
    },
    "valueInUsd": 15.622078590734608,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.002495657074635912,
@@ -5185,7 +5185,7 @@
     "amount": 6259.70561
    },
    "valueInUsd": 15.665399862645886,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.013142179314765525,
@@ -5222,7 +5222,7 @@
     "amount": 1191.994074
    },
    "valueInUsd": 15.869495592119526,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.005904392100126748,
@@ -5259,7 +5259,7 @@
     "amount": 2687.744195
    },
    "valueInUsd": 15.788822194586801,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.05781052999846241,
@@ -5296,7 +5296,7 @@
     "amount": 273.113258
    },
    "valueInUsd": 15.92579931924341,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.01913363399353061,
@@ -5333,7 +5333,7 @@
     "amount": 832.34577
    },
    "valueInUsd": 15.951154856037398,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.046013169775494425,
@@ -5370,7 +5370,7 @@
     "amount": 346.664986
    },
    "valueInUsd": 15.982517634484868,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.212139418554815,
@@ -5407,7 +5407,7 @@
     "amount": 0.024793
    },
    "valueInUsd": 0.030023157900579318,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.148206481963626,
@@ -5444,7 +5444,7 @@
     "amount": 13.160586
    },
    "valueInUsd": 15.829953552435443,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 49.28701301279175,
@@ -5481,7 +5481,7 @@
     "amount": 0.321179
    },
    "valueInUsd": 15.792220834555218,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.000198932407066,
@@ -5518,7 +5518,7 @@
     "amount": 0.25645645
    },
    "valueInUsd": 16.091542363861045,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 737.4675693795164,
@@ -5555,7 +5555,7 @@
     "amount": 0.02182
    },
    "valueInUsd": 16.031092167947474,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.012921966818980004,
@@ -5592,7 +5592,7 @@
     "amount": 1240.607749
    },
    "valueInUsd": 15.973140532839126,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0417243786993206,
@@ -5629,7 +5629,7 @@
     "amount": 382.825126
    },
    "valueInUsd": 16.096655199131,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.012900020134809486,
@@ -5666,7 +5666,7 @@
     "amount": 1247.800781
    },
    "valueInUsd": 16.042393362172362,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.03301572799735,
@@ -5703,7 +5703,7 @@
     "amount": 351273.104609
    },
    "valueInUsd": 109.38178418786154,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.0000679152603333,
@@ -5740,7 +5740,7 @@
     "amount": 413987.149043
    },
    "valueInUsd": 52.11908432740367,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9986357485383279,
@@ -5777,7 +5777,7 @@
     "amount": 28.864452
    },
    "valueInUsd": 28.502544475947047,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0021068379516293203,
@@ -5814,7 +5814,7 @@
     "amount": 103902.550944
    },
    "valueInUsd": 31.826554251605284,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9969514432271722,
@@ -5851,7 +5851,7 @@
     "amount": 7.458965
    },
    "valueInUsd": 7.508458726083133,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000038917568366470953,
@@ -5888,7 +5888,7 @@
     "amount": 1.625555
    },
    "valueInUsd": 1.645654447063327,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00008988319659198476,
@@ -5925,7 +5925,7 @@
     "amount": 6.967501
    },
    "valueInUsd": 6.989128023569877,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0002933860399854357,
@@ -5962,7 +5962,7 @@
     "amount": 1.515206
    },
    "valueInUsd": 1.3932299789421023,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0001148838616323599,
@@ -5999,7 +5999,7 @@
     "amount": 50.237777
    },
    "valueInUsd": 43.98958134350852,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003518885728719522,
@@ -6036,7 +6036,7 @@
     "amount": 48.09328
    },
    "valueInUsd": 40.57267441433512,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003518885728719522,
@@ -6073,7 +6073,7 @@
     "amount": 45.792177
    },
    "valueInUsd": 38.11233750799704,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003518885728719522,
@@ -6110,7 +6110,7 @@
     "amount": 51.630144
    },
    "valueInUsd": 51.74058812764778,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.013731386481920913,
@@ -6147,7 +6147,7 @@
     "amount": 40.736985
    },
    "valueInUsd": 42.43594909025251,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00011652037757977858,
@@ -6184,7 +6184,7 @@
     "amount": 82.430848
    },
    "valueInUsd": 83.48280403878059,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0019056335912726683,
@@ -6221,7 +6221,7 @@
     "amount": 204573.029821
    },
    "valueInUsd": 52.72171817698453,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9986328566396651,
@@ -6258,7 +6258,7 @@
     "amount": 30.82344
    },
    "valueInUsd": 31.479985215335464,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0000340197523415873,
@@ -6295,7 +6295,7 @@
     "amount": 87.7574
    },
    "valueInUsd": 90.09383381195268,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0002739004111012413,
@@ -6332,7 +6332,7 @@
     "amount": 50.654124
    },
    "valueInUsd": 51.30754932416476,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00008618138607034692,
@@ -6369,7 +6369,7 @@
     "amount": 370364.793658
    },
    "valueInUsd": 37.83035415597163,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9968360345230263,
@@ -6406,7 +6406,7 @@
     "amount": 111021.550209
    },
    "valueInUsd": 32.293690570090554,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9968360345230263,
@@ -6443,7 +6443,7 @@
     "amount": 59.95
    },
    "valueInUsd": 60.06945749844655,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000266319089736352,
@@ -6480,7 +6480,7 @@
     "amount": 484149.533648
    },
    "valueInUsd": 31.893436252388735,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9981315217342875,
@@ -6517,7 +6517,7 @@
     "amount": 941121.593201
    },
    "valueInUsd": 27.474466819265494,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9973843091347108,
@@ -6554,7 +6554,7 @@
     "amount": 21.947224
    },
    "valueInUsd": 20.768923590821437,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00006658385563813579,
@@ -6591,7 +6591,7 @@
     "amount": 47.9769
    },
    "valueInUsd": 44.318243154412464,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00029734577779319153,
@@ -6628,7 +6628,7 @@
     "amount": 44252.787197
    },
    "valueInUsd": 74.65329538923241,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9991944611498809,
@@ -6665,7 +6665,7 @@
     "amount": 62212.109761
    },
    "valueInUsd": 82.64541662528329,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9998846726683394,
@@ -6702,7 +6702,7 @@
     "amount": 314821.691314
    },
    "valueInUsd": 19.02507083761006,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.0004993715735686,
@@ -6739,7 +6739,7 @@
     "amount": 13835.078535
    },
    "valueInUsd": 25.844446660703237,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.0007248841989278,
@@ -6776,7 +6776,7 @@
     "amount": 39.8815
    },
    "valueInUsd": 40.763545758346304,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00011610798283114154,
@@ -6813,7 +6813,7 @@
     "amount": 21.7292
    },
    "valueInUsd": 21.942736185689537,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00011610798283114154,
@@ -6850,7 +6850,7 @@
     "amount": 11.056122
    },
    "valueInUsd": 9.726749620873159,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00010180119312233342,
@@ -6887,7 +6887,7 @@
     "amount": 50.332212
    },
    "valueInUsd": 47.27661093443785,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003128849430846791,
@@ -6924,7 +6924,7 @@
     "amount": 60.248716
    },
    "valueInUsd": 59.06805264686903,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00027596983021394364,
@@ -6961,7 +6961,7 @@
     "amount": 1029454.631848
    },
    "valueInUsd": 43.7388070536152,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.001048705016755,
@@ -6998,7 +6998,7 @@
     "amount": 11.892108
    },
    "valueInUsd": 11.166327946152814,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0020945297854277098,
@@ -7035,7 +7035,7 @@
     "amount": 12.6848
    },
    "valueInUsd": 12.73288446100776,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.002042646452728125,
@@ -7072,7 +7072,7 @@
     "amount": 355127.627821
    },
    "valueInUsd": 32.98565655594081,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.0048977334223677,
@@ -7109,7 +7109,7 @@
     "amount": 72.6871
    },
    "valueInUsd": 72.67193598239048,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0012961595686232401,
@@ -7146,7 +7146,7 @@
     "amount": 6223.609873
    },
    "valueInUsd": 10.68772037994426,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.0016684645509235,
@@ -7183,7 +7183,7 @@
     "amount": 5321.946893
    },
    "valueInUsd": 10.609982871259303,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.001546960333985,
@@ -7220,7 +7220,7 @@
     "amount": 229772.776569
    },
    "valueInUsd": 53.98576384222043,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.001546960333985,
@@ -7257,7 +7257,7 @@
     "amount": 40.810525
    },
    "valueInUsd": 42.11769254672883,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00015335685647347087,
@@ -7294,7 +7294,7 @@
     "amount": 0.015519774
    },
    "valueInUsd": 0.9366370927767602,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016703023689241738,
@@ -7331,7 +7331,7 @@
     "amount": 560.759004
    },
    "valueInUsd": 0.9378571267226767,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.8162154907467,
@@ -7368,7 +7368,7 @@
     "amount": 0.026062424
    },
    "valueInUsd": 1.5516249886629143,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -7405,7 +7405,7 @@
     "amount": 0.016332467
    },
    "valueInUsd": 0.9718033309442037,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -7442,7 +7442,7 @@
     "amount": 0.010345365
    },
    "valueInUsd": 0.6181694930978223,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -7479,7 +7479,7 @@
     "amount": 0.016152518
    },
    "valueInUsd": 0.965068372228178,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -7516,7 +7516,7 @@
     "amount": 0.003785124
    },
    "valueInUsd": 0.22610387341589,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -7553,7 +7553,7 @@
     "amount": 104.337186
    },
    "valueInUsd": 0.18377034139765308,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.675014636263995,
@@ -7590,7 +7590,7 @@
     "amount": 629.271593
    },
    "valueInUsd": 1.1070976148086233,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.675014636263995,
@@ -7627,7 +7627,7 @@
     "amount": 362.986832
    },
    "valueInUsd": 0.6386110353047011,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.675014636263995,
@@ -7664,7 +7664,7 @@
     "amount": 89.093069
    },
    "valueInUsd": 0.1493212376605296,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.25104028640779,
@@ -7701,7 +7701,7 @@
     "amount": 538.897184
    },
    "valueInUsd": 0.9004462539846582,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.25104028640779,
@@ -7738,7 +7738,7 @@
     "amount": 475.792129
    },
    "valueInUsd": 0.7949733134029647,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.25104028640779,
@@ -7775,7 +7775,7 @@
     "amount": 156.827159
    },
    "valueInUsd": 0.1923791395590059,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.197591088293265,
@@ -7812,7 +7812,7 @@
     "amount": 234.218298
    },
    "valueInUsd": 0.28731088745393024,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.197591088293265,
@@ -7849,7 +7849,7 @@
     "amount": 53.20045
    },
    "valueInUsd": 0.06525783696501947,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.197591088293265,
@@ -7886,7 +7886,7 @@
     "amount": 0.013895314
    },
    "valueInUsd": 0.8722971464643536,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0003865258930288257,
@@ -7923,7 +7923,7 @@
     "amount": 2256.762515
    },
    "valueInUsd": 0.7814951166361671,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.0535666666667,
@@ -7960,7 +7960,7 @@
     "amount": 0.025978311
    },
    "valueInUsd": 1.545864245620704,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -7997,7 +7997,7 @@
     "amount": 0.007811414
    },
    "valueInUsd": 0.46480459588656076,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -8034,7 +8034,7 @@
     "amount": 0.024167424
    },
    "valueInUsd": 1.4440154320054162,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -8071,7 +8071,7 @@
     "amount": 0.016782557
    },
    "valueInUsd": 1.0026667922833525,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -8108,7 +8108,7 @@
     "amount": 0.021137346
    },
    "valueInUsd": 1.2624986919393102,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0016383312796761037,
@@ -8145,7 +8145,7 @@
     "amount": 35.622453
    },
    "valueInUsd": 0.062672251921385,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.675014636263995,
@@ -8182,7 +8182,7 @@
     "amount": 216.123775
    },
    "valueInUsd": 0.3805665089214646,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.683993420925326,
@@ -8219,7 +8219,7 @@
     "amount": 702.176866
    },
    "valueInUsd": 1.236317337426501,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.683993420925326,
@@ -8256,7 +8256,7 @@
     "amount": 198.212198
    },
    "valueInUsd": 0.2647080392555761,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.057069270238195,
@@ -8293,7 +8293,7 @@
     "amount": 991.843742
    },
    "valueInUsd": 1.3249636197337775,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.057069270238195,
@@ -8330,7 +8330,7 @@
     "amount": 791.969775
    },
    "valueInUsd": 1.0496295134277553,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.057069270238195,
@@ -8367,7 +8367,7 @@
     "amount": 555.316864
    },
    "valueInUsd": 0.5897169836298164,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.98599029041828,
@@ -8404,7 +8404,7 @@
     "amount": 130.18079
    },
    "valueInUsd": 0.0025391670327141766,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.12709052129236,
@@ -8441,7 +8441,7 @@
     "amount": 192.913647
    },
    "valueInUsd": 0.0028307914991929,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.88051569981174,
@@ -8478,7 +8478,7 @@
     "amount": 142.720275
    },
    "valueInUsd": 0.0018414652063552955,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.89673452886076,
@@ -8515,7 +8515,7 @@
     "amount": 77.016326
    },
    "valueInUsd": 0.001155589363195805,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.520441060819216,
@@ -8552,7 +8552,7 @@
     "amount": 141.709996
    },
    "valueInUsd": 0.0020142512404354045,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.8162154907467,
@@ -8589,7 +8589,7 @@
     "amount": 85.345295
    },
    "valueInUsd": 0.0014166683214601136,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.67683227853379,
@@ -8626,7 +8626,7 @@
     "amount": 112.796898
    },
    "valueInUsd": 0.001713765930406817,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.836106644559095,
@@ -8663,7 +8663,7 @@
     "amount": 161.370405
    },
    "valueInUsd": 0.0026328546630531567,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.64110056091293,
@@ -8700,7 +8700,7 @@
     "amount": 54.582865
    },
    "valueInUsd": 0.0013046639615358255,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.800818414382775,
@@ -8737,7 +8737,7 @@
     "amount": 68.996261
    },
    "valueInUsd": 0.0017776463183050183,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.664311446098296,
@@ -8774,7 +8774,7 @@
     "amount": 43.214229
    },
    "valueInUsd": 0.0009485108530920315,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.158737061837094,
@@ -8811,7 +8811,7 @@
     "amount": 98.981373
    },
    "valueInUsd": 0.0019443393566611425,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.9759261348243,
@@ -8848,7 +8848,7 @@
     "amount": 164.231719
    },
    "valueInUsd": 0.002935018636417166,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.78530882090019,
@@ -8885,7 +8885,7 @@
     "amount": 72.782534
    },
    "valueInUsd": 0.0009822713686032344,
-   "fillmark": {
+   "slipmark": {
     "priced": false,
     "reason": "QC: No Coingecko candle before this trade",
     "markSold": 60.870754700578445,
@@ -8922,7 +8922,7 @@
     "amount": 86.776273
    },
    "valueInUsd": 0.001807564632211615,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.124192892317566,
@@ -8959,7 +8959,7 @@
     "amount": 122.136288
    },
    "valueInUsd": 0.0019829611449451033,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.78787115493404,
@@ -8996,7 +8996,7 @@
     "amount": 130.851284
    },
    "valueInUsd": 0.0027358672445258136,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.90865415744509,
@@ -9033,7 +9033,7 @@
     "amount": 104.188092
    },
    "valueInUsd": 0.0017313455528567795,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.2517457520775,
@@ -9070,7 +9070,7 @@
     "amount": 87.244789
    },
    "valueInUsd": 0.0022202798920132323,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.967063690014854,
@@ -9107,7 +9107,7 @@
     "amount": 89.929035
    },
    "valueInUsd": 0.0016390147345903873,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.730809935233594,
@@ -9144,7 +9144,7 @@
     "amount": 61.425309
    },
    "valueInUsd": 0.0011715557306846173,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.9804148805235,
@@ -9181,7 +9181,7 @@
     "amount": 101.120945
    },
    "valueInUsd": 0.002250447432176894,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.22167175866847,
@@ -9218,7 +9218,7 @@
     "amount": 28.849154
    },
    "valueInUsd": 0.0006804514950887721,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.1871225634045,
@@ -9255,7 +9255,7 @@
     "amount": 161.008428
    },
    "valueInUsd": 0.0029988951540480357,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.12622804681974,
@@ -9292,7 +9292,7 @@
     "amount": 115.560818
    },
    "valueInUsd": 0.0028817675523583096,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.05356486559668,
@@ -9329,7 +9329,7 @@
     "amount": 101.844452
    },
    "valueInUsd": 0.002153997562154478,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.74205709575829,
@@ -9366,7 +9366,7 @@
     "amount": 118.76515
    },
    "valueInUsd": 0.0025728229086526403,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.99762264085799,
@@ -9403,7 +9403,7 @@
     "amount": 94.423643
    },
    "valueInUsd": 0.0018821079876680448,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.2040515473459,
@@ -9440,7 +9440,7 @@
     "amount": 76.05338
    },
    "valueInUsd": 0.0017637133480121175,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.84287801890842,
@@ -9477,7 +9477,7 @@
     "amount": 156.934291
    },
    "valueInUsd": 0.0024048794272539136,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.72621148562986,
@@ -9514,7 +9514,7 @@
     "amount": 42.672967
    },
    "valueInUsd": 0.0006929147772974371,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 56.133731148528604,
@@ -9551,7 +9551,7 @@
     "amount": 199.942864
    },
    "valueInUsd": 0.002807676506778063,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 56.74366424369569,
@@ -9588,7 +9588,7 @@
     "amount": 93.604992
    },
    "valueInUsd": 0.0011721190319885272,
-   "fillmark": {
+   "slipmark": {
     "priced": false,
     "reason": "QI: No Coingecko candle before this trade",
     "markSold": 55.542767947141506,
@@ -9625,7 +9625,7 @@
     "amount": 132.604333
    },
    "valueInUsd": 0.0020953145557172557,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 54.170490065078994,
@@ -9662,7 +9662,7 @@
     "amount": 76.773647
    },
    "valueInUsd": 0.0012238480783757306,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 54.765654377577775,
@@ -9699,7 +9699,7 @@
     "amount": 379.48979
    },
    "valueInUsd": 0.020271351275238048,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.898033203926495,
@@ -9740,7 +9740,7 @@
     "amount": 597.991308
    },
    "valueInUsd": 0.028892354928195686,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.99704073650942,
@@ -9777,7 +9777,7 @@
     "amount": 161.072479
    },
    "valueInUsd": 0.01010837620934553,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.61990603989177,
@@ -9814,7 +9814,7 @@
     "amount": 410.678989
    },
    "valueInUsd": 0.020428792811692756,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.8162154907467,
@@ -9851,7 +9851,7 @@
     "amount": 181.620158
    },
    "valueInUsd": 0.008911976729025781,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.671356261597055,
@@ -9888,7 +9888,7 @@
     "amount": 122.041733
    },
    "valueInUsd": 0.007381794147613313,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.71852655677458,
@@ -9925,7 +9925,7 @@
     "amount": 299.523348
    },
    "valueInUsd": 0.01970645535310564,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.909056877549965,
@@ -9962,7 +9962,7 @@
     "amount": 364.055714
    },
    "valueInUsd": 0.023271152677832998,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.91908837367703,
@@ -9999,7 +9999,7 @@
     "amount": 225.979775
    },
    "valueInUsd": 0.012687343336808574,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.954643596781914,
@@ -10036,7 +10036,7 @@
     "amount": 520.421037
    },
    "valueInUsd": 0.026217123703188787,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.13055838046589,
@@ -10073,7 +10073,7 @@
     "amount": 118.069827
    },
    "valueInUsd": 0.0064970914404127444,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.126083737066,
@@ -10114,7 +10114,7 @@
     "amount": 375.659448
    },
    "valueInUsd": 0.020706797486712905,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.98754874225139,
@@ -10151,7 +10151,7 @@
     "amount": 229.228501
    },
    "valueInUsd": 0.013286473760709397,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.45909854896476,
@@ -10188,7 +10188,7 @@
     "amount": 239.430014
    },
    "valueInUsd": 0.01419995093562246,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.146109227076806,
@@ -10229,7 +10229,7 @@
     "amount": 192.448863
    },
    "valueInUsd": 0.012495361940879569,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.97389157427262,
@@ -10266,7 +10266,7 @@
     "amount": 403.25279
    },
    "valueInUsd": 0.02199630186519912,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.625511270116746,
@@ -10307,7 +10307,7 @@
     "amount": 418.974208
    },
    "valueInUsd": 0.023530751280423444,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.40817109960971,
@@ -10344,7 +10344,7 @@
     "amount": 481.517631
    },
    "valueInUsd": 0.02693525563751334,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.91870448383563,
@@ -10381,7 +10381,7 @@
     "amount": 250.54467
    },
    "valueInUsd": 0.013703993247111692,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.0236130089962,
@@ -10422,7 +10422,7 @@
     "amount": 420.902376
    },
    "valueInUsd": 0.024270906622771597,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.398850851933844,
@@ -10459,7 +10459,7 @@
     "amount": 0.037295066
    },
    "valueInUsd": 2.2667173021757483,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0019788590293367556,
@@ -10496,7 +10496,7 @@
     "amount": 0.054723052
    },
    "valueInUsd": 3.3252049409078324,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0007612824448918337,
@@ -10533,7 +10533,7 @@
     "amount": 0.025490347
    },
    "valueInUsd": 1.5365014511501893,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0022900025269296134,
@@ -10570,7 +10570,7 @@
     "amount": 0.007600176
    },
    "valueInUsd": 0.43561941659584763,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0008258275177806525,
@@ -10607,7 +10607,7 @@
     "amount": 0.002601723
    },
    "valueInUsd": 0.15747855066734565,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0006615919364600115,
@@ -10644,7 +10644,7 @@
     "amount": 0.032609576
    },
    "valueInUsd": 1.9889909207829528,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0002471576202185869,
@@ -10681,7 +10681,7 @@
     "amount": 0.227425566
    },
    "valueInUsd": 13.625678587707766,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0022227075483689566,
@@ -10718,7 +10718,7 @@
     "amount": 0.00109518
    },
    "valueInUsd": 0.06667326935545156,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0006143506392172336,
@@ -10755,7 +10755,7 @@
     "amount": 0.022329484
    },
    "valueInUsd": 1.3540560562852813,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0002794267849744679,
@@ -10792,7 +10792,7 @@
     "amount": 0.091152764
    },
    "valueInUsd": 5.527030308226948,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00044644879305661984,
@@ -10829,7 +10829,7 @@
     "amount": 1.114143773
    },
    "valueInUsd": 66.0133976221651,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00027871152726560684,
@@ -10866,7 +10866,7 @@
     "amount": 0.002251043
    },
    "valueInUsd": 0.13481192836842165,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00037149191172165005,
@@ -10903,7 +10903,7 @@
     "amount": 0.819965564
    },
    "valueInUsd": 49.38899800504357,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0005009668313339258,
@@ -10940,7 +10940,7 @@
     "amount": 0.003565734
    },
    "valueInUsd": 0.21455444734094137,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00030778854369620874,
@@ -10977,7 +10977,7 @@
     "amount": 6710.137117
    },
    "valueInUsd": 49.16163663263928,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.018916942934275,
@@ -11014,7 +11014,7 @@
     "amount": 2659.441426
    },
    "valueInUsd": 19.09505395659337,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.018916942934275,
@@ -11051,7 +11051,7 @@
     "amount": 0.686256354
    },
    "valueInUsd": 41.27585783803543,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.006070638591043192,
@@ -11088,7 +11088,7 @@
     "amount": 0.538848282
    },
    "valueInUsd": 31.537277438486505,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.005967284163259716,
@@ -11125,7 +11125,7 @@
     "amount": 22002.286485
    },
    "valueInUsd": 118.08465464571194,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.883945910049114,
@@ -11162,7 +11162,7 @@
     "amount": 24778.623641
    },
    "valueInUsd": 132.51090897317692,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.85929872382961,
@@ -11199,7 +11199,7 @@
     "amount": 0.462563693
    },
    "valueInUsd": 27.828774991202202,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.005118481303503386,
@@ -11236,7 +11236,7 @@
     "amount": 1.984408734
    },
    "valueInUsd": 114.99622878498522,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.004720256821138965,
@@ -11273,7 +11273,7 @@
     "amount": 26718.452465
    },
    "valueInUsd": 130.0233476940566,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.714299999999994,
@@ -11310,7 +11310,7 @@
     "amount": 2.087373011
    },
    "valueInUsd": 126.27641710052642,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.004478491839108481,
@@ -11347,7 +11347,7 @@
     "amount": 31831.799998
    },
    "valueInUsd": 134.4707470276988,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.88051569981174,
@@ -11384,7 +11384,7 @@
     "amount": 0.835586672
    },
    "valueInUsd": 50.509820924253546,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0040086812455064616,
@@ -11421,7 +11421,7 @@
     "amount": 5068.025952
    },
    "valueInUsd": 19.81324013862964,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.87103657213477,
@@ -11458,7 +11458,7 @@
     "amount": 9945.367184
    },
    "valueInUsd": 38.0922048900418,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.04427544782969,
@@ -11495,7 +11495,7 @@
     "amount": 0.851799002
    },
    "valueInUsd": 50.89982239629795,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0036895151852820948,
@@ -11532,7 +11532,7 @@
     "amount": 1.571287146
    },
    "valueInUsd": 94.49523029629474,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.003126008152934275,
@@ -11569,7 +11569,7 @@
     "amount": 1.230716426
    },
    "valueInUsd": 70.14126027611123,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.002900425995937505,
@@ -11606,7 +11606,7 @@
     "amount": 40842.667762
    },
    "valueInUsd": 110.64142190193193,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.89673452886076,
@@ -11643,7 +11643,7 @@
     "amount": 1.303484494
    },
    "valueInUsd": 77.7384801135333,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.002726762119392928,
@@ -11680,7 +11680,7 @@
     "amount": 21791.425852
    },
    "valueInUsd": 56.396861962031316,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.90552171963758,
@@ -11717,7 +11717,7 @@
     "amount": 29130.123597
    },
    "valueInUsd": 72.56365782596465,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.90901683093134,
@@ -11754,7 +11754,7 @@
     "amount": 0.916012479
    },
    "valueInUsd": 51.13432367041229,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0019257679681021517,
@@ -11791,7 +11791,7 @@
     "amount": 34927.003952
    },
    "valueInUsd": 70.6314268317946,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.918592571177605,
@@ -11828,7 +11828,7 @@
     "amount": 0.444375766
    },
    "valueInUsd": 25.11255140607063,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0014750384368103873,
@@ -11865,7 +11865,7 @@
     "amount": 1.445915155
    },
    "valueInUsd": 82.5301006673684,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0014750384368103873,
@@ -11902,7 +11902,7 @@
     "amount": 73683.07262
    },
    "valueInUsd": 114.50646895174376,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.80361635944699,
@@ -11939,7 +11939,7 @@
     "amount": 1.288752465
    },
    "valueInUsd": 74.89523218556896,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0018588208918826766,
@@ -11976,7 +11976,7 @@
     "amount": 41414.597835
    },
    "valueInUsd": 77.00461142796124,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.601707090639714,
@@ -12013,7 +12013,7 @@
     "amount": 0.181682991
    },
    "valueInUsd": 9.952868028228949,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0014554761217196804,
@@ -12050,7 +12050,7 @@
     "amount": 1.726268078
    },
    "valueInUsd": 94.12541723484587,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0014554761217196804,
@@ -12087,7 +12087,7 @@
     "amount": 0.273757225
    },
    "valueInUsd": 14.850213167702073,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0014554761217196804,
@@ -12124,7 +12124,7 @@
     "amount": 90757.74018
    },
    "valueInUsd": 144.82882118299108,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.7635247729663,
@@ -12161,7 +12161,7 @@
     "amount": 12374.52957
    },
    "valueInUsd": 62.68525371257047,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.62783957739838,
@@ -12198,7 +12198,7 @@
     "amount": 1.350271127
    },
    "valueInUsd": 80.22253568376316,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.004570397806369227,
@@ -12235,7 +12235,7 @@
     "amount": 37776.677083
    },
    "valueInUsd": 141.49355382475724,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.64362961187413,
@@ -12272,7 +12272,7 @@
     "amount": 5755.781823
    },
    "valueInUsd": 21.174640834789358,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.521240169192396,
@@ -12309,7 +12309,7 @@
     "amount": 1.223953361
    },
    "valueInUsd": 73.89711328495882,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0037560125780980126,
@@ -12346,7 +12346,7 @@
     "amount": 22519.80913
    },
    "valueInUsd": 83.90970011809537,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.7923573516892,
@@ -12383,7 +12383,7 @@
     "amount": 2.333510803
    },
    "valueInUsd": 139.91214723928857,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00373481564422817,
@@ -12420,7 +12420,7 @@
     "amount": 38843.807607
    },
    "valueInUsd": 131.61713648654992,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.636716369213325,
@@ -12457,7 +12457,7 @@
     "amount": 13082.251706
    },
    "valueInUsd": 42.083152302366614,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.65972269310084,
@@ -12494,7 +12494,7 @@
     "amount": 1.608256824
    },
    "valueInUsd": 95.93049191710189,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.002883006204996106,
@@ -12531,7 +12531,7 @@
     "amount": 0.717244415
    },
    "valueInUsd": 42.67260327878187,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0027995880822050496,
@@ -12568,7 +12568,7 @@
     "amount": 14716.565012
    },
    "valueInUsd": 42.98158341261455,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.68004702199927,
@@ -12605,7 +12605,7 @@
     "amount": 1.850829679
    },
    "valueInUsd": 106.85334748651256,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.002721361932835425,
@@ -12642,7 +12642,7 @@
     "amount": 7968.741019
    },
    "valueInUsd": 22.313833164654184,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.67683227853379,
@@ -12679,7 +12679,7 @@
     "amount": 29874.540373
    },
    "valueInUsd": 81.78645972564105,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.665835211063005,
@@ -12716,7 +12716,7 @@
     "amount": 34990.346936
    },
    "valueInUsd": 90.2530705606893,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.665835211063005,
@@ -12753,7 +12753,7 @@
     "amount": 1.945277972
    },
    "valueInUsd": 117.89435492740866,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0023084657524087746,
@@ -12790,7 +12790,7 @@
     "amount": 37881.581876
    },
    "valueInUsd": 91.29871102360181,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.5474016751239,
@@ -12827,7 +12827,7 @@
     "amount": 16786.953164
    },
    "valueInUsd": 40.14435534592605,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.55554328529537,
@@ -12864,7 +12864,7 @@
     "amount": 2.386654762
    },
    "valueInUsd": 146.00894241952003,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0023807057369380747,
@@ -12901,7 +12901,7 @@
     "amount": 0.157909
    },
    "valueInUsd": 0.04004659964541181,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.35813976456339,
@@ -12938,7 +12938,7 @@
     "amount": 0.103337
    },
    "valueInUsd": 0.02552462161478342,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.882231698483324,
@@ -12975,7 +12975,7 @@
     "amount": 0.103098
    },
    "valueInUsd": 0.024953363528892922,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.7845734158455,
@@ -13012,7 +13012,7 @@
     "amount": 0.00026954
    },
    "valueInUsd": 0.01617714832964944,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.23702086868735625,
@@ -13049,7 +13049,7 @@
     "amount": 0.163821
    },
    "valueInUsd": 0.03822025328310548,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.836106644559095,
@@ -13086,7 +13086,7 @@
     "amount": 0.000361952
    },
    "valueInUsd": 0.021925893946670952,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.6478517298980898,
@@ -13123,7 +13123,7 @@
     "amount": 0.134808
    },
    "valueInUsd": 0.031223407359374997,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.55448699999999,
@@ -13160,7 +13160,7 @@
     "amount": 0.111666
    },
    "valueInUsd": 0.025503590553059362,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.80042757676311,
@@ -13197,7 +13197,7 @@
     "amount": 0.000169725
    },
    "valueInUsd": 0.010374381988581143,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.6067599712586936,
@@ -13234,7 +13234,7 @@
     "amount": 0.000441905
    },
    "valueInUsd": 0.027137357102566904,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.6058257155549159,
@@ -13271,7 +13271,7 @@
     "amount": 0.000441602
    },
    "valueInUsd": 0.027002166665545457,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.5995019352488945,
@@ -13308,7 +13308,7 @@
     "amount": 0.175143
    },
    "valueInUsd": 0.03935978961887151,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.87616617127933,
@@ -13345,7 +13345,7 @@
     "amount": 0.036255
    },
    "valueInUsd": 0.021433606735379116,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.74476114400609,
@@ -13382,7 +13382,7 @@
     "amount": 0.000266666
    },
    "valueInUsd": 0.016330919773164282,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.5892873298872111,
@@ -13419,7 +13419,7 @@
     "amount": 0.022974
    },
    "valueInUsd": 0.01352085040506748,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.91131656155386,
@@ -13456,7 +13456,7 @@
     "amount": 0.000400801
    },
    "valueInUsd": 0.024647357564026095,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.5809767481620332,
@@ -13493,7 +13493,7 @@
     "amount": 0.000173829
    },
    "valueInUsd": 0.010844374054213353,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.5118892638288106,
@@ -13530,7 +13530,7 @@
     "amount": 0.000180046
    },
    "valueInUsd": 0.01123209444350204,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.5109910578909986,
@@ -13567,7 +13567,7 @@
     "amount": 0.021566
    },
    "valueInUsd": 0.011008182161857756,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.18468773645244,
@@ -13604,7 +13604,7 @@
     "amount": 0.064053
    },
    "valueInUsd": 0.031101140298843127,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.23439354475535,
@@ -13641,7 +13641,7 @@
     "amount": 6.7e-8
    },
    "valueInUsd": 0.000023144964443688862,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000007782095753611597,
@@ -13678,7 +13678,7 @@
     "amount": 0.088191
    },
    "valueInUsd": 0.04064569941013751,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.245229903134494,
@@ -13715,7 +13715,7 @@
     "amount": 0.065236
    },
    "valueInUsd": 0.02792502800092605,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.04324940142929,
@@ -13752,7 +13752,7 @@
     "amount": 0.042361
    },
    "valueInUsd": 0.017433158866959956,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.10273025722973,
@@ -13789,7 +13789,7 @@
     "amount": 0.028163
    },
    "valueInUsd": 0.011316858048120272,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.30960862952529,
@@ -13826,7 +13826,7 @@
     "amount": 0.000354451
    },
    "valueInUsd": 0.022171252091386578,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.39068285623588683,
@@ -13863,7 +13863,7 @@
     "amount": 0.000148503
    },
    "valueInUsd": 0.00933572748167151,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.38377569192105193,
@@ -13900,7 +13900,7 @@
     "amount": 0.112895
    },
    "valueInUsd": 0.04267046236989452,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.979908298431084,
@@ -13937,7 +13937,7 @@
     "amount": 0.024858
    },
    "valueInUsd": 0.00903295207998205,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.043341140469195,
@@ -13974,7 +13974,7 @@
     "amount": 3e-9
    },
    "valueInUsd": 0.000001862163289301133,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000005132556321699639,
@@ -14011,7 +14011,7 @@
     "amount": 0.033154
    },
    "valueInUsd": 0.016791635581791406,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.479232618115375,
@@ -14048,7 +14048,7 @@
     "amount": 0.032201
    },
    "valueInUsd": 0.01630053819114374,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.489758609834425,
@@ -14085,7 +14085,7 @@
     "amount": 0.000290246
    },
    "valueInUsd": 0.017668855093438556,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.5059954492808659,
@@ -14122,7 +14122,7 @@
     "amount": 0.024403
    },
    "valueInUsd": 0.007569811096956661,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 56.169619394634154,
@@ -14159,7 +14159,7 @@
     "amount": 0.120981
    },
    "valueInUsd": 0.037478072196374196,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 56.202411363989604,
@@ -14196,7 +14196,7 @@
     "amount": 0.092703
    },
    "valueInUsd": 0.028528819046829804,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 56.98321801093733,
@@ -14233,7 +14233,7 @@
     "amount": 0.051517
    },
    "valueInUsd": 0.015891217998485634,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 56.9951545224489,
@@ -14270,7 +14270,7 @@
     "amount": 0.099785
    },
    "valueInUsd": 0.02897178097054943,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 54.95687558078549,
@@ -14307,7 +14307,7 @@
     "amount": 0.020067
    },
    "valueInUsd": 0.005840800709970371,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 54.738348234090296,
@@ -14344,7 +14344,7 @@
     "amount": 0.106519
    },
    "valueInUsd": 0.03013167967896265,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 54.765654377577775,
@@ -14381,7 +14381,7 @@
     "amount": 0.06942
    },
    "valueInUsd": 0.01980740469302228,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 54.64880491606345,
@@ -14418,7 +14418,7 @@
     "amount": 0.036637
    },
    "valueInUsd": 0.010322877018182531,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 55.84249997664428,
@@ -14455,7 +14455,7 @@
     "amount": 0.128403
    },
    "valueInUsd": 0.036805797323150785,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 55.93756242309916,
@@ -14492,7 +14492,7 @@
     "amount": 4190.128718
    },
    "valueInUsd": 0.017889555306938417,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.34553758091839,
@@ -14529,7 +14529,7 @@
     "amount": 0.002689848
    },
    "valueInUsd": 0.16427095403155617,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000045649231787124856,
@@ -14566,7 +14566,7 @@
     "amount": 0.002831418
    },
    "valueInUsd": 0.17290252638055645,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00004527866008727307,
@@ -14603,7 +14603,7 @@
     "amount": 3656.776014
    },
    "valueInUsd": 0.16167298905922636,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.292603751455395,
@@ -14640,7 +14640,7 @@
     "amount": 0.000082027
    },
    "valueInUsd": 0.21394401993140907,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00005224241284767171,
@@ -14677,7 +14677,7 @@
     "amount": 3128.457337
    },
    "valueInUsd": 0.13273569724851372,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.894131524319285,
@@ -14714,7 +14714,7 @@
     "amount": 0.00253414
    },
    "valueInUsd": 0.15377939122596876,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00004720612124558697,
@@ -14751,7 +14751,7 @@
     "amount": 3863.310638
    },
    "valueInUsd": 0.17511924206393675,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.614208771801984,
@@ -14788,7 +14788,7 @@
     "amount": 0.002814867
    },
    "valueInUsd": 0.1694994541203297,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003875760021989055,
@@ -14825,7 +14825,7 @@
     "amount": 0.002815118
    },
    "valueInUsd": 0.1705350543795472,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000038143607207046305,
@@ -14862,7 +14862,7 @@
     "amount": 4541.460431
    },
    "valueInUsd": 0.17640367089766146,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.54576401723735,
@@ -14899,7 +14899,7 @@
     "amount": 3937.405333
    },
    "valueInUsd": 0.13632873111441568,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.574966095491995,
@@ -14936,7 +14936,7 @@
     "amount": 3923.78533
    },
    "valueInUsd": 0.15520346183468467,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.8280451717434,
@@ -14973,7 +14973,7 @@
     "amount": 4022.985123
    },
    "valueInUsd": 0.12874330513064092,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.389762959914094,
@@ -15010,7 +15010,7 @@
     "amount": 0.002853838
    },
    "valueInUsd": 0.1751504223599887,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003575496912426204,
@@ -15047,7 +15047,7 @@
     "amount": 0.002413832
    },
    "valueInUsd": 0.14925524839621993,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003206380042268131,
@@ -15084,7 +15084,7 @@
     "amount": 4615.143132
    },
    "valueInUsd": 0.14783690977130523,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.025530113123,
@@ -15121,7 +15121,7 @@
     "amount": 5482.726545
    },
    "valueInUsd": 0.1636745098426105,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.0230994953012,
@@ -15158,7 +15158,7 @@
     "amount": 1.372966524
    },
    "valueInUsd": 83.85081005061804,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000013322749221575499,
@@ -15195,7 +15195,7 @@
     "amount": 1.406102864
    },
    "valueInUsd": 83.85081005061804,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000013322749221575499,
@@ -15232,7 +15232,7 @@
     "amount": 12587613.660824
    },
    "valueInUsd": 149.41296047113497,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.0665251147449,
@@ -15269,7 +15269,7 @@
     "amount": 1.335793838
    },
    "valueInUsd": 81.76617559801326,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000022966752225424846,
@@ -15306,7 +15306,7 @@
     "amount": 1.482003619
    },
    "valueInUsd": 81.7661755979903,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000022966752225424846,
@@ -15343,7 +15343,7 @@
     "amount": 2.275443146
    },
    "valueInUsd": 142.56664983448266,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000010856531426575724,
@@ -15380,7 +15380,7 @@
     "amount": 7120395.151691
    },
    "valueInUsd": 153.09563160831703,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.02311905140153,
@@ -15417,7 +15417,7 @@
     "amount": 13131878.335054
    },
    "valueInUsd": 149.31005199998486,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.02311905140153,
@@ -15454,7 +15454,7 @@
     "amount": 1.37852074
    },
    "valueInUsd": 77.19403884108377,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001993126243009934,
@@ -15491,7 +15491,7 @@
     "amount": 1.371963503
    },
    "valueInUsd": 77.19403884106383,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001993126243009934,
@@ -15528,7 +15528,7 @@
     "amount": 7746026.034407
    },
    "valueInUsd": 148.36179132797398,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.644469403005075,
@@ -15565,7 +15565,7 @@
     "amount": 2.459641952
    },
    "valueInUsd": 155.40668676074134,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000009950368524324475,
@@ -15602,7 +15602,7 @@
     "amount": 15618184.028143
    },
    "valueInUsd": 148.54473379453145,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.707464978701,
@@ -15639,7 +15639,7 @@
     "amount": 1.543794542
    },
    "valueInUsd": 66.19253962193916,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000014178939776894859,
@@ -15676,7 +15676,7 @@
     "amount": 1.612737587
    },
    "valueInUsd": 66.192539621925,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000014178939776894859,
@@ -15713,7 +15713,7 @@
     "amount": 9336740.357667
    },
    "valueInUsd": 147.95196312381998,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.8162154907467,
@@ -15750,7 +15750,7 @@
     "amount": 1.20742701
    },
    "valueInUsd": 78.77196637417221,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001803529257832656,
@@ -15787,7 +15787,7 @@
     "amount": 1.350600305
    },
    "valueInUsd": 78.77196637417221,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001803529257832656,
@@ -15824,7 +15824,7 @@
     "amount": 8735313.389796
    },
    "valueInUsd": 149.83074598693406,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.23992489636278,
@@ -15861,7 +15861,7 @@
     "amount": 2.531763968
    },
    "valueInUsd": 142.16635192856953,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001791928814587258,
@@ -15898,7 +15898,7 @@
     "amount": 7933705.333117
    },
    "valueInUsd": 151.40217933364033,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.89022861187589,
@@ -15935,7 +15935,7 @@
     "amount": 1.549162488
    },
    "valueInUsd": 82.36713534996846,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000018549869824036533,
@@ -15972,7 +15972,7 @@
     "amount": 1.419235154
    },
    "valueInUsd": 82.3671353499499,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000018549869824036533,
@@ -16009,7 +16009,7 @@
     "amount": 8880615.996909
    },
    "valueInUsd": 154.29657962516583,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.21636275208299,
@@ -16046,7 +16046,7 @@
     "amount": 2.606431668
    },
    "valueInUsd": 144.9409800906204,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000003704422177456721,
@@ -16083,7 +16083,7 @@
     "amount": 39126474.561312
    },
    "valueInUsd": 153.897543344791,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.0554610261254,
@@ -16120,7 +16120,7 @@
     "amount": 2.344471818
    },
    "valueInUsd": 149.29489759897132,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000009630780201671487,
@@ -16157,7 +16157,7 @@
     "amount": 15501848.705161
    },
    "valueInUsd": 154.84972152589705,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.2858318188093,
@@ -16194,7 +16194,7 @@
     "amount": 1.669723085
    },
    "valueInUsd": 57.67675989656178,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000004044283158885532,
@@ -16231,7 +16231,7 @@
     "amount": 1.503400451
    },
    "valueInUsd": 57.67675989656178,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000004044283158885532,
@@ -16268,7 +16268,7 @@
     "amount": 28522612.107336
    },
    "valueInUsd": 154.32092258739416,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.226178462658936,
@@ -16305,7 +16305,7 @@
     "amount": 2.435540253
    },
    "valueInUsd": 159.58350829295,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000009275523610015003,
@@ -16342,7 +16342,7 @@
     "amount": 17204797.810082
    },
    "valueInUsd": 154.25618215282518,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 62.000198932407066,
@@ -16379,7 +16379,7 @@
     "amount": 1.490110157
    },
    "valueInUsd": 74.78122651553149,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000011304914787132436,
@@ -16416,7 +16416,7 @@
     "amount": 1.484628534
    },
    "valueInUsd": 74.78122651552019,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000011304914787132436,
@@ -16453,7 +16453,7 @@
     "amount": 13229861.157493
    },
    "valueInUsd": 153.638928288041,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.7556431710931,
@@ -16490,7 +16490,7 @@
     "amount": 2.137720781
    },
    "valueInUsd": 145.2445824882303,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000011047486751812362,
@@ -16527,7 +16527,7 @@
     "amount": 13147296.371675
    },
    "valueInUsd": 151.99742827860328,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.289285596210995,
@@ -16564,7 +16564,7 @@
     "amount": 0.903404204
    },
    "valueInUsd": 78.6953474721355,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000008003703225499162,
@@ -16601,7 +16601,7 @@
     "amount": 1.435423164
    },
    "valueInUsd": 54.258729535149335,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000005518379199554691,
@@ -16638,7 +16638,7 @@
     "amount": 19664733.999986
    },
    "valueInUsd": 152.0049255760393,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.14402915318139,
@@ -16675,7 +16675,7 @@
     "amount": 2.406176599
    },
    "valueInUsd": 145.57411044677204,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000018706709160099933,
@@ -16712,7 +16712,7 @@
     "amount": 7781919.802189
    },
    "valueInUsd": 151.52144462087998,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.9188101788033,
@@ -16749,7 +16749,7 @@
     "amount": 2.495718245
    },
    "valueInUsd": 151.8369942032287,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000022363308921800595,
@@ -16786,7 +16786,7 @@
     "amount": 6789558.501122
    },
    "valueInUsd": 151.56126366608055,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.20403766118292,
@@ -16823,7 +16823,7 @@
     "amount": 5.180019765
    },
    "valueInUsd": 267.5303551585812,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000034391719745900015,
@@ -16860,7 +16860,7 @@
     "amount": 7778917.632942
    },
    "valueInUsd": 152.81537474584988,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.43190563374666,
@@ -16897,7 +16897,7 @@
     "amount": 1.278390571
    },
    "valueInUsd": 86.96230601452382,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00002130754489474575,
@@ -16934,7 +16934,7 @@
     "amount": 1.451763028
    },
    "valueInUsd": 75.95963578949687,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001861166548990695,
@@ -16975,7 +16975,7 @@
     "amount": 8162583.389508
    },
    "valueInUsd": 156.2024234063222,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.7697293742638,
@@ -17012,7 +17012,7 @@
     "amount": 1.412849817
    },
    "valueInUsd": 93.48045964380704,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001770555551054159,
@@ -17049,7 +17049,7 @@
     "amount": 1.531519295
    },
    "valueInUsd": 93.48045964380704,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001770555551054159,
@@ -17086,7 +17086,7 @@
     "amount": 10559449.50026
    },
    "valueInUsd": 155.8815858139268,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.71191806261773,
@@ -17123,7 +17123,7 @@
     "amount": 1.29011083
    },
    "valueInUsd": 84.46600494269487,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00001235828806202203,
@@ -17160,7 +17160,7 @@
     "amount": 1235541.347141
    },
    "valueInUsd": 94.43879467415833,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.28419855330805,
@@ -17197,7 +17197,7 @@
     "amount": 0.785652727
    },
    "valueInUsd": 47.79271459129644,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00007528948775177975,
@@ -17234,7 +17234,7 @@
     "amount": 1602306.995374
    },
    "valueInUsd": 114.97776452596548,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.21808498591658,
@@ -17271,7 +17271,7 @@
     "amount": 1.943581046
    },
    "valueInUsd": 121.1348210052361,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00007280930410663407,
@@ -17308,7 +17308,7 @@
     "amount": 833509.04303
    },
    "valueInUsd": 59.2086555640647,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.08324439317642,
@@ -17345,7 +17345,7 @@
     "amount": 1.55208801
    },
    "valueInUsd": 93.14574314126286,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00006988475629395536,
@@ -17382,7 +17382,7 @@
     "amount": 1532133.784926
    },
    "valueInUsd": 106.42771491989376,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.13491930314618,
@@ -17419,7 +17419,7 @@
     "amount": 208243.646921
    },
    "valueInUsd": 14.262622489056426,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.12322898324923,
@@ -17456,7 +17456,7 @@
     "amount": 1044310.589361
    },
    "valueInUsd": 63.12881265394469,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.069548689663,
@@ -17493,7 +17493,7 @@
     "amount": 1.646408591
    },
    "valueInUsd": 98.94795803240831,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000052821258733132244,
@@ -17530,7 +17530,7 @@
     "amount": 0.773102238
    },
    "valueInUsd": 46.93725195941168,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000052821258733132244,
@@ -17567,7 +17567,7 @@
     "amount": 1720309.846582
    },
    "valueInUsd": 91.14132773955575,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.88074826100289,
@@ -17604,7 +17604,7 @@
     "amount": 1.58810045
    },
    "valueInUsd": 92.32532414397394,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000050610314765849166,
@@ -17641,7 +17641,7 @@
     "amount": 965995.053383
    },
    "valueInUsd": 43.728563796913825,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.6250117488704,
@@ -17678,7 +17678,7 @@
     "amount": 2462731.587519
    },
    "valueInUsd": 112.14987924518573,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.6250117488704,
@@ -17715,7 +17715,7 @@
     "amount": 2110435.707472
    },
    "valueInUsd": 117.17970077927384,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.12709052129236,
@@ -17752,7 +17752,7 @@
     "amount": 0.166205715
    },
    "valueInUsd": 9.966083838733397,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00007570115010078536,
@@ -17789,7 +17789,7 @@
     "amount": 276504.808525
    },
    "valueInUsd": 20.97638996765053,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.200593993551855,
@@ -17826,7 +17826,7 @@
     "amount": 1.114242826
    },
    "valueInUsd": 68.73792609867913,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0000784648811764079,
@@ -17863,7 +17863,7 @@
     "amount": 1.535946272
    },
    "valueInUsd": 97.16337258967319,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0000828218538908349,
@@ -17900,7 +17900,7 @@
     "amount": 1.911441417
    },
    "valueInUsd": 116.45325586460312,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0000828218538908349,
@@ -17937,7 +17937,7 @@
     "amount": 874872.101486
    },
    "valueInUsd": 76.59646431006952,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.045737373737396,
@@ -17974,7 +17974,7 @@
     "amount": 1.488736698
    },
    "valueInUsd": 90.4087766355193,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00008654640916195129,
@@ -18011,7 +18011,7 @@
     "amount": 0.53232595
    },
    "valueInUsd": 32.64818328266335,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00008654640916195129,
@@ -18048,7 +18048,7 @@
     "amount": 1056328.417126
    },
    "valueInUsd": 92.29625626909501,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.21253209189519,
@@ -18085,7 +18085,7 @@
     "amount": 473164.414269
    },
    "valueInUsd": 37.70952020069096,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.188920854991196,
@@ -18122,7 +18122,7 @@
     "amount": 0.898707033
    },
    "valueInUsd": 53.93787926303622,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00007907133831888255,
@@ -18159,7 +18159,7 @@
     "amount": 1.082539869
    },
    "valueInUsd": 63.95319011456835,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00007724222979665659,
@@ -18196,7 +18196,7 @@
     "amount": 1538665.402931
    },
    "valueInUsd": 78.76846859867183,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.02022140815892,
@@ -18233,7 +18233,7 @@
     "amount": 2147827.539818
    },
    "valueInUsd": 100.00265751043001,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.93441834400122,
@@ -18270,7 +18270,7 @@
     "amount": 1.881818375
    },
    "valueInUsd": 117.3497751939755,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00004740348671681181,
@@ -18307,7 +18307,7 @@
     "amount": 536116.268239
    },
    "valueInUsd": 25.427293873726228,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.0673883574164,
@@ -18344,7 +18344,7 @@
     "amount": 0.558472571
    },
    "valueInUsd": 34.230338180472245,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000049359481423727265,
@@ -18381,7 +18381,7 @@
     "amount": 0.872455354
    },
    "valueInUsd": 52.70668382535469,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00006121093676428946,
@@ -18418,7 +18418,7 @@
     "amount": 180598.860427
    },
    "valueInUsd": 11.113810979395668,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.883945910049114,
@@ -18455,7 +18455,7 @@
     "amount": 927054.5469
    },
    "valueInUsd": 65.52578185540165,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.85803345259602,
@@ -18492,7 +18492,7 @@
     "amount": 0.891091964
    },
    "valueInUsd": 54.03114780004977,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00006900573817687264,
@@ -18529,7 +18529,7 @@
     "amount": 1798593.458431
    },
    "valueInUsd": 106.26459866976705,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.04427544782969,
@@ -18566,7 +18566,7 @@
     "amount": 1.571200756
    },
    "valueInUsd": 95.26976944420063,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00006021796710352809,
@@ -18603,7 +18603,7 @@
     "amount": 145076.003249
    },
    "valueInUsd": 8.862487277587352,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.036139318831,
@@ -18640,7 +18640,7 @@
     "amount": 1.500290026
    },
    "valueInUsd": 92.22332552755331,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00006194523592678058,
@@ -18677,7 +18677,7 @@
     "amount": 804049.736112
    },
    "valueInUsd": 48.19601785445639,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.90901683093134,
@@ -18714,7 +18714,7 @@
     "amount": 504843.425261
    },
    "valueInUsd": 30.794500951950155,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.89196499238399,
@@ -18751,7 +18751,7 @@
     "amount": 1435688.951377
    },
    "valueInUsd": 83.81433844376816,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.89196499238399,
@@ -18788,7 +18788,7 @@
     "amount": 1.501465873
    },
    "valueInUsd": 88.89663826463672,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00005505571622726187,
@@ -18825,7 +18825,7 @@
     "amount": 0.776912904
    },
    "valueInUsd": 45.833495195483515,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00004965271021712053,
@@ -18862,7 +18862,7 @@
     "amount": 1497167.279467
    },
    "valueInUsd": 87.19360489995489,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.97981535306542,
@@ -18899,7 +18899,7 @@
     "amount": 501395.908088
    },
    "valueInUsd": 29.78388435225764,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.11184704328879,
@@ -18936,7 +18936,7 @@
     "amount": 1.035146788
    },
    "valueInUsd": 60.56262485793261,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000055315821576319626,
@@ -18973,7 +18973,7 @@
     "amount": 594716.558976
    },
    "valueInUsd": 31.651145750451285,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.88335472173534,
@@ -19010,7 +19010,7 @@
     "amount": 1082349.171452
    },
    "valueInUsd": 55.054486495012256,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.644469403005075,
@@ -19047,7 +19047,7 @@
     "amount": 1.874401077
    },
    "valueInUsd": 113.26651037164342,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000048011626754219696,
@@ -19084,7 +19084,7 @@
     "amount": 2204499.932645
    },
    "valueInUsd": 99.5070285051771,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.60703504491676,
@@ -19121,7 +19121,7 @@
     "amount": 0.920291041
    },
    "valueInUsd": 55.232469489923204,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00004203269055643848,
@@ -19158,7 +19158,7 @@
     "amount": 1.723064384
    },
    "valueInUsd": 103.72914845534554,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00004186519372778781,
@@ -19195,7 +19195,7 @@
     "amount": 1912263.175416
    },
    "valueInUsd": 78.58510843057974,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.60565911387241,
@@ -19232,7 +19232,7 @@
     "amount": 0.101386266
    },
    "valueInUsd": 5.808457613634254,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00003354751332239302,
@@ -19269,7 +19269,7 @@
     "amount": 1539072.788288
    },
    "valueInUsd": 42.458596069408976,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.3733804636087,
@@ -19306,7 +19306,7 @@
     "amount": 0.798848604
    },
    "valueInUsd": 47.20838821270604,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0000236231165617816,
@@ -19343,7 +19343,7 @@
     "amount": 1040278.868807
    },
    "valueInUsd": 24.71970597485573,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.522711114459696,
@@ -19380,7 +19380,7 @@
     "amount": 0.170229349
    },
    "valueInUsd": 9.648786849438228,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0020945297854277098,
@@ -19417,7 +19417,7 @@
     "amount": 0.000754183
    },
    "valueInUsd": 0.04269530744408526,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0008258275177806525,
@@ -19454,7 +19454,7 @@
     "amount": 0.000159705
    },
    "valueInUsd": 0.009661367954980954,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0006868220604290078,
@@ -19491,7 +19491,7 @@
     "amount": 0.004457876
    },
    "valueInUsd": 0.27213009534873267,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00028290173919080704,
@@ -19528,7 +19528,7 @@
     "amount": 0.226897354
    },
    "valueInUsd": 11.938608814911852,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0002554678227567757,
@@ -19565,7 +19565,7 @@
     "amount": 599.28864
    },
    "valueInUsd": 598.8566943383619,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.885669433836185,
@@ -19602,7 +19602,7 @@
     "amount": 0.927019688
    },
    "valueInUsd": 55.596534666416694,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0019302783560081968,
@@ -19639,7 +19639,7 @@
     "amount": 1
    },
    "valueInUsd": 596.9827024375893,
-   "fillmark": {
+   "slipmark": {
     "priced": false,
     "reason": "H9qn…oQ6k: Coingecko 404 on /onchain/networks/solana/tokens/H9qnKwtxpbdS5kJa7vwF5mRsWxqwk6F1hyaferfToQ6k/pools: Not found",
     "markSold": 59.64987138795248,
@@ -19676,7 +19676,7 @@
     "amount": 10.041130226
    },
    "valueInUsd": 598.9952824206871,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.9983254707011451,
@@ -19713,7 +19713,7 @@
     "amount": 596.27068
    },
    "valueInUsd": 595.1672852188382,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.51672852188381,
@@ -19750,7 +19750,7 @@
     "amount": 9.578008888
    },
    "valueInUsd": 564.6488292931539,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0021419665069349995,
@@ -19787,7 +19787,7 @@
     "amount": 263597.946476
    },
    "valueInUsd": 595.227111144597,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.522711114459696,
@@ -19824,7 +19824,7 @@
     "amount": 0.247514533
    },
    "valueInUsd": 15.252127971992772,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0022159594344791367,
@@ -19861,7 +19861,7 @@
     "amount": 5.039025493
    },
    "valueInUsd": 300.3920746623234,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.001306915541078,
@@ -19898,7 +19898,7 @@
     "amount": 0.60072311
    },
    "valueInUsd": 34.84413106805573,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0022837684640665576,
@@ -19935,7 +19935,7 @@
     "amount": 5.031886033
    },
    "valueInUsd": 300.4760998512574,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.0015869995041913,
@@ -19972,7 +19972,7 @@
     "amount": 0.00575283
    },
    "valueInUsd": 0.33847948797507665,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0015782403263081002,
@@ -20009,7 +20009,7 @@
     "amount": 536.118987
    },
    "valueInUsd": 536.8686301906232,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.65207002118035,
@@ -20046,7 +20046,7 @@
     "amount": 6.035582491
    },
    "valueInUsd": 360.18990445785903,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.0005275123829418,
@@ -20083,7 +20083,7 @@
     "amount": 1.564666214
    },
    "valueInUsd": 107.52274369656672,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00016994251358199344,
@@ -20120,7 +20120,7 @@
     "amount": 1
    },
    "valueInUsd": 238.58281199496014,
-   "fillmark": {
+   "slipmark": {
     "priced": false,
     "reason": "CcHy…gENX: Coingecko 404 on /onchain/networks/solana/tokens/CcHyZCFraBkqTWUsJnQ98mk3AhfvrYpRDN2iPqWsgENX/pools: Not found",
     "markSold": 59.59356719402055,
@@ -20157,7 +20157,7 @@
     "amount": 3.355358863
    },
    "valueInUsd": 200.10178763051866,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 1.0005089381525933,
@@ -20194,7 +20194,7 @@
     "amount": 607.386982
    },
    "valueInUsd": 609.0686620445483,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.906866204454836,
@@ -20231,7 +20231,7 @@
     "amount": 0.010486004
    },
    "valueInUsd": 0.6131636318639245,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0007836079860507826,
@@ -20268,7 +20268,7 @@
     "amount": 2.18684167
    },
    "valueInUsd": 133.9552656195023,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0007836079860507826,
@@ -20305,7 +20305,7 @@
     "amount": 10456.609528
    },
    "valueInUsd": 12.016340921054308,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.08170460527153,
@@ -20342,7 +20342,7 @@
     "amount": 0.137818589
    },
    "valueInUsd": 8.636264930237067,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0003557183944361463,
@@ -20379,7 +20379,7 @@
     "amount": 68576.69736
    },
    "valueInUsd": 11.995320394158393,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.97660197079196,
@@ -20416,7 +20416,7 @@
     "amount": 0.37008714
    },
    "valueInUsd": 22.233287505852207,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0000956259159625551,
@@ -20453,7 +20453,7 @@
     "amount": 0.0281302
    },
    "valueInUsd": 1.7415659534736159,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.000022956161898518028,
@@ -20490,7 +20490,7 @@
     "amount": 37213.81996
    },
    "valueInUsd": 11.925574436012035,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 59.62787218006017,
@@ -20527,7 +20527,7 @@
     "amount": 0.074964234
    },
    "valueInUsd": 4.525115197176435,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0012514557955498682,
@@ -20564,7 +20564,7 @@
     "amount": 0.237827944
    },
    "valueInUsd": 14.39062482528364,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0001819529057488673,
@@ -20601,7 +20601,7 @@
     "amount": 0.367463717
    },
    "valueInUsd": 22.228908094207554,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00033779592873479144,
@@ -20638,7 +20638,7 @@
     "amount": 0.245508836
    },
    "valueInUsd": 14.731476443469305,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.7887615181355366,
@@ -20675,7 +20675,7 @@
     "amount": 0.037941105
    },
    "valueInUsd": 2.3093991117405546,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00002953576885798919,
@@ -20712,7 +20712,7 @@
     "amount": 9779.897858
    },
    "valueInUsd": 12.17958233769307,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.89791168846535,
@@ -20749,7 +20749,7 @@
     "amount": 62130.163182
    },
    "valueInUsd": 12.17382208454411,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.869110422720546,
@@ -20786,7 +20786,7 @@
     "amount": 0.107166033
    },
    "valueInUsd": 13.478063780291048,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0008704796301523448,
@@ -20823,7 +20823,7 @@
     "amount": 0.656995451
    },
    "valueInUsd": 41.36195881836051,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0000428141651977436,
@@ -20860,7 +20860,7 @@
     "amount": 1584.389488
    },
    "valueInUsd": 8.163951251424805,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.97050971937869,
@@ -20897,7 +20897,7 @@
     "amount": 0.3034107
    },
    "valueInUsd": 18.92954266697079,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.002812487369980506,
@@ -20934,7 +20934,7 @@
     "amount": 0.246105045
    },
    "valueInUsd": 15.015924170583627,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0004907992697172007,
@@ -20971,7 +20971,7 @@
     "amount": 0.244690338
    },
    "valueInUsd": 14.810915361804778,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.0018023644900598595,
@@ -21008,7 +21008,7 @@
     "amount": 2903.510965
    },
    "valueInUsd": 11.869629696232082,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 60.49760293696269,
@@ -21045,7 +21045,7 @@
     "amount": 35362.803528
    },
    "valueInUsd": 12.219770123213817,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 61.09885061606908,
@@ -21082,7 +21082,7 @@
     "amount": 0.188666566
    },
    "valueInUsd": 11.674714793322208,
-   "fillmark": {
+   "slipmark": {
     "priced": true,
     "reason": null,
     "markSold": 0.00022677609167300356,

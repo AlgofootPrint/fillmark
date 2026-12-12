@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
-/** POST { wallet } → an unsigned Memo transaction sealing that wallet's Fillmark headline. The wallet signs it. */
+/** POST { wallet } → an unsigned Memo transaction sealing that wallet's Slipmark headline. The wallet signs it. */
 export async function POST(req: Request) {
   const wait = limited(`seal:${clientIp(req)}`, 5);
   if (wait) return tooMany(wait);

@@ -36,7 +36,7 @@ export async function GET(req: Request) {
           }
         };
         // The bundled demo is always served from recorded fixtures (unless we are re-recording it).
-        if (cfg && process.env.FILLMARK_MODE !== "record") await modeScope.run("replay", run);
+        if (cfg && process.env.SLIPMARK_MODE !== "record") await modeScope.run("replay", run);
         else await run();
       } catch (e) {
         send({ type: "error", code: "upstream", message: (e as Error).message });

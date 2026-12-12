@@ -11,7 +11,7 @@ export interface StudySummary {
   wallets: { sampled: number; withSwaps: number };
   swaps: number;
   coverage: {
-    fillmark: { priced: number; of: number; pct: number | null };
+    slipmark: { priced: number; of: number; pct: number | null };
     baseline: { priced: number; of: number; pct: number | null };
     rescuedByPoolChoice: number;
     lostByPoolChoice: number;
@@ -36,7 +36,7 @@ export const demoExpected = () =>
   read<{ swaps: number; priced: number; totalCostUsd: number; weightedBps: number; reconciled: number; offPoolUsd: number; volumeUsd: number }>(
     "fixtures/demo-expected.json",
   );
-export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/AlgofootPrint/fillmark";
+export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/AlgofootPrint/slipmark";
 
 export interface AppIndexApp {
   id: string;

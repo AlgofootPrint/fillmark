@@ -5,9 +5,9 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 /**
  * Record/replay layer for upstream HTTP (Coingecko + Solana RPC).
- * - FILLMARK_MODE=record  → live call, response saved to fixtures/<kind>/<hash>.json
- * - FILLMARK_MODE=replay  → served only from fixtures (no network, no keys); a miss is an explicit error
- * - FILLMARK_MODE=live    → live call
+ * - SLIPMARK_MODE=record  → live call, response saved to fixtures/<kind>/<hash>.json
+ * - SLIPMARK_MODE=replay  → served only from fixtures (no network, no keys); a miss is an explicit error
+ * - SLIPMARK_MODE=live    → live call
  * - unset                 → live if a Coingecko key is configured, otherwise replay (never pretend to be live)
  * Secrets never enter the fixture key or file: the hash covers request path/query and body only.
  */
@@ -19,7 +19,7 @@ export const modeScope = new AsyncLocalStorage<Mode>();
 export const mode = (): Mode => {
   const scoped = modeScope.getStore();
   if (scoped) return scoped;
-  const m = process.env.FILLMARK_MODE;
+  const m = process.env.SLIPMARK_MODE;
   if (m === "record" || m === "replay" || m === "live") return m;
   return process.env.COINGECKO_API_KEY?.trim() ? "live" : "replay";
 };

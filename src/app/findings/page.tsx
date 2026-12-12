@@ -2,7 +2,7 @@ import Link from "next/link";
 import { study } from "@/lib/evidence";
 import { bps, short, usd } from "@/lib/format";
 
-export const metadata = { title: "Findings — Fillmark" };
+export const metadata = { title: "Findings — Slipmark" };
 export const dynamic = "force-dynamic";
 
 export default function Findings() {
@@ -18,21 +18,21 @@ export default function Findings() {
   }
   const s = st.summary;
   const verdict = (a: number | null, b: number | null) =>
-    a === null || b === null ? "inconclusive" : b > a + 1 ? "Fillmark better" : Math.abs(a - b) <= 1 ? "no meaningful difference" : "baseline better";
+    a === null || b === null ? "inconclusive" : b > a + 1 ? "Slipmark better" : Math.abs(a - b) <= 1 ? "no meaningful difference" : "baseline better";
   const rows = [
     {
       metric: "Swaps with a fresh arrival price (≤30 min)",
       base: `${s.coverage.baseline.priced}/${s.coverage.baseline.of} (${s.coverage.baseline.pct}%)`,
-      ours: `${s.coverage.fillmark.priced}/${s.coverage.fillmark.of} (${s.coverage.fillmark.pct}%)`,
+      ours: `${s.coverage.slipmark.priced}/${s.coverage.slipmark.of} (${s.coverage.slipmark.pct}%)`,
       n: s.swaps,
-      verdict: verdict(s.coverage.baseline.pct, s.coverage.fillmark.pct),
+      verdict: verdict(s.coverage.baseline.pct, s.coverage.slipmark.pct),
     },
     {
       metric: "Swaps priced only because of pool choice",
       base: "—",
       ours: `${s.coverage.rescuedByPoolChoice} gained · ${s.coverage.lostByPoolChoice} lost`,
       n: s.swaps,
-      verdict: s.coverage.rescuedByPoolChoice > s.coverage.lostByPoolChoice ? "Fillmark better" : "inconclusive",
+      verdict: s.coverage.rescuedByPoolChoice > s.coverage.lostByPoolChoice ? "Slipmark better" : "inconclusive",
     },
     {
       metric: "Median gap between the two marks, where both exist",
@@ -53,7 +53,7 @@ export default function Findings() {
           </h1>
         </div>
         <p>
-          We ran Fillmark on {s.wallets.withSwaps} active Solana wallets ({st.maxTxPerWallet} most recent transactions each) and, on the same swaps,
+          We ran Slipmark on {s.wallets.withSwaps} active Solana wallets ({st.maxTxPerWallet} most recent transactions each) and, on the same swaps,
           the obvious alternative: let Coingecko&apos;s token OHLCV pick each token&apos;s &ldquo;most liquid pool&rdquo;. Every swap row is in{" "}
           <code>study/results.json</code> and can be recomputed at <code>/api/verify</code>.
         </p>
@@ -61,7 +61,7 @@ export default function Findings() {
 
       <section className="grid-2-wide" style={{ marginBottom: 16 }}>
         <div className="panel">
-          <div className="eyebrow">Baseline vs. Fillmark</div>
+          <div className="eyebrow">Baseline vs. Slipmark</div>
           <h3>Pool choice decides whether a swap can be measured</h3>
           <div className="table-scroll">
             <table className="mini-table stack-sm">
@@ -69,7 +69,7 @@ export default function Findings() {
                 <tr>
                   <th scope="col">Metric</th>
                   <th scope="col" className="r">Default pool</th>
-                  <th scope="col" className="r">Fillmark</th>
+                  <th scope="col" className="r">Slipmark</th>
                   <th scope="col" className="r">n</th>
                   <th scope="col">Verdict</th>
                 </tr>
@@ -79,7 +79,7 @@ export default function Findings() {
                   <tr key={r.metric}>
                     <td data-label="Metric">{r.metric}</td>
                     <td data-label="Default pool" className="r num">{r.base}</td>
-                    <td data-label="Fillmark" className="r num">{r.ours}</td>
+                    <td data-label="Slipmark" className="r num">{r.ours}</td>
                     <td data-label="n" className="r num">{r.n}</td>
                     <td data-label="Verdict" className="muted" style={{ fontSize: 13 }}>{r.verdict}</td>
                   </tr>
@@ -89,7 +89,7 @@ export default function Findings() {
           </div>
           <p className="muted" style={{ fontSize: 13.5, marginTop: 12 }}>
             Why: Coingecko&apos;s default ranks pools by reported reserve. For SOL it picked a MONERO/SOL pool reporting about $1.9B in reserves, with
-            candles up to two hours apart (observed 10 Dec 2026). Fillmark ranks a token&apos;s pools by 24h volume and falls back through the top
+            candles up to two hours apart (observed 10 Dec 2026). Slipmark ranks a token&apos;s pools by 24h volume and falls back through the top
             three.
           </p>
         </div>

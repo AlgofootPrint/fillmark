@@ -5,7 +5,7 @@ import { APPS } from "@/lib/apps";
 import { StackMeter } from "@/components/Meter";
 
 export const metadata = {
-  title: "What Solana trading apps really cost — Fillmark",
+  title: "What Solana trading apps really cost — Slipmark",
   description: "Measured, not advertised: app fees, in-pool execution and network cost per Solana trading app, from real swaps and Coingecko data.",
 };
 export const dynamic = "force-dynamic";

@@ -6,7 +6,7 @@ import { runAudit } from "./audit";
 /**
  * "Seal": the audited wallet signs a Solana Memo transaction carrying its execution-cost headline and a digest of
  * the report. Only that wallet can produce the signature, so the onchain record proves the wallet published it.
- * Fillmark never signs and never moves funds; the memo instruction transfers nothing.
+ * Slipmark never signs and never moves funds; the memo instruction transfers nothing.
  */
 export const MEMO_PROGRAM_ID = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr";
 
@@ -49,9 +49,9 @@ export function digestOf(p: SealPayload): string {
   return createHash("sha256").update(canonical).digest("hex").slice(0, 16);
 }
 
-/* ---- Fillmark attestor: an Ed25519 key that signs only numbers the server computed itself ---- */
+/* ---- Slipmark attestor: an Ed25519 key that signs only numbers the server computed itself ---- */
 function attestorKey(): KeyObject | null {
-  const pem = process.env.FILLMARK_ATTESTOR_SECRET?.trim();
+  const pem = process.env.SLIPMARK_ATTESTOR_SECRET?.trim();
   if (!pem) return null;
   try {
     return createPrivateKey(Buffer.from(pem, "base64").toString("utf8"));
@@ -60,9 +60,9 @@ function attestorKey(): KeyObject | null {
   }
 }
 
-/** Public key (base64, SPKI DER) that verifies Fillmark attestations. Published on /seal pages and in the README. */
+/** Public key (base64, SPKI DER) that verifies Slipmark attestations. Published on /seal pages and in the README. */
 export function attestorPublicKey(): string | null {
-  const fromEnv = process.env.FILLMARK_ATTESTOR_PUBKEY?.trim();
+  const fromEnv = process.env.SLIPMARK_ATTESTOR_PUBKEY?.trim();
   if (fromEnv) return fromEnv;
   const k = attestorKey();
   return k ? createPublicKey(k).export({ type: "spki", format: "der" }).toString("base64") : null;
@@ -72,7 +72,7 @@ const canonicalBytes = (p: SealPayload) => Buffer.from(JSON.stringify(Object.fro
 
 export function attest(p: SealPayload): string {
   const k = attestorKey();
-  if (!k) throw new Error("This deployment has no attestor key configured (FILLMARK_ATTESTOR_SECRET), so it cannot issue seals.");
+  if (!k) throw new Error("This deployment has no attestor key configured (SLIPMARK_ATTESTOR_SECRET), so it cannot issue seals.");
   return edSign(null, canonicalBytes(p), k).toString("base64url");
 }
 
@@ -86,9 +86,9 @@ export function verifyAttestation(p: SealPayload, sig: string, publicKeyB64: str
   }
 }
 
-/** Memo = payload fields, self-check digest, and Fillmark's Ed25519 attestation over the payload (`a=`). */
+/** Memo = payload fields, self-check digest, and Slipmark's Ed25519 attestation over the payload (`a=`). */
 export function memoText(p: SealPayload, attestation = attest(p)): string {
-  return `fillmark:v1 w=${p.w} from=${p.from} to=${p.to} n=${p.n} vol=${p.vol} cost=${p.cost} fee=${p.fee} exec=${p.exec ?? "na"} bps=${p.bps ?? "na"} d=${digestOf(p)} a=${attestation}`;
+  return `slipmark:v1 w=${p.w} from=${p.from} to=${p.to} n=${p.n} vol=${p.vol} cost=${p.cost} fee=${p.fee} exec=${p.exec ?? "na"} bps=${p.bps ?? "na"} d=${digestOf(p)} a=${attestation}`;
 }
 
 export interface ParsedSeal {
@@ -96,12 +96,13 @@ export interface ParsedSeal {
   digest: string;
   /** Fields and digest agree (anyone can produce this — not proof on its own). */
   digestValid: boolean;
-  /** Fillmark's attestor signed exactly these numbers (cannot be forged without the attestor key). */
+  /** Slipmark's attestor signed exactly these numbers (cannot be forged without the attestor key). */
   attested: boolean;
 }
 
 export function parseMemo(text: string): ParsedSeal | null {
-  const m = text.match(/fillmark:v1 (.+)$/);
+  // Seals published before the project was renamed carry the legacy "fillmark:v1" prefix; the attestation covers only the numbers, so both verify.
+  const m = text.match(/(?:slipmark|fillmark):v1 (.+)$/);
   if (!m) return null;
   const f = Object.fromEntries(m[1].split(" ").map((kv) => kv.split("=") as [string, string]));
   const num = (k: string) => (f[k] === undefined || f[k] === "na" ? null : Number(f[k]));

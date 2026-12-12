@@ -17,7 +17,7 @@ export async function GET(req: Request) {
       icon: `${origin}/og.png`,
       title: "Seal your execution score on Solana",
       description:
-        "Fillmark audits your wallet's recent swaps against Coingecko prices, then your wallet signs a Memo recording the cost and a digest of the report. Moves no funds; costs one network fee.",
+        "Slipmark audits your wallet's recent swaps against Coingecko prices, then your wallet signs a Memo recording the cost and a digest of the report. Moves no funds; costs one network fee.",
       label: "Seal my score",
       links: { actions: [{ type: "transaction", label: "Seal my score", href: "/api/actions/seal" }] },
     },

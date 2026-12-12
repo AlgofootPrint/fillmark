@@ -19,7 +19,7 @@ const dots = `background-image:radial-gradient(#dfe7e2 1.2px, transparent 1.4px)
 await shot(
   `<html><head>${fonts}</head><body style="margin:0;width:1200px;height:630px;background:#fff;${dots}color:#0b100e;font-family:Geist,sans-serif;position:relative;overflow:hidden">
   <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 30% 40%, rgba(255,255,255,0) 0%, #fff 75%)"></div>
-  <div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px">${img(44)}<span style="font-family:Sora;font-weight:500;font-size:32px;letter-spacing:-0.03em">fillmark<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-left:3px;box-shadow:0 0 0 4px #e3f8ea"></span></span></div>
+  <div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px">${img(44)}<span style="font-family:Sora;font-weight:500;font-size:32px;letter-spacing:-0.03em">slipmark<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-left:3px;box-shadow:0 0 0 4px #e3f8ea"></span></span></div>
   <div style="position:absolute;left:72px;top:170px;font-family:Sora;font-weight:300;font-size:84px;line-height:1;letter-spacing:-0.04em">What Solana trading<br>apps <span style="color:#0b7a43;font-weight:400;background:linear-gradient(transparent 62%,#e3f8ea 62%,#e3f8ea 92%,transparent 92%)">really cost.</span></div>
   <div style="position:absolute;left:72px;top:418px">${cells(28, 15)}</div>
   <div style="position:absolute;left:72px;bottom:56px;right:72px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #e5ebe8;padding-top:18px">

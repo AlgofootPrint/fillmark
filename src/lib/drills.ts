@@ -219,7 +219,7 @@ export const DRILLS: DrillDef[] = [
     title: "Upstream audit: trust Coingecko's default pool",
     fault: "Price with Coingecko token OHLCV, which lets Coingecko pick each token's 'most liquid pool' (ranked by reported reserve).",
     expected:
-      "Fewer swaps can be priced. We observed Coingecko picking a MONERO/SOL pool reporting about $1.9B of reserve for SOL, with candles up to two hours apart. Fillmark ranks pools by 24h volume instead.",
+      "Fewer swaps can be priced. We observed Coingecko picking a MONERO/SOL pool reporting about $1.9B of reserve for SOL, with candles up to two hours apart. Slipmark ranks pools by 24h volume instead.",
     priceSource: "default",
     checks: (h, d) => [
       { label: "Report produced", pass: Boolean(d), detail: d ? "yes" : "no" },

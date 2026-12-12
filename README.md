@@ -1,13 +1,13 @@
-# Fillmark
+# Slipmark
 
-**Live: [fillmark.vercel.app](https://fillmark.vercel.app)** · [recorded demo](https://fillmark.vercel.app/report?demo=1) · [a real seal](https://fillmark.vercel.app/seal/5tAeRqaiyW7TugMYpWKJEZtwNicBUjtd4SfPwUT243U5xYWibwm3KDnossZoMNXiNgZFz95yAfZpXE97g6KE2epp) · [for judges](https://fillmark.vercel.app/judges) · [app cost index](https://fillmark.vercel.app/apps)
+**Live: [slipmark.vercel.app](https://slipmark.vercel.app)** · [recorded demo](https://slipmark.vercel.app/report?demo=1) · [a real seal](https://slipmark.vercel.app/seal/5tAeRqaiyW7TugMYpWKJEZtwNicBUjtd4SfPwUT243U5xYWibwm3KDnossZoMNXiNgZFz95yAfZpXE97g6KE2epp) · [for judges](https://slipmark.vercel.app/judges) · [app cost index](https://slipmark.vercel.app/apps)
 
-**You saw one price. You got another.** Fillmark measures what Solana trading apps really cost. That means fees as they actually leave your wallet, not the advertised rate, plus price impact and network cost, from real swaps and Coingecko data. Two surfaces:
+**You saw one price. You got another.** Slipmark measures what Solana trading apps really cost. That means fees as they actually leave your wallet, not the advertised rate, plus price impact and network cost, from real swaps and Coingecko data. Two surfaces:
 
 - **App cost index (`/apps`):** every major trading app measured with the same method on recent real swaps, ranked by the fee each app takes, with what never reached a pool measured per venue from Coingecko's trade index.
 - **Wallet report (`/report`):** any wallet's swaps, labelled by the app that executed them, with a per-swap receipt.
 
-Fillmark began as an execution-quality report for any Solana wallet. It measures what every swap actually cost against the Coingecko market price the minute before it executed. It then reconciles each fill with Coingecko's own trade index, which reveals how much of that cost went to bots and front-ends before your trade ever reached a pool.
+Slipmark began as an execution-quality report for any Solana wallet. It measures what every swap actually cost against the Coingecko market price the minute before it executed. It then reconciles each fill with Coingecko's own trade index, which reveals how much of that cost went to bots and front-ends before your trade ever reached a pool.
 
 Built for the Coingecko API × Superteam **Long Tail** hackathon, *Trading & Financial Markets* track.
 
@@ -16,13 +16,13 @@ Built for the Coingecko API × Superteam **Long Tail** hackathon, *Trading & Fin
 ## Verify in five minutes (no API keys needed)
 
 ```bash
-git clone <this repo> && cd fillmark
+git clone <this repo> && cd slipmark
 npm install
 npm test        # 47 tests: parser on real mainnet txs, cost math, 7 failure drills, deterministic replay
 npm run dev     # open http://localhost:3000/report?demo=1 and http://localhost:3000/judges
 ```
 
-Without a key, Fillmark serves a **recorded replay** of a real mainnet wallet: every Solana RPC and Coingecko response captured on 10 Dec 2026. The UI labels it *Recorded replay*, and the replay test checks that it reproduces the recorded summary exactly.
+Without a key, Slipmark serves a **recorded replay** of a real mainnet wallet: every Solana RPC and Coingecko response captured on 10 Dec 2026. The UI labels it *Recorded replay*, and the replay test checks that it reproduces the recorded summary exactly.
 
 To audit any wallet live, copy `.env.example` to `.env.local` and set `COINGECKO_API_KEY` (Analyst plan or above).
 
@@ -32,7 +32,7 @@ To audit any wallet live, copy `.env.example` to `.env.local` and set `COINGECKO
 | `/report?wallet=<address>` | The audit: total cost, off-pool vs in-pool split, size vs cost scatter, size guard and a ledger in which every swap opens its proof |
 | `/judges` | Each judging criterion mapped to an action, the expected result and live evidence |
 | `/drills` | Seven failure drills you can run in the browser, each showing the healthy run beside the broken one |
-| `/findings` | Multi-wallet study comparing Fillmark with the obvious baseline, with denominators and caveats |
+| `/findings` | Multi-wallet study comparing Slipmark with the obvious baseline, with denominators and caveats |
 | `/api/verify?sig=…&wallet=…` | Live recompute of one swap, with every input in the JSON |
 | `/api/health` | Data mode plus Coingecko and Solana RPC reachability |
 
@@ -84,9 +84,9 @@ Every screen showing this data carries **Data by Coingecko API**. The key is use
 
 ### We audit the data too
 
-Coingecko's token OHLCV picks a token's "most liquid pool" by *reported reserve*. For SOL on 10 Dec 2026, it picked a MONERO/SOL pool reporting about $1.9B of reserve, with candles up to two hours apart. On the recorded demo wallet, that default could price only **8 of 32** swaps, and the reported cost would have shrunk from **$743.72 to $54.01**. Fillmark ranks pools by 24h volume and prices 32 of 32. The `default-pool` drill reproduces this offline, and `/findings` measures it across wallets.
+Coingecko's token OHLCV picks a token's "most liquid pool" by *reported reserve*. For SOL on 10 Dec 2026, it picked a MONERO/SOL pool reporting about $1.9B of reserve, with candles up to two hours apart. On the recorded demo wallet, that default could price only **8 of 32** swaps, and the reported cost would have shrunk from **$743.72 to $54.01**. Slipmark ranks pools by 24h volume and prices 32 of 32. The `default-pool` drill reproduces this offline, and `/findings` measures it across wallets.
 
-Coingecko's trade index can also miss a hop of a multi-hop route (for example token → X → cbBTC → SOL, where the final hop is absent). A naive reconciliation turns that into an impossible negative fee. Fillmark checks that the route closes (every intermediate token nets to zero) and that the fee share is plausible. Otherwise it marks the swap *partial*.
+Coingecko's trade index can also miss a hop of a multi-hop route (for example token → X → cbBTC → SOL, where the final hop is absent). A naive reconciliation turns that into an impossible negative fee. Slipmark checks that the route closes (every intermediate token nets to zero) and that the fee share is plausible. Otherwise it marks the swap *partial*.
 
 ### App cost index: 316 real swaps, measured 2026-12-11
 
@@ -120,9 +120,9 @@ Apps with fewer than 10 qualifying swaps are not ranked: none. Per-swap rows (wi
 
 ### Findings: 565 real swaps, 17 wallets (10 Dec 2026)
 
-`npm run study` runs Fillmark and the obvious baseline (Coingecko's default pool) on the same swaps, with the same arrival rule and staleness limit:
+`npm run study` runs Slipmark and the obvious baseline (Coingecko's default pool) on the same swaps, with the same arrival rule and staleness limit:
 
-| Metric | Default pool | Fillmark | n |
+| Metric | Default pool | Slipmark | n |
 |---|---|---|---|
 | Swaps with a fresh arrival price | 228 (40.4%) | **561 (99.3%)** | 565 |
 | Swaps gained / lost by pool choice | — | 333 gained / 0 lost | 565 |
@@ -136,15 +136,15 @@ The sample is small and not random: recent Jupiter, PumpSwap and Meteora traders
 ## How Solana is used
 
 - **Onchain data is the input.** `getSignaturesForAddress` and `getTransaction` (jsonParsed, v0 and v1 transactions with address lookup tables) read the wallet's history straight from mainnet RPC.
-- **Route-agnostic swap detection.** Fillmark nets the balance changes of every token account the wallet owns, plus its SOL balance, and merges wrapped SOL. A swap is exactly one asset out and one asset in, so Jupiter, Raydium, Orca, Meteora, Pump.fun and trading bots all work without per-DEX decoders.
+- **Route-agnostic swap detection.** Slipmark nets the balance changes of every token account the wallet owns, plus its SOL balance, and merges wrapped SOL. A swap is exactly one asset out and one asset in, so Jupiter, Raydium, Orca, Meteora, Pump.fun and trading bots all work without per-DEX decoders.
 - **Fees are separated from cost.** The network fee (base plus priority) and Jito tips to the eight tip accounts are reported separately. Refundable account rent is detected and **never** counted as cost.
-- **Wallet connect.** Phantom, Solflare and Backpack can share their address read-only. Fillmark never asks for a signature and never moves funds.
-- **Seal: an onchain attestation the wallet signs.** On a live report, "Seal this score on Solana" asks the audited wallet to sign a Memo transaction recording the headline (cost, fees, execution, bps, window) plus Fillmark's Ed25519 attestation over exactly those numbers (`a=`). Fillmark only attests numbers it computed itself, so a wallet cannot seal made-up figures; only that wallet can sign the transaction, and it moves no funds. `/seal/<signature>` reads it back from mainnet and checks that the signer is the audited wallet and that the attestation verifies against Fillmark's published public key (`FILLMARK_ATTESTOR_PUBKEY`, also shown on the page). A hand-written memo with a recomputed digest is rejected (`tests/seal.test.ts`). Fillmark's attestor public key (Ed25519, SPKI DER, base64) is `MCowBQYDK2VwAyEAXVNjHjdOdZblQhQEMUqzZ60UjIsRRDq5SFkPUn/xQl8=`; check any memo offline with Node's `crypto.verify(null, canonicalJsonOfFields, key, signature)`. Endpoints that start live audits are rate-limited per IP. **A real seal on mainnet:** [fillmark.vercel.app/seal/5tAeRqaiyW…](https://fillmark.vercel.app/seal/5tAeRqaiyW7TugMYpWKJEZtwNicBUjtd4SfPwUT243U5xYWibwm3KDnossZoMNXiNgZFz95yAfZpXE97g6KE2epp) (10 priced swaps, $1.65 cost, 88 bps; signed by the audited wallet and attested by Fillmark; [transaction on Solscan](https://solscan.io/tx/5tAeRqaiyW7TugMYpWKJEZtwNicBUjtd4SfPwUT243U5xYWibwm3KDnossZoMNXiNgZFz95yAfZpXE97g6KE2epp)). `npx tsx scripts/simulate-seal.ts` builds the seal for the demo report and simulates it on mainnet without a signature: the Memo program logs `Signed by 2S7e…` and the memo, and returns success. Also available as a Blink at `/seal` (`/api/actions/seal`, type `transaction`).
+- **Wallet connect.** Phantom, Solflare and Backpack can share their address read-only. Slipmark never asks for a signature and never moves funds.
+- **Seal: an onchain attestation the wallet signs.** On a live report, "Seal this score on Solana" asks the audited wallet to sign a Memo transaction recording the headline (cost, fees, execution, bps, window) plus Slipmark's Ed25519 attestation over exactly those numbers (`a=`). Slipmark only attests numbers it computed itself, so a wallet cannot seal made-up figures; only that wallet can sign the transaction, and it moves no funds. `/seal/<signature>` reads it back from mainnet and checks that the signer is the audited wallet and that the attestation verifies against Slipmark's published public key (`SLIPMARK_ATTESTOR_PUBKEY`, also shown on the page). A hand-written memo with a recomputed digest is rejected (`tests/seal.test.ts`). Slipmark's attestor public key (Ed25519, SPKI DER, base64) is `MCowBQYDK2VwAyEAXVNjHjdOdZblQhQEMUqzZ60UjIsRRDq5SFkPUn/xQl8=`; check any memo offline with Node's `crypto.verify(null, canonicalJsonOfFields, key, signature)`. Endpoints that start live audits are rate-limited per IP. **A real seal on mainnet:** [slipmark.vercel.app/seal/5tAeRqaiyW…](https://slipmark.vercel.app/seal/5tAeRqaiyW7TugMYpWKJEZtwNicBUjtd4SfPwUT243U5xYWibwm3KDnossZoMNXiNgZFz95yAfZpXE97g6KE2epp) (10 priced swaps, $1.65 cost, 88 bps; signed by the audited wallet and attested by Slipmark; [transaction on Solscan](https://solscan.io/tx/5tAeRqaiyW7TugMYpWKJEZtwNicBUjtd4SfPwUT243U5xYWibwm3KDnossZoMNXiNgZFz95yAfZpXE97g6KE2epp)). The project was called Fillmark when that seal was made, so its memo starts with the legacy `fillmark:v1` prefix; new seals use `slipmark:v1`, and the verifier accepts both (the attestation covers only the numbers). `npx tsx scripts/simulate-seal.ts` builds the seal for the demo report and simulates it on mainnet without a signature: the Memo program logs `Signed by 2S7e…` and the memo, and returns success. Also available as a Blink at `/seal` (`/api/actions/seal`, type `transaction`).
 - **Solana Action (Blink).** Share `https://<host>/audit` on X and it unfurls as an **Audit my fills** Blink. One tap passes the viewer's connected wallet address and opens their report through the Actions `external-link` response, with no transaction to sign. The Action is served from `/api/actions/audit` and mapped by `/actions.json`, with Actions CORS and `X-Action-Version` / `X-Blockchain-Ids` headers.
 
 ## Failure behaviour
 
-| Situation | What Fillmark does | Drill |
+| Situation | What Slipmark does | Drill |
 |---|---|---|
 | Coingecko trade index down | Costs still measured; reconciliation shows *unavailable*; no off-pool fee is guessed | `index-outage` |
 | Candles unavailable | Every swap *unpriced*, with a reason; no $0 costs; bps headline withheld | `price-outage` |

@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * Solana Action: "Audit my fills". Shared as a Blink, it reads the viewer's connected wallet address
- * (no signature, no transaction) and opens that wallet's Fillmark report.
+ * (no signature, no transaction) and opens that wallet's Slipmark report.
  */
 export async function GET(req: Request) {
   const origin = new URL(req.url).origin;
@@ -14,7 +14,7 @@ export async function GET(req: Request) {
     {
       type: "action",
       icon: `${origin}/og.png`,
-      title: "Fillmark — what did your swaps really cost?",
+      title: "Slipmark — what did your swaps really cost?",
       description:
         "Every swap your wallet made, measured against the Coingecko price the minute before it ran, and reconciled with Coingecko's trade index. Read-only: no signature, no transaction.",
       label: "Audit my fills",
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     return Response.json({ message: "Connect a Solana wallet to audit it." }, { status: 400, headers: ACTION_HEADERS });
   }
   return Response.json(
-    { type: "external-link", externalLink: `${origin}/report?wallet=${account}`, message: "Opening your execution report on Fillmark." },
+    { type: "external-link", externalLink: `${origin}/report?wallet=${account}`, message: "Opening your execution report on Slipmark." },
     { headers: ACTION_HEADERS },
   );
 }

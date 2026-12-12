@@ -1,7 +1,7 @@
 import { DrillsView } from "@/components/DrillsView";
 import { DRILLS } from "@/lib/drills";
 
-export const metadata = { title: "Failure drills — Fillmark" };
+export const metadata = { title: "Failure drills — Slipmark" };
 
 export default function DrillsPage() {
   const list = DRILLS.map(({ id, title, fault, expected }) => ({ id, title, fault, expected }));
@@ -15,7 +15,7 @@ export default function DrillsPage() {
           </h1>
         </div>
         <p>
-          Each drill re-runs the real pipeline on the recorded demo wallet with one upstream deliberately broken, then checks the behaviour Fillmark
+          Each drill re-runs the real pipeline on the recorded demo wallet with one upstream deliberately broken, then checks the behaviour Slipmark
           promises. They run offline in a few seconds and need no API key. The same drills run in the test suite.
         </p>
       </section>

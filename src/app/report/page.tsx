@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { ReportView } from "@/components/ReportView";
 
-export const metadata = { title: "Execution report — Fillmark" };
+export const metadata = { title: "Execution report — Slipmark" };
 
 export default function ReportPage() {
   return (

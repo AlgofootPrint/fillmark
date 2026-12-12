@@ -15,7 +15,7 @@ if (existsSync(".env.local"))
     const m = line.match(/^([A-Z_]+)=(.*)$/);
     if (m && m[2].trim() && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
   }
-process.env.FILLMARK_MODE ??= "live";
+process.env.SLIPMARK_MODE ??= "live";
 
 const { getTransaction, mapLimit, recentSignatures } = await import("../src/lib/solana/rpc");
 const { parseSwap } = await import("../src/lib/solana/parse");

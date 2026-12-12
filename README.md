@@ -1,6 +1,6 @@
 # Slipmark
 
-**Live: [slipmark.vercel.app](https://slipmark.vercel.app)** · [recorded demo](https://slipmark.vercel.app/report?demo=1) · [a real seal](https://slipmark.vercel.app/seal/5tAeRqaiyW7TugMYpWKJEZtwNicBUjtd4SfPwUT243U5xYWibwm3KDnossZoMNXiNgZFz95yAfZpXE97g6KE2epp) · [for judges](https://slipmark.vercel.app/judges) · [app cost index](https://slipmark.vercel.app/apps)
+**Live: [slipmark.vercel.app](https://slipmark.vercel.app)** · [demo video](https://youtu.be/zBKbccDBDZA) · [recorded demo](https://slipmark.vercel.app/report?demo=1) · [a real seal](https://slipmark.vercel.app/seal/5tAeRqaiyW7TugMYpWKJEZtwNicBUjtd4SfPwUT243U5xYWibwm3KDnossZoMNXiNgZFz95yAfZpXE97g6KE2epp) · [for judges](https://slipmark.vercel.app/judges) · [app cost index](https://slipmark.vercel.app/apps)
 
 **You saw one price. You got another.** Slipmark measures what Solana trading apps really cost. That means fees as they actually leave your wallet, not the advertised rate, plus price impact and network cost, from real swaps and Coingecko data. Two surfaces:
 

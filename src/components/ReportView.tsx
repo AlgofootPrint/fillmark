@@ -11,6 +11,7 @@ import { SizeGuardPanel, TokenTable } from "./Panels";
 import { HeadlineRuler } from "./Ruler";
 import { SealButton } from "./SealButton";
 import { SinceLast } from "./SinceLast";
+import { DemoVideo } from "./DemoVideo";
 
 const STAGES = [
   { id: "signatures", label: "Reading transaction history from Solana" },
@@ -82,7 +83,7 @@ export function ReportView() {
   }
   if (state.phase === "error") return <ErrorView message={state.message} code={state.code} wallet={wallet} />;
   if (state.phase !== "done") return <Progress state={state} wallet={demo ? "recorded demo wallet" : wallet} />;
-  return <ReportBody report={state.report} />;
+  return <ReportBody report={state.report} demo={demo} />;
 }
 
 function reduce(prev: State, ev: AuditEvent): State {
@@ -158,7 +159,7 @@ function ErrorView({ message, code, wallet }: { message: string; code?: string; 
   );
 }
 
-function ReportBody({ report }: { report: Report }) {
+function ReportBody({ report, demo }: { report: Report; demo: boolean }) {
   const s = report.summary;
   const [focus, setFocus] = useState<string | null>(null);
   const sym = (m: string) => report.tokens[m]?.symbol;
@@ -214,6 +215,8 @@ function ReportBody({ report }: { report: Report }) {
           <a className="attribution" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by Coingecko API</a>
         </div>
       </header>
+
+      {demo && <DemoVideo />}
 
       <ActiveIndex />
       <nav className="report-index" aria-label="Report sections">
